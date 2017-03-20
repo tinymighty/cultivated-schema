@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/archive.json",
+  "title": "Cultivatabase archive bundle v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cultivatabase.org/schema/01/records.json#/$defs/dataset"
+      },
+      "minItems": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cultivatabase.org/schema/01/records.json#/$defs/record"
+      },
+      "minItems": 1
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cultivatabase.org/schema/01/records.json#/$defs/citation"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cultivatabase.org/schema/01/records.json#/$defs/asset"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cultivatabase.org/schema/01/entity.json"
+      }
+    },
+    "extensions": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/extensions"
+    }
+  },
+  "required": [
+    "schema_version",
+    "datasets",
+    "records",
+    "entities"
+  ],
+  "additionalProperties": false
+}

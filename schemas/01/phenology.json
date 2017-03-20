@@ -1,47 +1,451 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id": "http://localhost/schema/01/phenology.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/phenology.json",
+  "title": "Phenological events with explicit timing systems",
   "type": "object",
   "properties": {
     "flowering": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": ["phenology_data", "regional_observation"]
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
           },
-          "constraints": {
+          {
             "type": "object",
-            "properties": {}
-          },
-          "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-          "meta": {"$ref": "http://localhost/schema/01/meta.json"}
-        }
+            "properties": {
+              "value": {
+                "$ref": "https://cultivatabase.org/schema/01/phenology.json#/$defs/event"
+              }
+            }
+          }
+        ]
       }
     },
     "fruiting": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": ["phenology_data", "regional_observation"]
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
           },
-          "constraints": {
+          {
             "type": "object",
-            "properties": {}
+            "properties": {
+              "value": {
+                "$ref": "https://cultivatabase.org/schema/01/phenology.json#/$defs/event"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "leafing": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
           },
-          "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-          "meta": {"$ref": "http://localhost/schema/01/meta.json"}
-        }
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "https://cultivatabase.org/schema/01/phenology.json#/$defs/event"
+              }
+            }
+          }
+        ]
       }
     }
   },
-  "required": [
-    "flowering",
-    "fruiting"
-  ]
+  "required": [],
+  "additionalProperties": false,
+  "$defs": {
+    "timing": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "months",
+            "seasons",
+            "days_of_year",
+            "thermal_time",
+            "date"
+          ]
+        },
+        "months": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "seasons": {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+        },
+        "start_day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 366
+        },
+        "end_day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 366
+        },
+        "wraps_year": {
+          "type": "boolean"
+        },
+        "quantity": {
+          "allOf": [
+            {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "degree_day"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "base_temperature": {
+          "allOf": [
+            {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "months"
+            }
+          },
+          "required": [
+            "months"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "seasons"
+                ]
+              },
+              {
+                "required": [
+                  "start_day"
+                ]
+              },
+              {
+                "required": [
+                  "end_day"
+                ]
+              },
+              {
+                "required": [
+                  "wraps_year"
+                ]
+              },
+              {
+                "required": [
+                  "quantity"
+                ]
+              },
+              {
+                "required": [
+                  "base_temperature"
+                ]
+              },
+              {
+                "required": [
+                  "date"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "seasons"
+            }
+          },
+          "required": [
+            "seasons"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "months"
+                ]
+              },
+              {
+                "required": [
+                  "start_day"
+                ]
+              },
+              {
+                "required": [
+                  "end_day"
+                ]
+              },
+              {
+                "required": [
+                  "wraps_year"
+                ]
+              },
+              {
+                "required": [
+                  "quantity"
+                ]
+              },
+              {
+                "required": [
+                  "base_temperature"
+                ]
+              },
+              {
+                "required": [
+                  "date"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "days_of_year"
+            }
+          },
+          "required": [
+            "start_day",
+            "end_day",
+            "wraps_year"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "months"
+                ]
+              },
+              {
+                "required": [
+                  "seasons"
+                ]
+              },
+              {
+                "required": [
+                  "quantity"
+                ]
+              },
+              {
+                "required": [
+                  "base_temperature"
+                ]
+              },
+              {
+                "required": [
+                  "date"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "thermal_time"
+            }
+          },
+          "required": [
+            "quantity",
+            "base_temperature"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "months"
+                ]
+              },
+              {
+                "required": [
+                  "seasons"
+                ]
+              },
+              {
+                "required": [
+                  "start_day"
+                ]
+              },
+              {
+                "required": [
+                  "end_day"
+                ]
+              },
+              {
+                "required": [
+                  "wraps_year"
+                ]
+              },
+              {
+                "required": [
+                  "date"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "date"
+            }
+          },
+          "required": [
+            "date"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "months"
+                ]
+              },
+              {
+                "required": [
+                  "seasons"
+                ]
+              },
+              {
+                "required": [
+                  "start_day"
+                ]
+              },
+              {
+                "required": [
+                  "end_day"
+                ]
+              },
+              {
+                "required": [
+                  "wraps_year"
+                ]
+              },
+              {
+                "required": [
+                  "quantity"
+                ]
+              },
+              {
+                "required": [
+                  "base_temperature"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "observation",
+            "model"
+          ]
+        },
+        "timing": {
+          "$ref": "https://cultivatabase.org/schema/01/phenology.json#/$defs/timing"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                  },
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "property",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "timing"
+      ],
+      "additionalProperties": false
+    }
+  }
 }

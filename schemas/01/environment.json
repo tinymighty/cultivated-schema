@@ -1,100 +1,754 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id": "http://localhost/schema/01/environment.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/environment.json",
+  "title": "Environmental preferences, tolerances, and guidance",
   "type": "object",
   "properties": {
-    "tolerances": {
-      "minimum_temperature": {
-        "type": "object",
-        "properties": {
-          "range": {
-            "type": "array",
-            "items": {
-              "type": "number",
-              "range": [-30,30]
-            }
-          },
-          "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-          "meta": {"$ref": "http://localhost/schema/01/meta.json"}
-        }
-      }
-    },
     "preferences": {
+      "description": "Conditions the source identifies as preferable.",
+      "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/recommendations"
+    },
+    "tolerances": {
+      "description": "Conditions the source identifies as tolerated, unsuitable, or limiting.",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/domains"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "stresses": {
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/stress_statements"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "guidance": {
+      "description": "Reported conditions whose status as a preference or tolerance is unspecified.",
+      "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/recommendations"
+    },
+    "hardiness_zones": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "properties": {
+                  "scale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "min": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "max": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rating": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "scale"
+                ],
+                "additionalProperties": false,
+                "oneOf": [
+                  {
+                    "required": [
+                      "rating"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "min"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "max"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "min"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "max"
+                        ]
+                      }
+                    ],
+                    "not": {
+                      "required": [
+                        "rating"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "domains": {
       "type": "object",
       "properties": {
         "light": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "exposure": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
+            "allOf": [
+              {
+                "$ref": "https://cultivatabase.org/schema/01/statement.json"
               },
-              "lat_context": {
-                "type": "array",
-                "items": {
-                  "type": "string"
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/light"
+                  }
                 }
-              },
-              "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-              "meta": {"$ref": "http://localhost/schema/01/meta.json"}
-            },
-            "required": [
-              "exposure",
-              "lat_context",
-              "refs"
+              }
             ]
           }
         },
         "water": {
           "type": "array",
-          "items": {}
+          "items": {
+            "allOf": [
+              {
+                "$ref": "https://cultivatabase.org/schema/01/statement.json"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/water"
+                  }
+                }
+              }
+            ]
+          }
         },
-        "soil_ph": {
+        "growing_medium": {
           "type": "array",
-          "items": {}
+          "items": {
+            "allOf": [
+              {
+                "$ref": "https://cultivatabase.org/schema/01/statement.json"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/growing_medium"
+                  }
+                }
+              }
+            ]
+          }
         },
-        "soil_texture": {
+        "temperature": {
           "type": "array",
-          "items": {}
+          "items": {
+            "allOf": [
+              {
+                "$ref": "https://cultivatabase.org/schema/01/statement.json"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/temperature"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/domains",
+      "type": "object",
+      "patternProperties": {
+        "^(light|water|growing_medium|temperature)$": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "properties": {
+                  "tolerated": false
+                }
+              }
+            }
+          }
         }
       },
-      "required": [
-        "light",
-        "water",
-        "soil_ph",
-        "soil_texture"
-      ]
+      "unevaluatedProperties": false
     },
-    "hardiness_zones": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "range": {
-            "type": "array",
-            "items": {
-              "type": "string"
+    "condition_qualifiers": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+        },
+        "outcome": {
+          "description": "Source-supported outcome, for example survival or growth without injury.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tolerated": {
+          "description": "Explicit tolerance or intolerance. Valid only in the tolerances branch.",
+          "type": "boolean"
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/condition_qualifiers"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "exposure": {
+              "description": "Qualitative exposure such as full sun or bright indirect light.",
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "dli": {
+              "allOf": [
+                {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "mol/m²/d"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "ppfd": {
+              "allOf": [
+                {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "µmol/m²/s"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "photoperiod": {
+              "allOf": [
+                {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "hour"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 24
+                    }
+                  }
+                }
+              ]
             }
           },
-          "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-          "meta": {"$ref": "http://localhost/schema/01/meta.json"}
-
+          "anyOf": [
+            {
+              "required": [
+                "exposure"
+              ]
+            },
+            {
+              "required": [
+                "dli"
+              ]
+            },
+            {
+              "required": [
+                "ppfd"
+              ]
+            },
+            {
+              "required": [
+                "photoperiod"
+              ]
+            },
+            {
+              "required": [
+                "description"
+              ]
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "water": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/condition_qualifiers"
         },
-        "required": [
-          "range",
-          "refs",
-          "weight"
+        {
+          "type": "object",
+          "properties": {
+            "demand": {
+              "description": "Qualitative watering demand.",
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "soil_moisture": {
+              "description": "Qualitative root-zone moisture.",
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "volumetric_water_content": {
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/percentage"
+            },
+            "irrigation": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "mm",
+                            "cm",
+                            "in"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "period": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/duration"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "amount",
+                "period"
+              ],
+              "additionalProperties": false
+            },
+            "stress": {
+              "description": "Water-related stress such as drought or waterlogging.",
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "demand"
+              ]
+            },
+            {
+              "required": [
+                "soil_moisture"
+              ]
+            },
+            {
+              "required": [
+                "volumetric_water_content"
+              ]
+            },
+            {
+              "required": [
+                "irrigation"
+              ]
+            },
+            {
+              "required": [
+                "stress"
+              ]
+            },
+            {
+              "required": [
+                "description"
+              ]
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "growing_medium": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/condition_qualifiers"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "medium": {
+              "description": "Substrate or growing medium types or ingredients as described by the source.",
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "texture": {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "drainage": {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "ph": {
+              "oneOf": [
+                {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "pH"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "composition": {
+              "type": "object",
+              "properties": {
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "mass",
+                    "volume"
+                  ]
+                },
+                "components": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "material": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "proportion": {
+                        "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/percentage"
+                      }
+                    },
+                    "required": [
+                      "material",
+                      "proportion"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "basis",
+                "components"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "medium"
+              ]
+            },
+            {
+              "required": [
+                "texture"
+              ]
+            },
+            {
+              "required": [
+                "drainage"
+              ]
+            },
+            {
+              "required": [
+                "ph"
+              ]
+            },
+            {
+              "required": [
+                "composition"
+              ]
+            },
+            {
+              "required": [
+                "description"
+              ]
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "temperature": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/condition_qualifiers"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "air_temperature": {
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/temperature_quantity"
+            },
+            "root_zone_temperature": {
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/temperature_quantity"
+            },
+            "temperature": {
+              "description": "Temperature when the source leaves the measurement medium unspecified.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/temperature_quantity"
+            },
+            "frost": {
+              "description": "Qualitative frost conditions or ratings.",
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "air_temperature"
+              ]
+            },
+            {
+              "required": [
+                "root_zone_temperature"
+              ]
+            },
+            {
+              "required": [
+                "temperature"
+              ]
+            },
+            {
+              "required": [
+                "frost"
+              ]
+            },
+            {
+              "required": [
+                "description"
+              ]
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "stress_statements": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tolerated": {
+                    "type": "boolean"
+                  },
+                  "details": {
+                    "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                  }
+                },
+                "required": [
+                  "type",
+                  "tolerated"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
         ]
-      }
+      },
+      "description": "Other stress tolerances such as wind, pollution, or maritime exposure."
+    },
+    "temperature_quantity": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "celsius",
+                "fahrenheit"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "percentage": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "percent"
+              ]
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        }
+      ]
     }
-  },
-  "required": [
-    "hardiness_zones",
-    "tolerances",
-    "preferences"
-  ]
+  }
 }

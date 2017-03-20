@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/statement.json",
+  "title": "A value with evidence and optional context",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+    },
+    "value": {},
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+          },
+          "locator": {
+            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/locator"
+          },
+          "original": {},
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "context": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/context"
+    },
+    "rights": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/rights"
+    },
+    "assessment": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/assessment"
+    },
+    "derivation": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_statement_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "method",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "extensions": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/extensions"
+    }
+  },
+  "required": [
+    "id",
+    "value",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

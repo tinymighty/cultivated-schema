@@ -1,28 +1,66 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id": "http://localhost/schema/01/lifecycle.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/lifecycle.json",
+  "title": "Source-attributed lifecycle and habit",
   "type": "array",
   "items": {
-    "type": "object",
-    "properties": {
-      "context": {
-        "type": "string"
+    "allOf": [
+      {
+        "$ref": "https://cultivatabase.org/schema/01/statement.json"
       },
-      "type": {
-        "type": "string",
-        "enum": ["annual", "biennial", "perennial"]
-      },
-      "constraints": {
+      {
         "type": "object",
-        "properties": {}
-      },
-      "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-      "meta": {"$ref": "http://localhost/schema/01/meta.json"}
-    },
-    "required": [
-      "context",
-      "type",
-      "refs"
+        "properties": {
+          "value": {
+            "type": "object",
+            "properties": {
+              "nature": {
+                "type": "string",
+                "enum": [
+                  "annual",
+                  "biennial",
+                  "perennial",
+                  "ephemeral",
+                  "other"
+                ]
+              },
+              "foliage": {
+                "type": "string",
+                "enum": [
+                  "evergreen",
+                  "semi-evergreen",
+                  "deciduous",
+                  "other"
+                ]
+              },
+              "above_ground_structure": {
+                "type": "string",
+                "enum": [
+                  "herbaceous",
+                  "woody",
+                  "semi-woody",
+                  "other"
+                ]
+              },
+              "above_ground_nature": {
+                "type": "string",
+                "enum": [
+                  "annual",
+                  "biennial",
+                  "perennial",
+                  "other"
+                ]
+              },
+              "habit": {
+                "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        }
+      }
     ]
   }
 }

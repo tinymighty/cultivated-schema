@@ -1,63 +1,304 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id": "http://localhost/schema/01/taxon.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/taxonomy.json",
+  "title": "Source-attributed taxonomic names and classifications",
   "type": "object",
   "properties": {
-    "rank": {
-      "type": "string",
-      "enum": [
-        "genus",
-        "subgenus",
-        "supersection",
-        "section",
-        "subsection",
-        "superseries",
-        "series",
-        "subseries",
-        "superspecies",
-        "species",
-        "subspecies",
-        "superstrain",
-        "strain",
-        "substrain",
-        "supertypestrain",
-        "typestrain",
-        "subtypestrain",
-        "supervariety",
-        "variety",
-        "subvarietas",
-        "superforma",
-        "forma",
-        "subforma",
-        "supergroup",
-        "group",
-        "subgroup",
-        "cultivar",
-        "cultivargroup"
-      ]
-    },
-    "name": {
-      "type": "string"
-    },
-    "tree": {
+    "accepted": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "rank": {
-            "type": "string"
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
           },
-          "name": {
-            "type": "string"
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "https://cultivatabase.org/schema/01/taxonomy.json#/$defs/name"
+              }
+            }
           }
-        },
-        "required": [
-          "rank",
-          "name"
         ]
       }
     },
-    "refs": {"$ref": "http://localhost/schema/01/refs.json"},
-    "meta": {"$ref": "http://localhost/schema/01/meta.json"}
+    "synonyms": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "https://cultivatabase.org/schema/01/taxonomy.json#/$defs/name"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "hierarchy": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://cultivatabase.org/schema/01/statement.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rank": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "author": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "entity_id": {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+                    }
+                  },
+                  "required": [
+                    "rank",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$defs": {
+    "name": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rank": {
+          "type": "string",
+          "enum": [
+            "kingdom",
+            "division",
+            "phylum",
+            "class",
+            "order",
+            "family",
+            "subfamily",
+            "tribe",
+            "subtribe",
+            "genus",
+            "subgenus",
+            "section",
+            "subsection",
+            "series",
+            "subseries",
+            "species",
+            "subspecies",
+            "varietas",
+            "subvarietas",
+            "forma",
+            "subforma",
+            "cultivargroup",
+            "cultivar",
+            "hybrid",
+            "strain",
+            "unranked",
+            "other"
+          ]
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rank": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "rank",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "according_to": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "entity_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                }
+              },
+              "required": [
+                "entity_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "record_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                }
+              },
+              "required": [
+                "record_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "dataset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                },
+                "original_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "dataset_id",
+                "original_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rank": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "hybrid_parents": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "entity_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "entity_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "record_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                  }
+                },
+                "required": [
+                  "record_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dataset_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                  },
+                  "original_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "dataset_id",
+                  "original_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rank": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "extensions": {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/extensions"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
   }
 }

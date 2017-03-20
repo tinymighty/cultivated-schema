@@ -1,0 +1,16 @@
+{
+  "name": "cultivatabase-schema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle:v1": "node scripts/bundle-v1.mjs",
+    "explain:v1": "node scripts/explain-v1.mjs",
+    "check:v1": "node scripts/validate-v1.mjs",
+    "test:v1": "node --test scripts/validate-v1.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

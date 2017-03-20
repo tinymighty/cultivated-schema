@@ -1,0 +1,749 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/entity.json",
+  "title": "Plants, problems, and collections",
+  "$defs": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "plant",
+            "taxon_group",
+            "crop",
+            "problem",
+            "collection"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "exact",
+                  "broader",
+                  "narrower",
+                  "related",
+                  "unresolved",
+                  "rejected"
+                ]
+              },
+              "assessment": {
+                "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/assessment"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "record_id",
+              "path",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "names": {
+          "type": "object",
+          "properties": {
+            "common": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "language": {
+                            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/language"
+                          },
+                          "region": {
+                            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/location"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "language"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "descriptions": {
+          "type": "object",
+          "properties": {
+            "overview": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "morphology": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "lifecycle": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "propagation": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "cultivation": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "harvest": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "uses": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "identification": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "symptoms": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "prevention": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "biological_treatment": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "chemical_treatment": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "transmission": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "https://cultivatabase.org/schema/01/statement.json"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "parent_taxon",
+                          "cultivar_of",
+                          "member_of",
+                          "companion",
+                          "pollinated_by",
+                          "host_of",
+                          "caused_by",
+                          "affects",
+                          "related",
+                          "other"
+                        ]
+                      },
+                      "target": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "entity_id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                              }
+                            },
+                            "required": [
+                              "entity_id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "record_id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                              }
+                            },
+                            "required": [
+                              "record_id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "dataset_id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                              },
+                              "original_id": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "dataset_id",
+                              "original_id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "rank": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "details": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "target"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "https://cultivatabase.org/schema/01/statement.json"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "asset_id": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "caption": {
+                        "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                      }
+                    },
+                    "required": [
+                      "asset_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+              },
+              "statement_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/id"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "selected_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "selected_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "property",
+              "statement_ids",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "extensions": {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/extensions"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "kind",
+        "source_matches"
+      ]
+    },
+    "problem": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/entity.json#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "problem"
+            },
+            "category": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "enum": [
+                          "disease",
+                          "pest",
+                          "deficiency",
+                          "abiotic",
+                          "other"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "taxonomy": {
+              "$ref": "https://cultivatabase.org/schema/01/taxonomy.json"
+            }
+          },
+          "required": []
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "collection": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/entity.json#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "collection"
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "https://cultivatabase.org/schema/01/statement.json"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "target": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "entity_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "entity_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "record_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "record_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "dataset_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  },
+                                  "original_id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "dataset_id",
+                                  "original_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "rank": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": []
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "https://cultivatabase.org/schema/01/plantdb.json"
+    },
+    {
+      "$ref": "https://cultivatabase.org/schema/01/entity.json#/$defs/problem"
+    },
+    {
+      "$ref": "https://cultivatabase.org/schema/01/entity.json#/$defs/collection"
+    }
+  ]
+}

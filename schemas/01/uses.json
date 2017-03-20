@@ -1,59 +1,106 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "id": "http://localhost/schema/01/uses.json",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "properties": {
-      "type": {
-        "type": "string",
-        "enum": [
-          "edible",
-          "medicinal",
-          "material"
-        ]
-      },
-      "parts": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "not_parts": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "tags": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "advice": {
-        "type": "object",
-        "properties": {},
-        "patternProperties": {
-          "^([a-z]{2})([_-]{1}[A-Z]{2})?$": {
-            "type": "string"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/uses.json",
+  "title": "Plant uses and qualified toxicity reports",
+  "$defs": {
+    "use": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/statement.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "edible",
+                    "medicinal",
+                    "material",
+                    "functional",
+                    "ornamental",
+                    "other"
+                  ]
+                },
+                "parts": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "not_parts": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "tags": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "products": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "preparations": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "advice": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "minProperties": 2
+            }
           }
         }
-      },
-      "refs_map": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      }
+      ]
     },
-    "required": [
-      "type",
-      "parts",
-      "not_parts",
-      "tags",
-      "advice",
-      "refs"
-    ]
+    "toxicity": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/statement.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "parts": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "not_parts": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "affected_organisms": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "route": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "preparations": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "effects": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "severity": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dose": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                },
+                "advice": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        }
+      ]
+    }
   }
 }

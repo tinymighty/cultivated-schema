@@ -1,0 +1,4536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/cultivatabase-v1.schema.json",
+  "title": "Cultivatabase archive bundle v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/records/$defs/dataset"
+      },
+      "minItems": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/records/$defs/record"
+      },
+      "minItems": 1
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/records/$defs/citation"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/records/$defs/asset"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/common/$defs/extensions"
+    }
+  },
+  "required": [
+    "schema_version",
+    "datasets",
+    "records",
+    "entities"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "common": {
+      "title": "Shared value types",
+      "$defs": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+          "description": "Hyphenated language tag. Use und when the source language is unknown."
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "string",
+              "minLength": 1
+            },
+            "language": {
+              "$ref": "#/$defs/common/$defs/language"
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "plain",
+                "markdown",
+                "html",
+                "wikitext"
+              ]
+            }
+          },
+          "required": [
+            "content",
+            "language",
+            "format"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+          },
+          "additionalProperties": true
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "unknown",
+                "declared",
+                "mixed"
+              ]
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1
+            },
+            "license_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "creators": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "attribution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attribution_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/common/$defs/source_pointer"
+              },
+              "minItems": 1
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "declared"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "license"
+                ]
+              }
+            }
+          ]
+        },
+        "quantity": {
+          "$ref": "#/$defs/common/$defs/quantity_shape",
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "mm",
+                "cm",
+                "m",
+                "in",
+                "ft",
+                "day",
+                "week",
+                "month",
+                "year",
+                "hour",
+                "celsius",
+                "fahrenheit",
+                "degree_day",
+                "mg",
+                "g",
+                "kg",
+                "ml",
+                "l",
+                "percent",
+                "pH"
+              ]
+            }
+          }
+        },
+        "quantity_shape": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "meaning": {
+              "type": "string",
+              "enum": [
+                "reported_range",
+                "observed_range",
+                "recommended_range",
+                "uncertainty_interval"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approximate": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "unit"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "value"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "min"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "max"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "meaning"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "meaning"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "min"
+                  ]
+                },
+                {
+                  "required": [
+                    "max"
+                  ]
+                }
+              ],
+              "not": {
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "unit": {
+                    "const": "pH"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 14
+                  },
+                  "min": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 14
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 14
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "duration": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/common/$defs/quantity_shape"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "second",
+                    "minute",
+                    "hour",
+                    "day",
+                    "week",
+                    "month",
+                    "year"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "identifier": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scheme": {
+              "type": "string",
+              "minLength": 1
+            },
+            "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "name"
+              ]
+            },
+            {
+              "required": [
+                "identifier",
+                "scheme"
+              ]
+            },
+            {
+              "required": [
+                "latitude",
+                "longitude"
+              ]
+            }
+          ],
+          "dependentRequired": {
+            "latitude": [
+              "longitude"
+            ],
+            "longitude": [
+              "latitude"
+            ],
+            "identifier": [
+              "scheme"
+            ],
+            "scheme": [
+              "identifier"
+            ]
+          }
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "$ref": "#/$defs/common/$defs/location"
+            },
+            "hemisphere": {
+              "type": "string",
+              "enum": [
+                "northern",
+                "southern",
+                "equatorial"
+              ]
+            },
+            "climate": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "cultivation": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "life_stage": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "preparations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "season": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "extensions": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+              },
+              "additionalProperties": true
+            },
+            "exposure_duration": {
+              "description": "Duration of exposure to the stated condition, when the source specifies it.",
+              "$ref": "#/$defs/common/$defs/duration"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "entity_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                }
+              },
+              "required": [
+                "entity_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "record_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                }
+              },
+              "required": [
+                "record_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "dataset_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                },
+                "original_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "dataset_id",
+                "original_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rank": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "artifact": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri-reference"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "media_type": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "uri",
+            "sha256",
+            "media_type"
+          ],
+          "additionalProperties": false
+        },
+        "source_pointer": {
+          "type": "object",
+          "properties": {
+            "record_id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+            },
+            "locator": {
+              "$ref": "#/$defs/common/$defs/locator"
+            }
+          },
+          "required": [
+            "record_id",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "assessment": {
+          "type": "object",
+          "properties": {
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assessor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assessed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "confidence",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "locator": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "text_quote",
+                "css_selector",
+                "fragment",
+                "description"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "strings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "cultivation": {
+      "title": "Propagation, cultivation, schedules, and harvest",
+      "$defs": {
+        "propagation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/statement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "method": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "advice": {
+                      "$ref": "#/$defs/common/$defs/text"
+                    },
+                    "germination_time": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "day",
+                                "week",
+                                "month"
+                              ]
+                            },
+                            "value": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "min": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "max": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "temperature": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "celsius",
+                                "fahrenheit"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "pretreatments": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "requires_stratification": {
+                      "type": "boolean"
+                    },
+                    "requires_scarification": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              }
+            }
+          ]
+        },
+        "cultivation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/statement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "practice": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "advice": {
+                      "$ref": "#/$defs/common/$defs/text"
+                    },
+                    "plant_spacing": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "mm",
+                                "cm",
+                                "m",
+                                "in",
+                                "ft"
+                              ]
+                            },
+                            "value": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "min": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "max": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "row_spacing": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "mm",
+                                "cm",
+                                "m",
+                                "in",
+                                "ft"
+                              ]
+                            },
+                            "value": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "min": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "max": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "planting_pattern": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "days_to_maturity": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "day",
+                                "week",
+                                "month",
+                                "year"
+                              ]
+                            },
+                            "value": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "min": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "max": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "basis"
+                          ]
+                        }
+                      ]
+                    },
+                    "schedules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "event": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "relative_to": {
+                            "type": "string",
+                            "enum": [
+                              "first_frost",
+                              "last_frost",
+                              "seeding",
+                              "transplanting",
+                              "germination",
+                              "harvest"
+                            ]
+                          },
+                          "offset": {
+                            "allOf": [
+                              {
+                                "$ref": "#/$defs/common/$defs/quantity"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "unit": {
+                                    "type": "string",
+                                    "enum": [
+                                      "day",
+                                      "week",
+                                      "month"
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "season": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "event",
+                          "relative_to",
+                          "offset"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    },
+                    "succession_interval": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "day",
+                                "week",
+                                "month"
+                              ]
+                            },
+                            "value": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "min": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "max": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              }
+            }
+          ]
+        },
+        "harvest": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/statement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "parts": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "advice": {
+                      "$ref": "#/$defs/common/$defs/text"
+                    },
+                    "storage": {
+                      "$ref": "#/$defs/common/$defs/text"
+                    },
+                    "requires_processing": {
+                      "type": "boolean"
+                    },
+                    "storable": {
+                      "type": "boolean"
+                    },
+                    "window": {
+                      "description": "The harvest period, expressed as a duration or as a local end-of-season condition.",
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "const": "duration"
+                            },
+                            "duration": {
+                              "description": "How long harvesting can continue once the harvest window opens.",
+                              "$ref": "#/$defs/common/$defs/duration",
+                              "type": "object",
+                              "properties": {
+                                "unit": {
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "duration"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "const": "until_event"
+                            },
+                            "event": {
+                              "description": "The end of the applicable growing season. Its timing depends on the local growing context.",
+                              "const": "end_of_season"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "event"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "entity": {
+      "title": "Plants, problems, and collections",
+      "$defs": {
+        "base": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": "1.0.0"
+            },
+            "id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "plant",
+                "taxon_group",
+                "crop",
+                "problem",
+                "collection"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_matches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "record_id": {
+                    "$ref": "#/$defs/common/$defs/id"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "exact",
+                      "broader",
+                      "narrower",
+                      "related",
+                      "unresolved",
+                      "rejected"
+                    ]
+                  },
+                  "assessment": {
+                    "$ref": "#/$defs/common/$defs/assessment"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "record_id",
+                  "path",
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "names": {
+              "type": "object",
+              "properties": {
+                "common": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "language": {
+                                "$ref": "#/$defs/common/$defs/language"
+                              },
+                              "region": {
+                                "$ref": "#/$defs/common/$defs/location"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "language"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "descriptions": {
+              "type": "object",
+              "properties": {
+                "overview": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "morphology": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "lifecycle": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "propagation": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "cultivation": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "harvest": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "uses": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "warnings": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "identification": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "symptoms": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "prevention": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "biological_treatment": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "chemical_treatment": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "transmission": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "relationships": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "parent_taxon",
+                              "cultivar_of",
+                              "member_of",
+                              "companion",
+                              "pollinated_by",
+                              "host_of",
+                              "caused_by",
+                              "affects",
+                              "related",
+                              "other"
+                            ]
+                          },
+                          "target": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "entity_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "entity_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "record_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "record_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "dataset_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  },
+                                  "original_id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "dataset_id",
+                                  "original_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "rank": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "details": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "media": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "asset_id": {
+                            "$ref": "#/$defs/common/$defs/id"
+                          },
+                          "role": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "caption": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        },
+                        "required": [
+                          "asset_id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "selections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "property": {
+                    "type": "string",
+                    "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+                  },
+                  "statement_ids": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/common/$defs/id"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "selected_by": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "selected_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "property",
+                  "statement_ids",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "extensions": {
+              "$ref": "#/$defs/common/$defs/extensions"
+            }
+          },
+          "required": [
+            "schema_version",
+            "id",
+            "kind",
+            "source_matches"
+          ]
+        },
+        "problem": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/entity/$defs/base"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "problem"
+                },
+                "category": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "enum": [
+                              "disease",
+                              "pest",
+                              "deficiency",
+                              "abiotic",
+                              "other"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "taxonomy": {
+                  "$ref": "#/$defs/taxonomy"
+                }
+              },
+              "required": []
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        "collection": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/entity/$defs/base"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "collection"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "target": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "entity_id": {
+                                        "type": "string",
+                                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                      }
+                                    },
+                                    "required": [
+                                      "entity_id"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "record_id": {
+                                        "type": "string",
+                                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                      }
+                                    },
+                                    "required": [
+                                      "record_id"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "dataset_id": {
+                                        "type": "string",
+                                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                      },
+                                      "original_id": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "dataset_id",
+                                      "original_id"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "rank": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "position": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "target"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": []
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/plantdb"
+        },
+        {
+          "$ref": "#/$defs/entity/$defs/problem"
+        },
+        {
+          "$ref": "#/$defs/entity/$defs/collection"
+        }
+      ]
+    },
+    "environment": {
+      "title": "Environmental preferences, tolerances, and guidance",
+      "type": "object",
+      "properties": {
+        "preferences": {
+          "description": "Conditions the source identifies as preferable.",
+          "$ref": "#/$defs/environment/$defs/recommendations"
+        },
+        "tolerances": {
+          "description": "Conditions the source identifies as tolerated, unsuitable, or limiting.",
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment/$defs/domains"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "stresses": {
+                  "$ref": "#/$defs/environment/$defs/stress_statements"
+                }
+              }
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        "guidance": {
+          "description": "Reported conditions whose status as a preference or tolerance is unspecified.",
+          "$ref": "#/$defs/environment/$defs/recommendations"
+        },
+        "hardiness_zones": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "scale": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "min": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "max": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rating": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "scale"
+                    ],
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "required": [
+                          "rating"
+                        ],
+                        "not": {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "min"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "max"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "min"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "max"
+                            ]
+                          }
+                        ],
+                        "not": {
+                          "required": [
+                            "rating"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "$defs": {
+        "domains": {
+          "type": "object",
+          "properties": {
+            "light": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "#/$defs/environment/$defs/light"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "water": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "#/$defs/environment/$defs/water"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "growing_medium": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "#/$defs/environment/$defs/growing_medium"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "temperature": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "#/$defs/environment/$defs/temperature"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "recommendations": {
+          "$ref": "#/$defs/environment/$defs/domains",
+          "type": "object",
+          "patternProperties": {
+            "^(light|water|growing_medium|temperature)$": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "tolerated": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        "condition_qualifiers": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "$ref": "#/$defs/common/$defs/text"
+            },
+            "outcome": {
+              "description": "Source-supported outcome, for example survival or growth without injury.",
+              "type": "string",
+              "minLength": 1
+            },
+            "tolerated": {
+              "description": "Explicit tolerance or intolerance. Valid only in the tolerances branch.",
+              "type": "boolean"
+            }
+          }
+        },
+        "light": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment/$defs/condition_qualifiers"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "exposure": {
+                  "description": "Qualitative exposure such as full sun or bright indirect light.",
+                  "$ref": "#/$defs/common/$defs/strings"
+                },
+                "dli": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/common/$defs/quantity_shape"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "mol/m²/d"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "ppfd": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/common/$defs/quantity_shape"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "µmol/m²/s"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "photoperiod": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/common/$defs/quantity_shape"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "hour"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 24
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "exposure"
+                  ]
+                },
+                {
+                  "required": [
+                    "dli"
+                  ]
+                },
+                {
+                  "required": [
+                    "ppfd"
+                  ]
+                },
+                {
+                  "required": [
+                    "photoperiod"
+                  ]
+                },
+                {
+                  "required": [
+                    "description"
+                  ]
+                }
+              ]
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        "water": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment/$defs/condition_qualifiers"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "demand": {
+                  "description": "Qualitative watering demand.",
+                  "$ref": "#/$defs/common/$defs/strings"
+                },
+                "soil_moisture": {
+                  "description": "Qualitative root-zone moisture.",
+                  "$ref": "#/$defs/common/$defs/strings"
+                },
+                "volumetric_water_content": {
+                  "$ref": "#/$defs/environment/$defs/percentage"
+                },
+                "irrigation": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity_shape"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "mm",
+                                "cm",
+                                "in"
+                              ]
+                            },
+                            "value": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "min": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "max": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "period": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/duration"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "amount",
+                    "period"
+                  ],
+                  "additionalProperties": false
+                },
+                "stress": {
+                  "description": "Water-related stress such as drought or waterlogging.",
+                  "$ref": "#/$defs/common/$defs/strings"
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "demand"
+                  ]
+                },
+                {
+                  "required": [
+                    "soil_moisture"
+                  ]
+                },
+                {
+                  "required": [
+                    "volumetric_water_content"
+                  ]
+                },
+                {
+                  "required": [
+                    "irrigation"
+                  ]
+                },
+                {
+                  "required": [
+                    "stress"
+                  ]
+                },
+                {
+                  "required": [
+                    "description"
+                  ]
+                }
+              ]
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        "growing_medium": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment/$defs/condition_qualifiers"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "medium": {
+                  "description": "Substrate or growing medium types or ingredients as described by the source.",
+                  "$ref": "#/$defs/common/$defs/strings"
+                },
+                "texture": {
+                  "$ref": "#/$defs/common/$defs/strings"
+                },
+                "drainage": {
+                  "$ref": "#/$defs/common/$defs/strings"
+                },
+                "ph": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/common/$defs/quantity_shape"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "type": "string",
+                              "enum": [
+                                "pH"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "composition": {
+                  "type": "object",
+                  "properties": {
+                    "basis": {
+                      "type": "string",
+                      "enum": [
+                        "mass",
+                        "volume"
+                      ]
+                    },
+                    "components": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "material": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "proportion": {
+                            "$ref": "#/$defs/environment/$defs/percentage"
+                          }
+                        },
+                        "required": [
+                          "material",
+                          "proportion"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "basis",
+                    "components"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "medium"
+                  ]
+                },
+                {
+                  "required": [
+                    "texture"
+                  ]
+                },
+                {
+                  "required": [
+                    "drainage"
+                  ]
+                },
+                {
+                  "required": [
+                    "ph"
+                  ]
+                },
+                {
+                  "required": [
+                    "composition"
+                  ]
+                },
+                {
+                  "required": [
+                    "description"
+                  ]
+                }
+              ]
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        "temperature": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/environment/$defs/condition_qualifiers"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "air_temperature": {
+                  "$ref": "#/$defs/environment/$defs/temperature_quantity"
+                },
+                "root_zone_temperature": {
+                  "$ref": "#/$defs/environment/$defs/temperature_quantity"
+                },
+                "temperature": {
+                  "description": "Temperature when the source leaves the measurement medium unspecified.",
+                  "$ref": "#/$defs/environment/$defs/temperature_quantity"
+                },
+                "frost": {
+                  "description": "Qualitative frost conditions or ratings.",
+                  "$ref": "#/$defs/common/$defs/strings"
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "air_temperature"
+                  ]
+                },
+                {
+                  "required": [
+                    "root_zone_temperature"
+                  ]
+                },
+                {
+                  "required": [
+                    "temperature"
+                  ]
+                },
+                {
+                  "required": [
+                    "frost"
+                  ]
+                },
+                {
+                  "required": [
+                    "description"
+                  ]
+                }
+              ]
+            }
+          ],
+          "unevaluatedProperties": false
+        },
+        "stress_statements": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "tolerated": {
+                        "type": "boolean"
+                      },
+                      "details": {
+                        "$ref": "#/$defs/common/$defs/text"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "tolerated"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            ]
+          },
+          "description": "Other stress tolerances such as wind, pollution, or maritime exposure."
+        },
+        "temperature_quantity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/common/$defs/quantity_shape"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "percentage": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/common/$defs/quantity_shape"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "percent"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "lifecycle": {
+      "title": "Source-attributed lifecycle and habit",
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/statement"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "properties": {
+                  "nature": {
+                    "type": "string",
+                    "enum": [
+                      "annual",
+                      "biennial",
+                      "perennial",
+                      "ephemeral",
+                      "other"
+                    ]
+                  },
+                  "foliage": {
+                    "type": "string",
+                    "enum": [
+                      "evergreen",
+                      "semi-evergreen",
+                      "deciduous",
+                      "other"
+                    ]
+                  },
+                  "above_ground_structure": {
+                    "type": "string",
+                    "enum": [
+                      "herbaceous",
+                      "woody",
+                      "semi-woody",
+                      "other"
+                    ]
+                  },
+                  "above_ground_nature": {
+                    "type": "string",
+                    "enum": [
+                      "annual",
+                      "biennial",
+                      "perennial",
+                      "other"
+                    ]
+                  },
+                  "habit": {
+                    "$ref": "#/$defs/common/$defs/strings"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false,
+                "minProperties": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "phenology": {
+      "title": "Phenological events with explicit timing systems",
+      "type": "object",
+      "properties": {
+        "flowering": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/phenology/$defs/event"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "fruiting": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/phenology/$defs/event"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "leafing": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/phenology/$defs/event"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "$defs": {
+        "timing": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "months",
+                "seasons",
+                "days_of_year",
+                "thermal_time",
+                "date"
+              ]
+            },
+            "months": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "seasons": {
+              "$ref": "#/$defs/common/$defs/strings"
+            },
+            "start_day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 366
+            },
+            "end_day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 366
+            },
+            "wraps_year": {
+              "type": "boolean"
+            },
+            "quantity": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/common/$defs/quantity"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "degree_day"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "base_temperature": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/common/$defs/quantity"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "celsius",
+                        "fahrenheit"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "kind": {
+                  "const": "months"
+                }
+              },
+              "required": [
+                "months"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "seasons"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "start_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "end_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "wraps_year"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "quantity"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "base_temperature"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "properties": {
+                "kind": {
+                  "const": "seasons"
+                }
+              },
+              "required": [
+                "seasons"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "months"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "start_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "end_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "wraps_year"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "quantity"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "base_temperature"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "properties": {
+                "kind": {
+                  "const": "days_of_year"
+                }
+              },
+              "required": [
+                "start_day",
+                "end_day",
+                "wraps_year"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "months"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "seasons"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "quantity"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "base_temperature"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "properties": {
+                "kind": {
+                  "const": "thermal_time"
+                }
+              },
+              "required": [
+                "quantity",
+                "base_temperature"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "months"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "seasons"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "start_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "end_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "wraps_year"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "date"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "properties": {
+                "kind": {
+                  "const": "date"
+                }
+              },
+              "required": [
+                "date"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "months"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "seasons"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "start_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "end_day"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "wraps_year"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "quantity"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "base_temperature"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "reported",
+                "observation",
+                "model"
+              ]
+            },
+            "timing": {
+              "$ref": "#/$defs/phenology/$defs/timing"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "property": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/common/$defs/quantity"
+                      },
+                      {
+                        "$ref": "#/$defs/common/$defs/strings"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "property",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "timing"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "plantdb": {
+      "title": "Cultivatabase plant entity v1",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "plant",
+                "taxon_group",
+                "crop"
+              ]
+            },
+            "taxonomy": {
+              "$ref": "#/$defs/taxonomy"
+            },
+            "external_matches": {
+              "description": "Evidence-backed matches to plant concepts in external datasets. The target is identified by its own URI.",
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "uri": {
+                            "description": "The absolute URI identifying the item in the external dataset.",
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "match": {
+                            "description": "How the external item's scope compares with this entity's scope.",
+                            "type": "string",
+                            "enum": [
+                              "exact",
+                              "broader",
+                              "narrower"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "uri",
+                          "match"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "environment": {
+              "$ref": "#/$defs/environment"
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/lifecycle"
+            },
+            "growth_rate": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "measurement": {
+                            "$ref": "#/$defs/common/$defs/quantity"
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false,
+                        "minProperties": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "mature_size": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "height": {
+                            "allOf": [
+                              {
+                                "$ref": "#/$defs/common/$defs/quantity"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "unit": {
+                                    "type": "string",
+                                    "enum": [
+                                      "mm",
+                                      "cm",
+                                      "m",
+                                      "in",
+                                      "ft"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "min": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "max": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "spread": {
+                            "allOf": [
+                              {
+                                "$ref": "#/$defs/common/$defs/quantity"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "unit": {
+                                    "type": "string",
+                                    "enum": [
+                                      "mm",
+                                      "cm",
+                                      "m",
+                                      "in",
+                                      "ft"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "min": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "max": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "time_to_maturity": {
+                            "allOf": [
+                              {
+                                "$ref": "#/$defs/common/$defs/quantity"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "unit": {
+                                    "type": "string",
+                                    "enum": [
+                                      "day",
+                                      "week",
+                                      "month",
+                                      "year"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "min": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  },
+                                  "max": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "required": [],
+                        "additionalProperties": false,
+                        "minProperties": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "phenology": {
+              "$ref": "#/$defs/phenology"
+            },
+            "geography": {
+              "type": "object",
+              "properties": {
+                "origin": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/location"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "distribution": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "location": {
+                                "$ref": "#/$defs/common/$defs/location"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "native",
+                                  "introduced",
+                                  "naturalised",
+                                  "invasive",
+                                  "cultivated",
+                                  "unknown"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "location",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "habitat": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "aspect": {
+              "type": "object",
+              "properties": {
+                "coloring": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "parts": {
+                                "$ref": "#/$defs/common/$defs/strings"
+                              },
+                              "colors": {
+                                "$ref": "#/$defs/common/$defs/strings"
+                              },
+                              "qualifiers": {
+                                "$ref": "#/$defs/common/$defs/strings"
+                              }
+                            },
+                            "required": [
+                              "parts",
+                              "colors"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "odour": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "parts": {
+                                "$ref": "#/$defs/common/$defs/strings"
+                              },
+                              "description": {
+                                "$ref": "#/$defs/common/$defs/text"
+                              }
+                            },
+                            "required": [
+                              "description"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "uses": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/uses/$defs/use"
+              }
+            },
+            "toxicity": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/uses/$defs/toxicity"
+              }
+            },
+            "problems": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/statement"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "target": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "entity_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "entity_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "record_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  }
+                                },
+                                "required": [
+                                  "record_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "dataset_id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                                  },
+                                  "original_id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "dataset_id",
+                                  "original_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "rank": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "susceptibility": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "advice": {
+                            "$ref": "#/$defs/common/$defs/text"
+                          }
+                        },
+                        "required": [
+                          "target"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "propagation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cultivation/$defs/propagation"
+              }
+            },
+            "cultivation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cultivation/$defs/cultivation"
+              }
+            },
+            "harvest": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cultivation/$defs/harvest"
+              }
+            },
+            "subjective_qualifiers": {
+              "type": "object",
+              "properties": {
+                "difficulty": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/statement"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "object",
+                            "properties": {
+                              "rating": {
+                                "type": "number"
+                              },
+                              "scale": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "min": {
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "type": "number"
+                                  },
+                                  "labels": {
+                                    "$ref": "#/$defs/common/$defs/strings"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "min",
+                                  "max"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "rating",
+                              "scale"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "records": {
+      "title": "Datasets, immutable source records, citations, and media",
+      "$defs": {
+        "dataset": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "homepage": {
+              "type": "string",
+              "format": "uri"
+            },
+            "edition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publication_type": {
+              "type": "string",
+              "enum": [
+                "database",
+                "wiki",
+                "website",
+                "book",
+                "study",
+                "other"
+              ]
+            },
+            "default_rights": {
+              "$ref": "#/$defs/common/$defs/rights"
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "extensions": {
+              "$ref": "#/$defs/common/$defs/extensions"
+            }
+          },
+          "required": [
+            "id",
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "record": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "dataset_id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "original_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "original_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "record_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_modified_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "captured_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "supersedes": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "payload": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "data": {}
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "artifact": {
+                      "$ref": "#/$defs/common/$defs/artifact"
+                    }
+                  },
+                  "required": [
+                    "artifact"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "rights": {
+              "$ref": "#/$defs/common/$defs/rights"
+            },
+            "derived_from_record_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/common/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "derivation": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "input_pointers": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/common/$defs/source_pointer"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "method",
+                "version",
+                "input_pointers"
+              ],
+              "additionalProperties": false
+            },
+            "unmapped": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "path",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "extensions": {
+              "$ref": "#/$defs/common/$defs/extensions"
+            }
+          },
+          "required": [
+            "id",
+            "dataset_id",
+            "original_id",
+            "payload"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "derivation": [
+              "derived_from_record_ids"
+            ]
+          }
+        },
+        "citation": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "record_id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "original_token": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "resolved",
+                "unresolved"
+              ]
+            },
+            "raw_text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authors": {
+              "$ref": "#/$defs/common/$defs/strings"
+            },
+            "publication_date": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "identifiers": {
+              "$ref": "#/$defs/common/$defs/strings"
+            },
+            "derived_from_citation_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/common/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "extensions": {
+              "$ref": "#/$defs/common/$defs/extensions"
+            }
+          },
+          "required": [
+            "id",
+            "record_id",
+            "original_token",
+            "status"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "resolved"
+                  }
+                }
+              },
+              "then": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "raw_text"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "title"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "uri"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "identifiers"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "asset": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "record_id": {
+              "$ref": "#/$defs/common/$defs/id"
+            },
+            "source_path": {
+              "type": "string",
+              "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+            },
+            "original_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "original_filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "audio",
+                "document",
+                "other"
+              ]
+            },
+            "artifact": {
+              "$ref": "#/$defs/common/$defs/artifact"
+            },
+            "remote_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "rights": {
+              "$ref": "#/$defs/common/$defs/rights"
+            },
+            "derived_from_asset_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/common/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "changes": {
+              "$ref": "#/$defs/common/$defs/strings"
+            },
+            "extensions": {
+              "$ref": "#/$defs/common/$defs/extensions"
+            }
+          },
+          "required": [
+            "id",
+            "record_id",
+            "source_path",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "artifact"
+              ]
+            },
+            {
+              "required": [
+                "remote_uri"
+              ]
+            },
+            {
+              "required": [
+                "original_filename"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "statement": {
+      "title": "A value with evidence and optional context",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/common/$defs/id"
+        },
+        "value": {},
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_id": {
+                "$ref": "#/$defs/common/$defs/id"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+              },
+              "locator": {
+                "$ref": "#/$defs/common/$defs/locator"
+              },
+              "original": {},
+              "citation_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/common/$defs/id"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "record_id",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "context": {
+          "$ref": "#/$defs/common/$defs/context"
+        },
+        "rights": {
+          "$ref": "#/$defs/common/$defs/rights"
+        },
+        "assessment": {
+          "$ref": "#/$defs/common/$defs/assessment"
+        },
+        "derivation": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input_statement_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/common/$defs/id"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "method",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "$ref": "#/$defs/common/$defs/extensions"
+        }
+      },
+      "required": [
+        "id",
+        "value",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "taxonomy": {
+      "title": "Source-attributed taxonomic names and classifications",
+      "type": "object",
+      "properties": {
+        "accepted": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/taxonomy/$defs/name"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "synonyms": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/taxonomy/$defs/name"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "hierarchy": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/statement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "rank": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "author": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "entity_id": {
+                          "$ref": "#/$defs/common/$defs/id"
+                        }
+                      },
+                      "required": [
+                        "rank",
+                        "name"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "$defs": {
+        "name": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rank": {
+              "type": "string",
+              "enum": [
+                "kingdom",
+                "division",
+                "phylum",
+                "class",
+                "order",
+                "family",
+                "subfamily",
+                "tribe",
+                "subtribe",
+                "genus",
+                "subgenus",
+                "section",
+                "subsection",
+                "series",
+                "subseries",
+                "species",
+                "subspecies",
+                "varietas",
+                "subvarietas",
+                "forma",
+                "subforma",
+                "cultivargroup",
+                "cultivar",
+                "hybrid",
+                "strain",
+                "unranked",
+                "other"
+              ]
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name_parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rank": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "rank",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "according_to": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "entity_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                    }
+                  },
+                  "required": [
+                    "entity_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "record_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                    }
+                  },
+                  "required": [
+                    "record_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "dataset_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                    },
+                    "original_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "dataset_id",
+                    "original_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "rank": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "hybrid_parents": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "entity_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                      }
+                    },
+                    "required": [
+                      "entity_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "record_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                      }
+                    },
+                    "required": [
+                      "record_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "dataset_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"
+                      },
+                      "original_id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "dataset_id",
+                      "original_id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rank": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "extensions": {
+              "$ref": "#/$defs/common/$defs/extensions"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "uses": {
+      "title": "Plant uses and qualified toxicity reports",
+      "$defs": {
+        "use": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/statement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "edible",
+                        "medicinal",
+                        "material",
+                        "functional",
+                        "ornamental",
+                        "other"
+                      ]
+                    },
+                    "parts": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "not_parts": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "tags": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "products": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "preparations": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "advice": {
+                      "$ref": "#/$defs/common/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "minProperties": 2
+                }
+              }
+            }
+          ]
+        },
+        "toxicity": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/statement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "parts": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "not_parts": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "affected_organisms": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "route": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "preparations": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "effects": {
+                      "$ref": "#/$defs/common/$defs/strings"
+                    },
+                    "severity": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dose": {
+                      "$ref": "#/$defs/common/$defs/quantity"
+                    },
+                    "advice": {
+                      "$ref": "#/$defs/common/$defs/text"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

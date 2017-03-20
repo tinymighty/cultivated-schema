@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/cultivation.json",
+  "title": "Propagation, cultivation, schedules, and harvest",
+  "$defs": {
+    "propagation": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/statement.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "advice": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                },
+                "germination_time": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "day",
+                            "week",
+                            "month"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "temperature": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "celsius",
+                            "fahrenheit"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "pretreatments": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "requires_stratification": {
+                  "type": "boolean"
+                },
+                "requires_scarification": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        }
+      ]
+    },
+    "cultivation": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/statement.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "practice": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "advice": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                },
+                "plant_spacing": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "mm",
+                            "cm",
+                            "m",
+                            "in",
+                            "ft"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "row_spacing": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "mm",
+                            "cm",
+                            "m",
+                            "in",
+                            "ft"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "planting_pattern": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "days_to_maturity": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "day",
+                            "week",
+                            "month",
+                            "year"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "basis"
+                      ]
+                    }
+                  ]
+                },
+                "schedules": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "relative_to": {
+                        "type": "string",
+                        "enum": [
+                          "first_frost",
+                          "last_frost",
+                          "seeding",
+                          "transplanting",
+                          "germination",
+                          "harvest"
+                        ]
+                      },
+                      "offset": {
+                        "allOf": [
+                          {
+                            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "unit": {
+                                "type": "string",
+                                "enum": [
+                                  "day",
+                                  "week",
+                                  "month"
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "season": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "event",
+                      "relative_to",
+                      "offset"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "succession_interval": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "type": "string",
+                          "enum": [
+                            "day",
+                            "week",
+                            "month"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        }
+      ]
+    },
+    "harvest": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/statement.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "parts": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+                },
+                "advice": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                },
+                "storage": {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                },
+                "requires_processing": {
+                  "type": "boolean"
+                },
+                "storable": {
+                  "type": "boolean"
+                },
+                "window": {
+                  "description": "The harvest period, expressed as a duration or as a local end-of-season condition.",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "const": "duration"
+                        },
+                        "duration": {
+                          "description": "How long harvesting can continue once the harvest window opens.",
+                          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/duration",
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "enum": [
+                                "day",
+                                "week",
+                                "month"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "duration"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "const": "until_event"
+                        },
+                        "event": {
+                          "description": "The end of the applicable growing season. Its timing depends on the local growing context.",
+                          "const": "end_of_season"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "event"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

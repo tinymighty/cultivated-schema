@@ -1,320 +1,3368 @@
 {
-  "descriptions": {
-    "overview": {
-      "en": [
+  "schema_version": "1.0.0",
+  "datasets": [
+    {
+      "id": "dataset:practicalplants",
+      "title": "Practical Plants recovered export",
+      "edition": "practicalplants-redux/data/plants",
+      "publication_type": "database",
+      "default_rights": {
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "dataset:folia",
+      "title": "Folia scrape",
+      "edition": "transformer/output/01-folia.jsonl",
+      "publication_type": "database",
+      "default_rights": {
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "dataset:rhs",
+      "title": "RHS scrape",
+      "edition": "transformer/output/rhs-non-stubs.jl",
+      "publication_type": "database",
+      "default_rights": {
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "dataset:candide-historical",
+      "title": "Historical Candide merged export",
+      "edition": "uk-db-json/dumps/02.jsonl",
+      "publication_type": "database",
+      "default_rights": {
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "dataset:seedtime",
+      "title": "Seedtime scrape",
+      "edition": "2025-02",
+      "publication_type": "database",
+      "default_rights": {
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "dataset:candide",
+      "title": "Candide GraphQL sample",
+      "edition": "scrape-candide/test.json",
+      "publication_type": "database",
+      "default_rights": {
+        "status": "unknown"
+      }
+    },
+    {
+      "id": "dataset:plantlightdb",
+      "title": "Plant Light Database",
+      "homepage": "https://plantlightdb.com/?q=",
+      "edition": "2026-11-18"
+    }
+  ],
+  "records": [
+    {
+      "id": "record:practicalplants:arbutus:local",
+      "dataset_id": "dataset:practicalplants",
+      "original_id": "sql:36",
+      "payload": {
+        "data": {
+          "schemaVersion": "2.0.0",
+          "id": "plant:arbutus-unedo",
+          "slug": "arbutus-unedo",
+          "recoveryId": "sql:36",
+          "legacyTitles": [
+            "Arbutus_unedo"
+          ],
+          "growth": {
+            "habit": "tree",
+            "secondaryHabit": "shrub",
+            "lifeCycle": "perennial",
+            "foliage": "deciduous",
+            "woodiness": "woody",
+            "growthRate": "moderate",
+            "flowerColors": [
+              "white",
+              "pink"
+            ],
+            "pollinators": [
+              "insects"
+            ],
+            "fertilityTypes": [
+              "Self fertile",
+              "Insects"
+            ],
+            "flowerType": "hermaphrodite",
+            "heightMeters": 9,
+            "spreadMeters": 8
+          },
+          "conditions": {
+            "soil": {
+              "ph": [
+                "acid",
+                "neutral",
+                "alkaline"
+              ],
+              "textures": [
+                "sandy",
+                "loamy",
+                "heavy-clay"
+              ],
+              "drainage": "well drained"
+            },
+            "light": [
+              "full-sun"
+            ],
+            "shadeTolerance": "light-shade",
+            "water": "moderate",
+            "hardinessZone": {
+              "min": 7
+            },
+            "tolerances": [
+              "high wind",
+              "maritime exposure"
+            ]
+          },
+          "uses": [
+            {
+              "category": "edible",
+              "parts": [
+                "Fruit"
+              ],
+              "products": [
+                "Fresh fruit"
+              ],
+              "title": "Fresh fruit",
+              "preparations": [
+                "Fresh"
+              ]
+            },
+            {
+              "category": "edible",
+              "parts": [
+                "Fruit"
+              ],
+              "products": [
+                "Jam",
+                "Jelly"
+              ],
+              "title": "Jam, Jelly",
+              "preparations": [
+                "Cooked"
+              ]
+            },
+            {
+              "category": "edible",
+              "parts": [
+                "Fruit"
+              ],
+              "products": [
+                "Alcohol"
+              ],
+              "title": "Alcohol",
+              "preparations": [
+                "Fermented"
+              ]
+            },
+            {
+              "category": "material",
+              "parts": [
+                "Wood"
+              ],
+              "products": [
+                "Timber",
+                "Woodworking",
+                "Carpentry",
+                "Turning"
+              ],
+              "title": "Timber, Woodworking, Carpentry, Turning"
+            },
+            {
+              "category": "material",
+              "parts": [
+                "Wood"
+              ],
+              "products": [
+                "Firewood",
+                "Charcoal"
+              ],
+              "title": "Firewood, Charcoal"
+            },
+            {
+              "category": "material",
+              "parts": [
+                "Bark"
+              ],
+              "products": [
+                "Tannin"
+              ],
+              "title": "Tannin"
+            },
+            {
+              "category": "medicinal",
+              "parts": [
+                "Flowers"
+              ],
+              "products": [
+                "Diaphoretic"
+              ],
+              "title": "Diaphoretic"
+            },
+            {
+              "category": "medicinal",
+              "parts": [
+                "Leaves, Bark, Roots"
+              ],
+              "products": [
+                "Astringent",
+                "Diuretic",
+                "Antiseptic"
+              ],
+              "title": "Astringent, Diuretic, Antiseptic"
+            }
+          ],
+          "ecology": {
+            "niches": [
+              "Canopy",
+              "Secondary canopy"
+            ],
+            "functions": []
+          },
+          "propagation": [
+            {
+              "method": "seed",
+              "details": "The seed is best surface sown in a cold frame as soon as it is ripe. Stored seed should be soaked  for 5 - 6 days in warm water and then surface sown in a shady position in a greenhouse[[ref:PFAFimport-78]]. Do not allow the compost to become dry. 6 weeks cold stratification helps[[ref:PFAFimport-134]]. The seed usually germinates well in 2 - 3 months at 20°c[[ref:PFAFimport-134]]. Seedlings are prone to damp off[[ref:PFAFimport-184]], they are best transplanted to individual pots as soon as they are large enough to handle and should be kept well ventilated. Grow them on in a greenhouse for their first winter and then plant out in late spring after the last expected frosts[[ref:pfaf]]."
+            },
+            {
+              "method": "cutting"
+            },
+            {
+              "method": "layering"
+            },
+            {
+              "details": "Cna germinate by seed, basal cuttings in late winter[[ref:PFAFimport-200]], by cuttings of mature wood of the current season's growth, November/December [Britain] in a frame. Poor percentage[[ref:PFAFimport-78]] and also layering of young wood - can take 2 years[[ref:PFAFimport-1]][[ref:PFAFimport-200]]."
+            }
+          ],
+          "cultivation": [
+            "Requires a nutrient-rich well-drained moisture-retentive soil in sun or semi-shade and shelter from cold drying winds, especially when young[[ref:PFAFimport-11]][[ref:PFAFimport-200]]. Grows well in heavy clay soils and in dry soils. Most species in this genus require a lime-free soil but this species is fairly lime tolerant[[ref:PFAFimport-11]][[ref:PFAFimport-200]]. Succeeds in fairly exposed maritime positions[[ref:PFAFimport-166]][[ref:PFAFimport-200]].  Tolerates industrial pollution[[ref:PFAFimport-200]].  Plants have withstood temperatures down to -16°c without injury at Kew[[ref:PFAFimport-11]]. They grow very well in S.W. England, fruiting well in Cornwall[[ref:PFAFimport-49]][[ref:PFAFimport-59]].\nPlants resent root disturbance and are best placed in their final positions whilst young[[ref:PFAFimport-11]][[ref:PFAFimport-134]]. Give them some protection in their first winter.",
+            "There are a number of named varieties[[ref:PFAFimport-183]] developed for their ornamental value. 'Elfin King', 'Croomei' and 'Rubra' are all small forms that fruit well when small[[ref:PFAFimport-182]]. The variety 'Rubra' was 1.2 metres tall at Kew in late 1990 and was laden down with fruits and flowers[K]. 'Elfin King' only reaches a height of 1 metre, comes into bearing when young and fruits well[[ref:PFAFimport-183]]. It is ideal for container culture[[ref:PFAFimport-183]]. 'Croomei' is said to be a more reliable fruiting form[[ref:PFAFimport-49]]."
+          ],
+          "scientificName": "Arbutus unedo",
+          "genus": "Arbutus",
+          "family": "Ericaceae",
+          "summary": "a deciduous fruit tree or shrub of the Arbutus genus in the family Ericaceae. It makes great firewood and an interesting fruit for alcohol or jam.",
+          "range": "S. Europe and S.W. Ireland.",
+          "habitat": "Woodland, scrub and rocky hillsides, often on limestone and sandstone[[ref:PFAFimport-17]][[ref:PFAFimport-45]].",
+          "botanicalDescription": "Arbutus unedo is a large shrub, which can rarely grow up to 15m tall and wide.  Naturally it will grow into a rounded shrub, but with selective pruning can be encouraged to grow as a tree. It has dark green glossy serrated leaves approximately 4-8cm long. Flowers are white and urn shaped and appear in clusters of 10-30. As the tree ages, the dull outer bark peels to reveal red bark beneath. It bears a large amount of small red fruits during autumn.",
+          "primaryImage": "Arbutus unedo off Bayshore Drive at Coal Harbour.jpg",
+          "cropNotes": "The strawberry tree flowers in November and December, the fruit takes 12 months to ripen and so the tree carries both mature fruit and flowers at the same time and is incredibly beautiful at this time. The flowers have a soft honey scent[[ref:PFAFimport-245]].",
+          "commonNames": [
+            "Strawberry Tree"
+          ],
+          "environmentNotes": {
+            "wind": "Yes",
+            "maritime": "Yes",
+            "pollution": "No",
+            "toleratesNutritionallyPoorSoil": "No",
+            "drought": "intolerant"
+          },
+          "useNotes": {
+            "medicinal": "The strawberry tree is little used in herbalism, though it does deserve modern investigation[[ref:PFAFimport-268]]. All parts of the plant contain ethyl gallate, a substance that possesses strong antibiotic activity against the Mycobacterium bacteria[[ref:PFAFimport-268]].\nThe leaves, bark and root are astringent and diuretic[[ref:PFAFimport-7]][[ref:PFAFimport-46]][[ref:PFAFimport-268]]. They are also a renal antiseptic[[ref:PFAFimport-7]] and so are of use in the treatment of affections of the urinary system such as cystitis and urethritis[[ref:PFAFimport-254]]. Their astringent action makes them of use in the treatment of diarrhoea and dysentery and, like many other astringent plants, a gargle can be made for treating sore and irritated throats[[ref:PFAFimport-254]]. The leaves are gathered in the summer and dried for later use[[ref:PFAFimport-7]].  The flowers are weakly diaphoretic[[ref:PFAFimport-268]]."
+          },
+          "legacyUseFields": {
+            "commonUseDescription": "Fruit"
+          },
+          "propagationNotes": {
+            "seedRequiresScarification": "No",
+            "seedRequiresSmokification": "No",
+            "seedRequiresStratification": "No",
+            "cuttingType": "hard wood"
+          },
+          "references": [
+            {
+              "id": "PFAFimport-1",
+              "text": "F. Chittendon. RHS Dictionary of Plants plus Supplement. 1956 Oxford University Press 32202/01/01",
+              "fields": {
+                "author": "F. Chittendon.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-1",
+                "publisher": "Oxford University Press",
+                "title": "RHS Dictionary of Plants plus Supplement. 1956",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-11",
+              "text": "Bean. W. Trees and Shrubs Hardy in Great Britain. Vol 1 - 4 and Supplement. Murray 32202/01/01",
+              "fields": {
+                "author": "Bean. W.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-11",
+                "publisher": "Murray",
+                "title": "Trees and Shrubs Hardy in Great Britain. Vol 1 - 4 and Supplement.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-134",
+              "text": "Rice. G. (Editor) Growing from Seed. Volume 2. Thompson and Morgan. 32202/01/01",
+              "fields": {
+                "author": "Rice. G. (Editor)",
+                "date": "32202/01/01",
+                "name": "PFAFimport-134",
+                "publisher": "Thompson and Morgan.",
+                "title": "Growing from Seed. Volume 2.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-148",
+              "text": "Niebuhr. A. D. Herbs of Greece. Herb Society of America. 32202/01/01",
+              "fields": {
+                "author": "Niebuhr. A. D.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-148",
+                "publisher": "Herb Society of America.",
+                "title": "Herbs of Greece.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-166",
+              "text": "Taylor. J. The Milder Garden. Dent 32202/01/01",
+              "fields": {
+                "author": "Taylor. J.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-166",
+                "publisher": "Dent",
+                "title": "The Milder Garden.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-17",
+              "text": "Clapham, Tootin and Warburg. Flora of the British Isles. Cambridge University Press 32202/01/01",
+              "fields": {
+                "author": "Clapham, Tootin and Warburg.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-17",
+                "publisher": "Cambridge University Press",
+                "title": "Flora of the British Isles.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-182",
+              "text": "Thomas. G. S. Ornamental Shrubs, Climbers and Bamboos. Murray 32202/01/01 ISBN 0-7195-5043-2",
+              "fields": {
+                "author": "Thomas. G. S.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-7195-5043-2",
+                "name": "PFAFimport-182",
+                "publisher": "Murray",
+                "title": "Ornamental Shrubs, Climbers and Bamboos.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-183",
+              "text": "Facciola. S. Cornucopia - A Source Book of Edible Plants. Kampong Publications 32202/01/01 ISBN 0-9628087-0-9",
+              "fields": {
+                "author": "Facciola. S.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-9628087-0-9",
+                "name": "PFAFimport-183",
+                "publisher": "Kampong Publications",
+                "title": "Cornucopia - A Source Book of Edible Plants.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-184",
+              "text": "Phillips. R. & Rix. M. Shrubs. Pan Books 32202/01/01 ISBN 0-330-30258-2",
+              "fields": {
+                "author": "Phillips. R. & Rix. M.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-330-30258-2",
+                "name": "PFAFimport-184",
+                "publisher": "Pan Books",
+                "title": "Shrubs.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-2",
+              "text": "Hedrick. U. P. Sturtevant's Edible Plants of the World. Dover Publications 32202/01/01 ISBN 0-486-20459-6",
+              "fields": {
+                "author": "Hedrick. U. P.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-486-20459-6",
+                "name": "PFAFimport-2",
+                "publisher": "Dover Publications",
+                "title": "Sturtevant's Edible Plants of the World.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-200",
+              "text": "Huxley. A. The New RHS Dictionary of Gardening. 1992. MacMillan Press 32202/01/01 ISBN 0-333-47494-5",
+              "fields": {
+                "author": "Huxley. A.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-333-47494-5",
+                "name": "PFAFimport-200",
+                "publisher": "MacMillan Press",
+                "title": "The New RHS Dictionary of Gardening. 1992.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-245",
+              "text": "Genders. R. Scented Flora of the World. Robert Hale. London. 32202/01/01 ISBN 0-7090-5440-8",
+              "fields": {
+                "author": "Genders. R.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-7090-5440-8",
+                "name": "PFAFimport-245",
+                "publisher": "Robert Hale. London.",
+                "title": "Scented Flora of the World.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-254",
+              "text": "Chevallier. A. The Encyclopedia of Medicinal Plants Dorling Kindersley. London 32202/01/01 ISBN 9-780751-303148",
+              "fields": {
+                "author": "Chevallier. A.",
+                "date": "32202/01/01",
+                "id": "ISBN 9-780751-303148",
+                "name": "PFAFimport-254",
+                "publisher": "Dorling Kindersley. London",
+                "title": "The Encyclopedia of Medicinal Plants",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-268",
+              "text": "Stuart. M. (Editor) The Encyclopedia of Herbs and Herbalism Orbis Publishing. London. 32202/01/01 ISBN 0-85613-067-2",
+              "fields": {
+                "author": "Stuart. M. (Editor)",
+                "date": "32202/01/01",
+                "id": "ISBN 0-85613-067-2",
+                "name": "PFAFimport-268",
+                "publisher": "Orbis Publishing. London.",
+                "title": "The Encyclopedia of Herbs and Herbalism",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-3",
+              "text": "Simmons. A. E. Growing Unusual Fruit. David and Charles 32202/01/01 ISBN 0-7153-5531-7",
+              "fields": {
+                "author": "Simmons. A. E.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-7153-5531-7",
+                "name": "PFAFimport-3",
+                "publisher": "David and Charles",
+                "title": "Growing Unusual Fruit.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-4",
+              "text": "Grieve. A Modern Herbal. Penguin 32202/01/01 ISBN 0-14-046-440-9",
+              "fields": {
+                "author": "Grieve.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-14-046-440-9",
+                "name": "PFAFimport-4",
+                "publisher": "Penguin",
+                "title": "A Modern Herbal.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-45",
+              "text": "Polunin. O. Flowers of Greece and the Balkans. Oxford University Press 32202/01/01 ISBN 0-19-217626-9",
+              "fields": {
+                "author": "Polunin. O.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-19-217626-9",
+                "name": "PFAFimport-45",
+                "publisher": "Oxford University Press",
+                "title": "Flowers of Greece and the Balkans.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-46",
+              "text": "Uphof. J. C. Th. Dictionary of Economic Plants. Weinheim 32202/01/01",
+              "fields": {
+                "author": "Uphof. J. C. Th.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-46",
+                "publisher": "Weinheim",
+                "title": "Dictionary of Economic Plants.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-49",
+              "text": "Arnold-Forster. Shrubs for the Milder Counties.",
+              "fields": {
+                "author": "Arnold-Forster.",
+                "name": "PFAFimport-49",
+                "title": "Shrubs for the Milder Counties.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-5",
+              "text": "Mabey. R. Food for Free. Collins 32202/01/01 ISBN 0-00-219060-5",
+              "fields": {
+                "author": "Mabey. R.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-00-219060-5",
+                "name": "PFAFimport-5",
+                "publisher": "Collins",
+                "title": "Food for Free.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-59",
+              "text": "Thurston. Trees and Shrubs in Cornwall.",
+              "fields": {
+                "author": "Thurston.",
+                "name": "PFAFimport-59",
+                "title": "Trees and Shrubs in Cornwall.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-61",
+              "text": "Usher. G. A Dictionary of Plants Used by Man. Constable 32202/01/01 ISBN 0094579202",
+              "fields": {
+                "author": "Usher. G.",
+                "date": "32202/01/01",
+                "id": "ISBN 0094579202",
+                "name": "PFAFimport-61",
+                "publisher": "Constable",
+                "title": "A Dictionary of Plants Used by Man.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-7",
+              "text": "Chiej. R. Encyclopaedia of Medicinal Plants. MacDonald 32202/01/01 ISBN 0-356-10541-5",
+              "fields": {
+                "author": "Chiej. R.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-356-10541-5",
+                "name": "PFAFimport-7",
+                "publisher": "MacDonald",
+                "title": "Encyclopaedia of Medicinal Plants.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-78",
+              "text": "Sheat. W. G. Propagation of Trees, Shrubs and Conifers. MacMillan and Co 32202/01/01",
+              "fields": {
+                "author": "Sheat. W. G.",
+                "date": "32202/01/01",
+                "name": "PFAFimport-78",
+                "publisher": "MacMillan and Co",
+                "title": "Propagation of Trees, Shrubs and Conifers.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "PFAFimport-89",
+              "text": "Polunin. O. and Huxley. A. Flowers of the Mediterranean. Hogarth Press 32202/01/01 ISBN 0-7012-0784-1",
+              "fields": {
+                "author": "Polunin. O. and Huxley. A.",
+                "date": "32202/01/01",
+                "id": "ISBN 0-7012-0784-1",
+                "name": "PFAFimport-89",
+                "publisher": "Hogarth Press",
+                "title": "Flowers of the Mediterranean.",
+                "type": "book"
+              }
+            },
+            {
+              "id": "archive:cernunnos-6",
+              "text": "www.cernunnos.es Cernunnos (2012/07/26)",
+              "links": [
+                {
+                  "url": "https://practicalplants.org/w/index.php?title=Www.cernunnos.es&action=edit&redlink=1",
+                  "label": "www.cernunnos.es"
+                }
+              ]
+            },
+            {
+              "id": "archive:pfaf-1",
+              "text": "Fern, Ken www.pfaf.org Plants For a Future (2012/07/27)",
+              "links": [
+                {
+                  "url": "https://practicalplants.org/w/index.php?title=Www.pfaf.org&action=edit&redlink=1",
+                  "label": "www.pfaf.org"
+                }
+              ]
+            },
+            {
+              "id": "cernunnos",
+              "text": "Cernunnos 2012/07/26 www.cernunnos.es",
+              "fields": {
+                "date": "2012/07/26",
+                "id": "www.cernunnos.es",
+                "name": "cernunnos",
+                "publisher": "Cernunnos",
+                "type": "website"
+              }
+            },
+            {
+              "id": "pfaf",
+              "text": "Fern, Ken Plants For a Future 2012/07/27 www.pfaf.org",
+              "fields": {
+                "author": "Fern, Ken",
+                "date": "2012/07/27",
+                "id": "www.pfaf.org",
+                "name": "pfaf",
+                "publisher": "Plants For a Future",
+                "type": "website"
+              }
+            },
+            {
+              "id": "wikipedia",
+              "text": "Wikipedia 2012/07/27 www.wikipedia.org",
+              "fields": {
+                "date": "2012/07/27",
+                "id": "www.wikipedia.org",
+                "name": "wikipedia",
+                "publisher": "Wikipedia",
+                "type": "website"
+              }
+            }
+          ]
+        }
+      },
+      "unmapped": [
         {
-          "content": "Arbutus unedo is an evergreen shrub or tree native to parts of the Mediterranian and Western Europe[0] often occuring as part of scrub or heathland[1]. It's commonly planted in gardens as a decorative shrub for it's vivid and glossy evergreen foliage, attractive twisting stems, and clusters of white bell-shaped flowers which develop into a bounty of fleshy round red fruits[0] 1-3cm in diameter. It succeeds in poor, even rocky, soils[1] and is well adapted to dry summer conditions[0]. Traditinally prized as a wood for charcoal production[1] and as a fruit for liquers and preserves[2].",
-          "license": "Copyright Andru Vallance 2016. All rights reserved",
-          "authors": ["Andru Vallance"],
-          "refs": ["0", "5", "4"]
+          "path": "/legacyUseFields",
+          "reason": "Preserved source-specific use fields"
         }
       ]
     },
-    "morphology": {
-      "en": [
+    {
+      "id": "record:folia:4325:local",
+      "dataset_id": "dataset:folia",
+      "original_id": "4325",
+      "payload": {
+        "data": {
+          "$meta": {
+            "type": "plantUK",
+            "created": 0,
+            "updated": 0,
+            "review": [],
+            "extracts": [
+              {
+                "source": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo",
+                "field": "overview",
+                "text": "Due to its presence in South West Ireland, it is also known as Irish strawberry tree, and Killarney strawberry tree."
+              },
+              {
+                "source": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo",
+                "field": "overview",
+                "text": "The leaves are dark green and glossy, 5-10 cm long and 2-3 cm broad, with a serrated margin. [1]\r\n\r\nThe hermaphrodite flowers are white (rarely pale pink), bell-shaped, 4-6 mm diameter, produced panicles of 10-30 together in autumn. They are pollinated by bees. [1]\r\n\r\nThe fruit is a red berry, 1-2 cm diameter, with a rough surface, maturing 12 months at the same time as the next flowering. The fruit is edible.[1]\r\n\r\nThis is a broad leafed evergreen tree that stays under 12 ft. tall, although some varieties will attain 40 ft. tall.  When mature it acquires a rounded canopy habit, gnarled trunk and branches and deeply-ridged bark.  It will grow best in zones 7 - 11 and will tolerate drought.  Needs protection from strong winds.[2]\r\n\r\nThe bark contains tannin for working leather or as a dye.  Although the fruit is edible it is also astringent.[3]"
+              },
+              {
+                "source": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo",
+                "field": "overview",
+                "text": "The fruit is edible, though many people find it bland and mealy; the name 'unedo' is explained by Pliny the Elder as being derived from unum edo \"I eat one\", which may seem an apt response to the flavour. [1]\r\n\r\nA traditional liquor know as Madrono is made from the strawberry tree fruit (A. mensiesii).[2]"
+              }
+            ],
+            "sources": [
+              "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo"
+            ]
+          },
+          "name": "Strawberry Tree",
+          "botanicalName": "Arbutus unedo",
+          "synonyms": [
+            "Unedo edulis",
+            "Arbutus vulgaris"
+          ],
+          "commonNames": [
+            "Irish Strawberry Tree",
+            "Killarney Strawberry Tree",
+            "Bearberry"
+          ],
+          "rank": "Species",
+          "cultivatedLifecycle": "Perennial",
+          "vegetativeCycle": "Evergreen",
+          "usdaHardinessZone": {
+            "min": 7,
+            "max": 10
+          },
+          "light": [
+            "Partial Sun"
+          ],
+          "soilMoisture": [
+            "Moist"
+          ],
+          "fruitingTime": [
+            "Autumn"
+          ],
+          "floweringTime": [
+            "Autumn"
+          ],
+          "plantType": [
+            "Fruit"
+          ]
+        }
+      },
+      "original_uri": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo"
+    },
+    {
+      "id": "record:rhs:1473:local",
+      "dataset_id": "dataset:rhs",
+      "original_id": "1473",
+      "payload": {
+        "data": {
+          "_type": "dict",
+          "how_to": [
+            {
+              "items": "<p data-facettype=\"cultivation\">\r\n                        <strong>Cultivation</strong>\r\n                        Grow in well-drained soil. Young plants are more frost-tender than mature plants\r\n                    </p>\n<p data-facettype=\"propagation\">\r\n                        <strong>Propagation</strong>\r\n                        <a href=\"http://www.rhs.org.uk/advicesearch/Profile.aspx?pid=433\">Propagate by seed</a> and <a href=\"http://www.rhs.org.uk/advicesearch/Profile.aspx?pid=404\">semi-hardwood</a> cuttings\r\n                    </p>\n<p>\r\n                        <strong>Suggested planting locations and garden types</strong>\r\n                        Low Maintenance\r\n                        Coastal  Patio &amp; Container Plants\r\n                    </p>",
+              "title": "How to grow"
+            },
+            {
+              "items": "<p data-facettype=\"pruning\">\r\n                        <strong>Pruning</strong> <a href=\"http://www.rhs.org.uk/advicesearch/Profile.aspx?pid=549\">Pruning group 1</a> \r\n                    </p>\n<p data-facettype=\"pruning\">\r\n                        <strong>Pests</strong>  Can get <a href=\"http://www.rhs.org.uk/advicesearch/Profile.aspx?pid=181\">aphids</a> \r\n                    </p>\n<p data-facettype=\"disease_resistance\">\r\n                        <strong>Diseases </strong>\r\n                        <a href=\"http://www.rhs.org.uk/advicesearch/Profile.aspx?pid=754\">Arbutus leaf spot</a> may be a problem\r\n                    </p>",
+              "title": "How to care"
+            }
+          ],
+          "url": "https://www.rhs.org.uk/Plants/1473/Arbutus-unedo/Details?returnurl=%2fplants%2fsearch-results%3fcontext%3db%25253D1010%252526hf%25253D10%252526l%25253Den%252526s%25253Ddesc%25252528plant_merged%25252529%252526sl%25253Dplants%26s%3ddesc(plant_merged)%26form-mode%3dtrue%26page%3d102%26aliaspath%3d%252fplants%252fsearch-results",
+          "header": {
+            "common_name": "strawberry tree",
+            "category": null,
+            "name": "Arbutus unedo",
+            "img": "https://apps.rhs.org.uk/plantselectorimages/detail/RHS_PUB0007929_158.JPG"
+          },
+          "attributes": {
+            "other_common_names": [
+              "strawberry tree",
+              "cane apple",
+              "Dalmatian strawberry",
+              "Killarney strawberry tree"
+            ],
+            "plant_range": "S Europe, SW Ireland, Asia Minor",
+            "genus": "Arbutus are evergreen trees and shrubs with small, bell-shaped creamy-white or pink flowers, and red, strawberry-like fruits in autumn",
+            "details": "A. unedo is a large evergreen shrub of bushy habit, with rough brown bark and dark green leathery leaves. Flowers urn-shaped, white, appearing as the strawberry-like red fruits, from the previous years flowers, ripen",
+            "family": "Ericaceae"
+          },
+          "data": {
+            "characteristics": {
+              "hardiness": "H5",
+              "foliage": "Evergreen",
+              "habit": "Bushy"
+            },
+            "soil": [
+              {
+                "Moisture": "Well-drained, Moist but well-drained"
+              },
+              {
+                "Soil": "Loam, Clay, Sand"
+              },
+              {
+                "pH": "Acid, Neutral"
+              }
+            ],
+            "colour": {
+              "autumn": {
+                "white": [
+                  "flower"
+                ],
+                "green": [
+                  "foliage"
+                ],
+                "red": [
+                  "fruit"
+                ]
+              },
+              "spring": {
+                "green": [
+                  "foliage"
+                ]
+              },
+              "winter": {
+                "green": [
+                  "foliage"
+                ]
+              },
+              "summer": {
+                "green": [
+                  "foliage"
+                ]
+              }
+            },
+            "sunlight": {
+              "aspect": "North-facing or East-facing or South-facing or West-facing",
+              "sunlight": [
+                "Full Sun"
+              ],
+              "exposure": "Sheltered"
+            },
+            "size": {
+              "ultimate_spread": "4-8 metres",
+              "ultimate_height": "4-8 metres",
+              "time_to_ultimate_height": "20-50 years"
+            }
+          },
+          "id": "Arbutus-unedo"
+        }
+      },
+      "original_uri": "https://www.rhs.org.uk/Plants/1473/Arbutus-unedo/Details?returnurl=%2fplants%2fsearch-results%3fcontext%3db%25253D1010%252526hf%25253D10%252526l%25253Den%252526s%25253Ddesc%25252528plant_merged%25252529%252526sl%25253Dplants%26s%3ddesc(plant_merged)%26form-mode%3dtrue%26page%3d102%26aliaspath%3d%252fplants%252fsearch-results"
+    },
+    {
+      "id": "record:candide-historical:arbutus:local",
+      "dataset_id": "dataset:candide-historical",
+      "original_id": "Arbutus unedo",
+      "payload": {
+        "data": {
+          "$meta": {
+            "type": "plant",
+            "extracts": [
+              {
+                "source": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo",
+                "field": "overview",
+                "text": "Due to its presence in South West Ireland, it is also known as Irish strawberry tree, and Killarney strawberry tree."
+              },
+              {
+                "source": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo",
+                "field": "overview",
+                "text": "The leaves are dark green and glossy, 5-10 cm long and 2-3 cm broad, with a serrated margin. [1]\r\n\r\nThe hermaphrodite flowers are white (rarely pale pink), bell-shaped, 4-6 mm diameter, produced panicles of 10-30 together in autumn. They are pollinated by bees. [1]\r\n\r\nThe fruit is a red berry, 1-2 cm diameter, with a rough surface, maturing 12 months at the same time as the next flowering. The fruit is edible.[1]\r\n\r\nThis is a broad leafed evergreen tree that stays under 12 ft. tall, although some varieties will attain 40 ft. tall.  When mature it acquires a rounded canopy habit, gnarled trunk and branches and deeply-ridged bark.  It will grow best in zones 7 - 11 and will tolerate drought.  Needs protection from strong winds.[2]\r\n\r\nThe bark contains tannin for working leather or as a dye.  Although the fruit is edible it is also astringent.[3]"
+              },
+              {
+                "source": "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo",
+                "field": "overview",
+                "text": "The fruit is edible, though many people find it bland and mealy; the name 'unedo' is explained by Pliny the Elder as being derived from unum edo \"I eat one\", which may seem an apt response to the flavour. [1]\r\n\r\nA traditional liquor know as Madrono is made from the strawberry tree fruit (A. mensiesii).[2]"
+              },
+              {
+                "source": "http://www.deeproot.co.uk/pbo/plantdetail.php?plantname=Arbutus%20unedo",
+                "field": "overview",
+                "text": "Attractive but very slow growing small tree, or often a multi-stemmed large shrub. Clusters of ivory-white flowers appear in Autumn at the same time as strawberry like red fruits ripen from the previous year. Glossy mid to dark green, toothed leaves. Peeling reddish-brown bark."
+              },
+              {
+                "source": "http://www.deeproot.co.uk/pbo/plantdetail.php?plantname=Arbutus%20unedo",
+                "field": "cultivation",
+                "text": "Most well drained soils, in sun or part shade. Prefers a slightly acid soil but is fairly lime tolerant. Quite drought tolerant once established and will grow in coastal locations. Gets to about 2.5m in 10 years.\nResponds well to light trimming. Prune branches in late winter if required."
+              },
+              {
+                "source": "http://www.deeproot.co.uk/pbo/plantdetail.php?plantname=Arbutus%20unedo",
+                "field": "propagation",
+                "text": "From seed or semi-ripe cuttings."
+              }
+            ],
+            "sources": [
+              "https://myfolia.com/plants/4325-strawberry-tree-arbutus-unedo"
+            ]
+          },
+          "name": "Kilarney strawberry tree",
+          "botanicalName": "Arbutus unedo",
+          "synonyms": [
+            "Unedo edulis",
+            "Arbutus vulgaris"
+          ],
+          "commonNames": [
+            "Kilarney strawberry tree"
+          ],
+          "rank": "Species",
+          "cultivatedLifecycle": "Perennial",
+          "vegetativeCycle": "Evergreen",
+          "usdaHardinessZone": {
+            "min": 8
+          },
+          "light": [
+            "Full Sun",
+            "Partial Sun"
+          ],
+          "soilMoisture": [
+            "Dry",
+            "Moist"
+          ],
+          "fruitingTime": [
+            "Autumn"
+          ],
+          "floweringTime": [
+            "Autumn"
+          ],
+          "plantType": [
+            "Fruit"
+          ],
+          "family": "Ericaceae",
+          "origin": "Europe, Eurasia",
+          "rhsHardinessZone": "H5",
+          "soilPH": [
+            "Acid"
+          ],
+          "growthMedium": [
+            "Sand"
+          ]
+        }
+      }
+    },
+    {
+      "id": "record:seedtime:191:2025-02",
+      "dataset_id": "dataset:seedtime",
+      "original_id": "191",
+      "payload": {
+        "data": {
+          "id": 191,
+          "crop_definition": {
+            "id": 32,
+            "action_relative_to_first_frost": "harvesting",
+            "color": "#72af2f",
+            "days_between_fall_seeding_and_transplanting": 28,
+            "days_between_seeding_and_transplanting": 28,
+            "days_to_maturity": 52,
+            "days_to_maturity_basis": "seeding",
+            "first_frost_offset": -56,
+            "frost_kill_temperature": null,
+            "growing_type": "transplanting",
+            "harvest_extend_to_end_of_season": false,
+            "harvest_window_days": 14,
+            "last_frost_offset": -56,
+            "plant_spacing_inches": 12.0,
+            "planting_pattern": "triangular",
+            "planting_schedule_season": "cool",
+            "row_spacing_inches": null,
+            "season": "fall",
+            "suggested_succession_spacing_days": 14
+          },
+          "deprecated": false,
+          "garden_crops_count": 193570,
+          "group": "common",
+          "name": "Lettuce",
+          "user_crop_preference": null,
+          "user_id": null
+        }
+      }
+    },
+    {
+      "id": "record:seedtime:69046:2025-02",
+      "dataset_id": "dataset:seedtime",
+      "original_id": "69046",
+      "payload": {
+        "data": {
+          "id": 69046,
+          "crop_definition": {
+            "id": 3431341,
+            "action_relative_to_first_frost": "harvesting",
+            "color": "#c15eb5",
+            "days_between_fall_seeding_and_transplanting": 56,
+            "days_between_seeding_and_transplanting": 70,
+            "days_to_maturity": 90,
+            "days_to_maturity_basis": "seeding",
+            "first_frost_offset": -133,
+            "frost_kill_temperature": null,
+            "growing_type": "transplanting",
+            "harvest_extend_to_end_of_season": true,
+            "harvest_window_days": null,
+            "last_frost_offset": -56,
+            "plant_spacing_inches": 12.0,
+            "planting_pattern": "triangular",
+            "planting_schedule_season": "warm",
+            "row_spacing_inches": 24.0,
+            "season": "spring",
+            "suggested_succession_spacing_days": 0
+          },
+          "deprecated": false,
+          "garden_crops_count": 1653,
+          "group": "herbs",
+          "name": "Anise Hyssop",
+          "user_crop_preference": null,
+          "user_id": null
+        }
+      }
+    },
+    {
+      "id": "record:seedtime:182:2025-02",
+      "dataset_id": "dataset:seedtime",
+      "original_id": "182",
+      "payload": {
+        "data": {
+          "id": 182,
+          "crop_definition": {
+            "id": 11,
+            "action_relative_to_first_frost": "harvesting",
+            "color": "#5bb66e",
+            "days_between_fall_seeding_and_transplanting": 21,
+            "days_between_seeding_and_transplanting": 28,
+            "days_to_maturity": 56,
+            "days_to_maturity_basis": "seeding",
+            "first_frost_offset": -98,
+            "frost_kill_temperature": null,
+            "growing_type": "transplanting",
+            "harvest_extend_to_end_of_season": false,
+            "harvest_window_days": 42,
+            "last_frost_offset": -14,
+            "plant_spacing_inches": 12.0,
+            "planting_pattern": "triangular",
+            "planting_schedule_season": "warm",
+            "row_spacing_inches": 24.0,
+            "season": "spring",
+            "suggested_succession_spacing_days": 42
+          },
+          "deprecated": false,
+          "garden_crops_count": 134498,
+          "group": "common",
+          "name": "Cucumber",
+          "user_crop_preference": null,
+          "user_id": null
+        }
+      }
+    },
+    {
+      "id": "record:seedtime:variety:169735:2025-02",
+      "dataset_id": "dataset:seedtime",
+      "original_id": "169735",
+      "payload": {
+        "data": {
+          "id": 169735,
+          "crop_definition": {
+            "id": 3432605,
+            "action_relative_to_first_frost": "harvesting",
+            "color": "#5bb66e",
+            "days_between_fall_seeding_and_transplanting": 21,
+            "days_between_seeding_and_transplanting": 28,
+            "days_to_maturity": 56,
+            "days_to_maturity_basis": "seeding",
+            "first_frost_offset": -98,
+            "frost_kill_temperature": null,
+            "growing_type": "transplanting",
+            "harvest_extend_to_end_of_season": false,
+            "harvest_window_days": 42,
+            "last_frost_offset": -14,
+            "plant_spacing_inches": 12,
+            "planting_pattern": "rectangular",
+            "planting_schedule_season": "warm",
+            "row_spacing_inches": 24,
+            "season": "spring",
+            "suggested_succession_spacing_days": 42
+          },
+          "crop_id": 182,
+          "deprecated": false,
+          "garden_crops_count": 43,
+          "name": "A&C",
+          "user_id": null
+        }
+      }
+    },
+    {
+      "id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:envelope",
+      "dataset_id": "dataset:candide",
+      "original_id": "d21dd203-90f7-4347-bf1e-9dc102b3e8cb",
+      "payload": {
+        "data": {
+          "__typename": "Plant",
+          "id": "d21dd203-90f7-4347-bf1e-9dc102b3e8cb",
+          "relevantImageId": "d8edd8f6-92c3-4371-98ec-b36e18c6ab4e",
+          "images": [
+            {
+              "id": "d8edd8f6-92c3-4371-98ec-b36e18c6ab4e",
+              "originalFilename": "r0_400301fa396a1b8b60b04b42a0bb25c3e2bbaca094ef88d5f68854f46a172bbb.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "CandideUK"
+              }
+            }
+          ],
+          "descendants": [],
+          "relatedPlants": [
+            {
+              "id": "79d32a24-017e-4397-92ec-cef7ac53dec0"
+            },
+            {
+              "id": "eaabf98455d9bdfef9c454fdb2e36429"
+            },
+            {
+              "id": "d4b43213-3d33-43c6-96db-1659401f4a60"
+            },
+            {
+              "id": "6a7e5641-6e8f-4852-ab7b-dcdef3fa2434"
+            }
+          ],
+          "collections": [
+            {
+              "id": "1c91b2c6-e288-4852-8db9-e00221be8ec5",
+              "title": "Common Weeds",
+              "description": "A weed is a plant in the wrong place, these are the most likely to appear where they are not wanted. "
+            },
+            {
+              "id": "1cbe2588-4897-44e3-b827-cee9bab7b235",
+              "title": "Weeds",
+              "description": ""
+            },
+            {
+              "id": "5a532f83-d35f-43ef-a305-ea2c197b7e37",
+              "title": "Wildflowers",
+              "description": ""
+            }
+          ],
+          "document": "{\"_id\":\"d21dd203-90f7-4347-bf1e-9dc102b3e8cb\",\"$meta\":{\"type\":\"plant\"},\"attributions\":[],\"botanicalName\":\"Urtica urens\",\"commonNames\":[\"Dwarf Nettle\",\"English Stinging Nettle\",\"Burning Nettle\",\"Dog Nettle\",\"Lesser Nettle\",\"Lesser Stinging Nettle\",\"Small Nettle\"],\"cultivatedLifecycle\":\"Annual\",\"difficulty\":\"Moderate\",\"dimensions\":{\"measurements\":{\"heightMax\":0.5,\"heightMin\":0.1},\"timeToMaturity\":{}},\"family\":\"Urticaceae\",\"flowerColours\":[\"Green\"],\"floweringTime\":[\"Summer\"],\"frostHardiness\":\"Hardy\",\"fruitingTime\":[],\"growthMedium\":[\"Chalk\",\"Clay\",\"Loam\",\"Sand\"],\"growthRate\":\"Moderate\",\"id\":\"d21dd203-90f7-4347-bf1e-9dc102b3e8cb\",\"imageIds\":[\"d8edd8f6-92c3-4371-98ec-b36e18c6ab4e\"],\"images\":[\"d8edd8f6-92c3-4371-98ec-b36e18c6ab4e\"],\"light\":[\"Full Sun\",\"Full Shade\",\"Partial Shade\",\"Partial Sun\"],\"name\":\"Annual Nettle\",\"overview\":\"This is an annual nettle. They love nitrogen rich soils and also coastal areas.\",\"pestsAndDiseases\":{\"list\":[]},\"plantingCycle\":\"Annual\",\"plantingCycles\":[\"Annual\"],\"plantType\":[\"Flowering\",\"Weed\",\"Annual/bedding\"],\"propagation\":{\"methods\":[{\"name\":\"Seed\",\"details\":\"You can propagate from seeds.\"},{\"name\":\"Division\",\"details\":\"Division of roots in spring.\"}]},\"published\":true,\"regionalHardiness\":{\"type\":\"rhs\",\"title\":\"RHS hardiness\",\"names\":[\"H4\"],\"safeMinTemperature\":[-10]},\"rhsHardinessZone\":\"H4\",\"soilMoisture\":\"Moist\",\"soilMoistures\":[\"Moist\"],\"soilPH\":[\"Acid\",\"Neutral\",\"Alkaline\"],\"soilType\":[\"Clay\",\"Fertile Loam\",\"Sandy\"],\"specialFeatures\":[],\"synonyms\":[\"Urtica minor\",\"Urtica trianae\"],\"usdaHardiness\":{\"max\":\"9a\",\"min\":\"9a\"},\"usdaHardinessZone\":{\"min\":9,\"max\":9},\"uses\":{\"list\":[]},\"variants\":[],\"vegetativeCycle\":\"Deciduous\",\"videos\":[],\"warnings\":[]}"
+        }
+      }
+    },
+    {
+      "id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:document",
+      "dataset_id": "dataset:candide",
+      "original_id": "d21dd203-90f7-4347-bf1e-9dc102b3e8cb",
+      "payload": {
+        "data": {
+          "_id": "d21dd203-90f7-4347-bf1e-9dc102b3e8cb",
+          "$meta": {
+            "type": "plant"
+          },
+          "attributions": [],
+          "botanicalName": "Urtica urens",
+          "commonNames": [
+            "Dwarf Nettle",
+            "English Stinging Nettle",
+            "Burning Nettle",
+            "Dog Nettle",
+            "Lesser Nettle",
+            "Lesser Stinging Nettle",
+            "Small Nettle"
+          ],
+          "cultivatedLifecycle": "Annual",
+          "difficulty": "Moderate",
+          "dimensions": {
+            "measurements": {
+              "heightMax": 0.5,
+              "heightMin": 0.1
+            },
+            "timeToMaturity": {}
+          },
+          "family": "Urticaceae",
+          "flowerColours": [
+            "Green"
+          ],
+          "floweringTime": [
+            "Summer"
+          ],
+          "frostHardiness": "Hardy",
+          "fruitingTime": [],
+          "growthMedium": [
+            "Chalk",
+            "Clay",
+            "Loam",
+            "Sand"
+          ],
+          "growthRate": "Moderate",
+          "id": "d21dd203-90f7-4347-bf1e-9dc102b3e8cb",
+          "imageIds": [
+            "d8edd8f6-92c3-4371-98ec-b36e18c6ab4e"
+          ],
+          "images": [
+            "d8edd8f6-92c3-4371-98ec-b36e18c6ab4e"
+          ],
+          "light": [
+            "Full Sun",
+            "Full Shade",
+            "Partial Shade",
+            "Partial Sun"
+          ],
+          "name": "Annual Nettle",
+          "overview": "This is an annual nettle. They love nitrogen rich soils and also coastal areas.",
+          "pestsAndDiseases": {
+            "list": []
+          },
+          "plantingCycle": "Annual",
+          "plantingCycles": [
+            "Annual"
+          ],
+          "plantType": [
+            "Flowering",
+            "Weed",
+            "Annual/bedding"
+          ],
+          "propagation": {
+            "methods": [
+              {
+                "name": "Seed",
+                "details": "You can propagate from seeds."
+              },
+              {
+                "name": "Division",
+                "details": "Division of roots in spring."
+              }
+            ]
+          },
+          "published": true,
+          "regionalHardiness": {
+            "type": "rhs",
+            "title": "RHS hardiness",
+            "names": [
+              "H4"
+            ],
+            "safeMinTemperature": [
+              -10
+            ]
+          },
+          "rhsHardinessZone": "H4",
+          "soilMoisture": "Moist",
+          "soilMoistures": [
+            "Moist"
+          ],
+          "soilPH": [
+            "Acid",
+            "Neutral",
+            "Alkaline"
+          ],
+          "soilType": [
+            "Clay",
+            "Fertile Loam",
+            "Sandy"
+          ],
+          "specialFeatures": [],
+          "synonyms": [
+            "Urtica minor",
+            "Urtica trianae"
+          ],
+          "usdaHardiness": {
+            "max": "9a",
+            "min": "9a"
+          },
+          "usdaHardinessZone": {
+            "min": 9,
+            "max": 9
+          },
+          "uses": {
+            "list": []
+          },
+          "variants": [],
+          "vegetativeCycle": "Deciduous",
+          "videos": [],
+          "warnings": []
+        }
+      },
+      "derived_from_record_ids": [
+        "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:envelope"
+      ],
+      "derivation": {
+        "method": "JSON.parse",
+        "version": "ECMAScript JSON",
+        "input_pointers": [
+          {
+            "record_id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:envelope",
+            "path": "/document"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:envelope",
+      "dataset_id": "dataset:candide",
+      "original_id": "a83ef9fa-18e7-488a-8d2f-c58925e9bd7a",
+      "payload": {
+        "data": {
+          "__typename": "Problem",
+          "id": "a83ef9fa-18e7-488a-8d2f-c58925e9bd7a",
+          "subType": "disease",
+          "relevantImageId": "7288c2b0-6217-49cb-9bb0-36d73b2f05c4",
+          "images": [
+            {
+              "id": "7288c2b0-6217-49cb-9bb0-36d73b2f05c4",
+              "originalFilename": "r0_819f486fa85c1c5423be1044826e421537936779c039c59b0ee3bc219f42eb75.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "N.galligena canker",
+                "author": "AvalokiteshvaraBudha",
+                "source": "https://commons.wikimedia.org/wiki/File:N.galligena_canker.jpg",
+                "license": "CC BY-SA 4.0"
+              }
+            },
+            {
+              "id": "66ef5e50-0a63-4399-b672-43b6627a870a",
+              "originalFilename": "r0_af0629aaa136e8cc9440d3ba6f89d5086ee87b125c2dfcca706857414e4d4ee6.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Nectria galligena rouge",
+                "author": "Abrahami",
+                "source": "https://commons.wikimedia.org/wiki/File:Nectria_galligena_rouge.jpg",
+                "license": "CC BY-SA 3.0"
+              }
+            },
+            {
+              "id": "0e009eb6-bf5e-4033-aedc-25d6d05cc1f3",
+              "originalFilename": "r0_9f3a2159c2a69a6a264457c9ead3a4dee1560d86194aa53605a8a5cafd18aa5e.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Fruchtkörper Neonectria ditissima",
+                "author": "Sternrenette",
+                "source": "https://commons.wikimedia.org/wiki/File:Fruchtk%C3%B6rper_Neonectria_ditissima.jpg",
+                "license": "CC BY 3.0"
+              }
+            },
+            {
+              "id": "c6d6b2bd-8a8b-4c04-bba8-b0a50e15c834",
+              "originalFilename": "r0_e7faacf838511a6dd1567d0d5adc62255c689d4d937cc3c96fd6e3cf3d068002.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Nectria galligena",
+                "author": "Abrahami",
+                "source": "https://commons.wikimedia.org/wiki/File:Nectria_galligena.jpg",
+                "license": "CC BY-SA 4.0"
+              }
+            }
+          ],
+          "document": "{\"_id\":\"a83ef9fa-18e7-488a-8d2f-c58925e9bd7a\",\"$meta\":{\"type\":\"disease\"},\"affectedPlants\":{\"notes\":\"\",\"plants\":[{\"id\":\"7661d6bb-bcab-480c-a76f-be74c3a95660\",\"name\":\"\",\"details\":\"\"},{\"id\":\"eaabf98455d9bdfef9c454fdb2d8e9e1\",\"name\":\"Pear\",\"details\":\"\"},{\"id\":\"c62714c2348f23c0d3607c52d9053fdc\",\"name\":\"\",\"details\":\"\"},{\"id\":\"172e5c0a64177e8ecd34194e9e154d6b\",\"name\":\"Willow\",\"details\":\"\"},{\"id\":\"fc9589d3ef15d6a222fea3958b731b7a\",\"name\":\"\",\"details\":\"\"},{\"id\":\"fc9589d3ef15d6a222fea3958b76ff72\",\"name\":\"\",\"details\":\"\"},{\"id\":\"eaabf98455d9bdfef9c454fdb2ea0c71\",\"name\":\"Poplar\",\"details\":\"\"},{\"id\":\"fc9589d3ef15d6a222fea3958b499441\",\"name\":\"\",\"details\":\"\"},{\"id\":\"fc9589d3ef15d6a222fea3958bf8d63a\",\"name\":\"Prunus\",\"details\":\"\"},{\"id\":\"cc0052940d8e0c62ebfa18d7a3f220b5\",\"name\":\"Maple\",\"details\":\"\"},{\"id\":\"fc9589d3ef15d6a222fea3958ba13b0c\",\"name\":\"\",\"details\":\"\"}]},\"attributions\":[],\"biologicalTreatment\":\"Growing resistant varieties of plants. Cutting out and burning infected branches. Completly removing badly diseased trees and burning them.\",\"causationTaxa\":[\"Neonectria ditissima\",\"Neonectria galligena\",\"Nectria galligena\"],\"chemicalTreatment\":\"There are no chemical treatments.\",\"commonNames\":[\"Apple Canker\",\"Fungal Canker\",\"Canker\",\"Apple and Pear Canker\"],\"diseaseType\":\"Fungal\",\"family\":\"Nectriaceae\",\"genus\":\"Neonectria\",\"growthFactors\":\"Having multiple wounds on the tree open it up to easily get infected. Sites with poor drainage. Over-fertilizing.\",\"id\":\"a83ef9fa-18e7-488a-8d2f-c58925e9bd7a\",\"identification\":\"Elongated sunken lesions in the branches appear on branches, often around a leaf scar, side branch or bud. At the centre of the lesion, the bark dies and may fall away. The lesions also can cause girdling of the plant or the branch to die past the lesion. Sometimes, during the Spring and Summer, small cream pustules can appear on the cankers. However, more often only small red pustules appear during the Autumn and Winter. The fungus can also infect the fruits while they're still on the tree and cause a brown rot and for them to stay on the tree over Winter.\",\"imageIds\":[\"7288c2b0-6217-49cb-9bb0-36d73b2f05c4\",\"66ef5e50-0a63-4399-b672-43b6627a870a\",\"0e009eb6-bf5e-4033-aedc-25d6d05cc1f3\",\"c6d6b2bd-8a8b-4c04-bba8-b0a50e15c834\"],\"images\":[\"7288c2b0-6217-49cb-9bb0-36d73b2f05c4\",\"66ef5e50-0a63-4399-b672-43b6627a870a\",\"0e009eb6-bf5e-4033-aedc-25d6d05cc1f3\",\"c6d6b2bd-8a8b-4c04-bba8-b0a50e15c834\"],\"lifecycle\":\"The spores from the pustules (white or red) are carried on the wind or splashed by the rain onto an open wound on the tree. The fungus infects the bark and develops inside the branch. As it grows it kills off the cambium layer inside the branch which causes it to drop and show the lesions. The fungus then produces pustules of spores. The white pustules in the spring are asexual and the red autumn pustules are sexual.\",\"name\":\"Apple Canker\",\"order\":\"Hypocreales\",\"overview\":\"Fungal Canker is the most widespread and serious of the fungal cankers. Although it can be referred to as Apple and pear canker, it has a wide host range of woody plants. Damage from this fungus is relatively slow but can result in the complete death of trees if the cankers are in vital areas. Fortunately, the damage caused is localised to the area of the cankers and so by removing branches that have the cankers is a valid treatment. However, if the material is being removed while the canker is producing pustules then these will release spores into the air which can reinfect the tree through wounds.\",\"prevention\":\"Minimising wounds caused to trees. Keeping good airflow through and around plants. Keeping good hygiene around plant eg. cleaning tools after pruning an infected plant, removing and burning infected material. Having good drainage. Not over fertilizing plants.\",\"published\":true,\"scientificName\":\"Neonectria ditissima\",\"species\":\"ditissima\",\"symptoms\":[\"Lesions around wounds.\",\"White or red pustules forming round the edges of lesions.\",\"Girdling of stems.\",\"Dieback of branches.\"],\"transmission\":[{\"name\":\"Weather\",\"details\":\"The spores can be carried via air currents or splashed onto wounds via rain.\"}],\"videos\":[]}"
+        }
+      }
+    },
+    {
+      "id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:document",
+      "dataset_id": "dataset:candide",
+      "original_id": "a83ef9fa-18e7-488a-8d2f-c58925e9bd7a",
+      "payload": {
+        "data": {
+          "_id": "a83ef9fa-18e7-488a-8d2f-c58925e9bd7a",
+          "$meta": {
+            "type": "disease"
+          },
+          "affectedPlants": {
+            "notes": "",
+            "plants": [
+              {
+                "id": "7661d6bb-bcab-480c-a76f-be74c3a95660",
+                "name": "",
+                "details": ""
+              },
+              {
+                "id": "eaabf98455d9bdfef9c454fdb2d8e9e1",
+                "name": "Pear",
+                "details": ""
+              },
+              {
+                "id": "c62714c2348f23c0d3607c52d9053fdc",
+                "name": "",
+                "details": ""
+              },
+              {
+                "id": "172e5c0a64177e8ecd34194e9e154d6b",
+                "name": "Willow",
+                "details": ""
+              },
+              {
+                "id": "fc9589d3ef15d6a222fea3958b731b7a",
+                "name": "",
+                "details": ""
+              },
+              {
+                "id": "fc9589d3ef15d6a222fea3958b76ff72",
+                "name": "",
+                "details": ""
+              },
+              {
+                "id": "eaabf98455d9bdfef9c454fdb2ea0c71",
+                "name": "Poplar",
+                "details": ""
+              },
+              {
+                "id": "fc9589d3ef15d6a222fea3958b499441",
+                "name": "",
+                "details": ""
+              },
+              {
+                "id": "fc9589d3ef15d6a222fea3958bf8d63a",
+                "name": "Prunus",
+                "details": ""
+              },
+              {
+                "id": "cc0052940d8e0c62ebfa18d7a3f220b5",
+                "name": "Maple",
+                "details": ""
+              },
+              {
+                "id": "fc9589d3ef15d6a222fea3958ba13b0c",
+                "name": "",
+                "details": ""
+              }
+            ]
+          },
+          "attributions": [],
+          "biologicalTreatment": "Growing resistant varieties of plants. Cutting out and burning infected branches. Completly removing badly diseased trees and burning them.",
+          "causationTaxa": [
+            "Neonectria ditissima",
+            "Neonectria galligena",
+            "Nectria galligena"
+          ],
+          "chemicalTreatment": "There are no chemical treatments.",
+          "commonNames": [
+            "Apple Canker",
+            "Fungal Canker",
+            "Canker",
+            "Apple and Pear Canker"
+          ],
+          "diseaseType": "Fungal",
+          "family": "Nectriaceae",
+          "genus": "Neonectria",
+          "growthFactors": "Having multiple wounds on the tree open it up to easily get infected. Sites with poor drainage. Over-fertilizing.",
+          "id": "a83ef9fa-18e7-488a-8d2f-c58925e9bd7a",
+          "identification": "Elongated sunken lesions in the branches appear on branches, often around a leaf scar, side branch or bud. At the centre of the lesion, the bark dies and may fall away. The lesions also can cause girdling of the plant or the branch to die past the lesion. Sometimes, during the Spring and Summer, small cream pustules can appear on the cankers. However, more often only small red pustules appear during the Autumn and Winter. The fungus can also infect the fruits while they're still on the tree and cause a brown rot and for them to stay on the tree over Winter.",
+          "imageIds": [
+            "7288c2b0-6217-49cb-9bb0-36d73b2f05c4",
+            "66ef5e50-0a63-4399-b672-43b6627a870a",
+            "0e009eb6-bf5e-4033-aedc-25d6d05cc1f3",
+            "c6d6b2bd-8a8b-4c04-bba8-b0a50e15c834"
+          ],
+          "images": [
+            "7288c2b0-6217-49cb-9bb0-36d73b2f05c4",
+            "66ef5e50-0a63-4399-b672-43b6627a870a",
+            "0e009eb6-bf5e-4033-aedc-25d6d05cc1f3",
+            "c6d6b2bd-8a8b-4c04-bba8-b0a50e15c834"
+          ],
+          "lifecycle": "The spores from the pustules (white or red) are carried on the wind or splashed by the rain onto an open wound on the tree. The fungus infects the bark and develops inside the branch. As it grows it kills off the cambium layer inside the branch which causes it to drop and show the lesions. The fungus then produces pustules of spores. The white pustules in the spring are asexual and the red autumn pustules are sexual.",
+          "name": "Apple Canker",
+          "order": "Hypocreales",
+          "overview": "Fungal Canker is the most widespread and serious of the fungal cankers. Although it can be referred to as Apple and pear canker, it has a wide host range of woody plants. Damage from this fungus is relatively slow but can result in the complete death of trees if the cankers are in vital areas. Fortunately, the damage caused is localised to the area of the cankers and so by removing branches that have the cankers is a valid treatment. However, if the material is being removed while the canker is producing pustules then these will release spores into the air which can reinfect the tree through wounds.",
+          "prevention": "Minimising wounds caused to trees. Keeping good airflow through and around plants. Keeping good hygiene around plant eg. cleaning tools after pruning an infected plant, removing and burning infected material. Having good drainage. Not over fertilizing plants.",
+          "published": true,
+          "scientificName": "Neonectria ditissima",
+          "species": "ditissima",
+          "symptoms": [
+            "Lesions around wounds.",
+            "White or red pustules forming round the edges of lesions.",
+            "Girdling of stems.",
+            "Dieback of branches."
+          ],
+          "transmission": [
+            {
+              "name": "Weather",
+              "details": "The spores can be carried via air currents or splashed onto wounds via rain."
+            }
+          ],
+          "videos": []
+        }
+      },
+      "derived_from_record_ids": [
+        "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:envelope"
+      ],
+      "derivation": {
+        "method": "JSON.parse",
+        "version": "ECMAScript JSON",
+        "input_pointers": [
+          {
+            "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:envelope",
+            "path": "/document"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record:candide:a0bfdb20-e4a9-409e-8f4c-12df1e07db47:collection",
+      "dataset_id": "dataset:candide",
+      "original_id": "a0bfdb20-e4a9-409e-8f4c-12df1e07db47",
+      "payload": {
+        "data": {
+          "id": "a0bfdb20-e4a9-409e-8f4c-12df1e07db47",
+          "title": "Autumn and Winter Containers",
+          "items": [
+            {
+              "__typename": "Plant",
+              "id": "172e5c0a64177e8ecd34194e9e4c232b"
+            },
+            {
+              "__typename": "Plant",
+              "id": "172e5c0a64177e8ecd34194e9e1e613f"
+            },
+            {
+              "__typename": "Plant",
+              "id": "cc0052940d8e0c62ebfa18d7a3eeffa5"
+            },
+            {
+              "__typename": "Plant",
+              "id": "22d61414-200f-4083-b1c7-80c1dab9381d"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958bd84d38"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fb6d44b9-8ad1-487a-9e09-9a9833197864"
+            },
+            {
+              "__typename": "Plant",
+              "id": "172e5c0a64177e8ecd34194e9e1fce6a"
+            },
+            {
+              "__typename": "Plant",
+              "id": "e17751bc-c61b-444c-9cd6-ddbd2a14393b"
+            },
+            {
+              "__typename": "Plant",
+              "id": "9ef2addb-9050-4431-b6a9-c594a73583cf"
+            },
+            {
+              "__typename": "Plant",
+              "id": "eaabf98455d9bdfef9c454fdb2d7fd6b"
+            },
+            {
+              "__typename": "Plant",
+              "id": "92bd6b3b-c827-4d86-9fc5-303bb76391ea"
+            },
+            {
+              "__typename": "Plant",
+              "id": "eaabf98455d9bdfef9c454fdb2e1271a"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958ba8143b"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958beea92c"
+            },
+            {
+              "__typename": "Plant",
+              "id": "6d7b1ee7-4912-400a-ae80-4fcaa63856d4"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958bc3a964"
+            },
+            {
+              "__typename": "Plant",
+              "id": "46d4ce77-5daa-4935-8ef2-0e6769b699cf"
+            },
+            {
+              "__typename": "Plant",
+              "id": "d2515278-3fcc-4f7c-b582-cff6a00e4bcf"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958bac14bb"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958b212ba2"
+            },
+            {
+              "__typename": "Plant",
+              "id": "19400fc6-91ae-4254-b02a-f9e436c0b57f"
+            },
+            {
+              "__typename": "Plant",
+              "id": "fc9589d3ef15d6a222fea3958bad6735"
+            },
+            {
+              "__typename": "Plant",
+              "id": "39526878-1f45-466c-acba-462be526511d"
+            },
+            {
+              "__typename": "Plant",
+              "id": "36793193-9c33-4f16-b1e7-5cbce9f9396a"
+            },
+            {
+              "__typename": "Plant",
+              "id": "e7ffceb2-51eb-409f-a433-f8284b5b0a70"
+            },
+            {
+              "__typename": "Plant",
+              "id": "b4ed7f7b-0b0b-480b-8bf8-6ec730302e90"
+            },
+            {
+              "__typename": "Plant",
+              "id": "d42c3fd9-dbc2-4e18-b9b6-ea313b56db7f"
+            },
+            {
+              "__typename": "Plant",
+              "id": "91e06771-9c37-456e-8c3f-2ff9f3fbdfaa"
+            },
+            {
+              "__typename": "Plant",
+              "id": "1fe12a59-e0ff-46aa-8d7d-4b2bbe6cc973"
+            },
+            {
+              "__typename": "Plant",
+              "id": "75ef606b-4e3b-40fc-bd91-6d310e7b0c23"
+            },
+            {
+              "__typename": "Plant",
+              "id": "02e57ca9-f68f-4c11-a2e7-4acb96242b66"
+            },
+            {
+              "__typename": "Plant",
+              "id": "172e5c0a64177e8ecd34194e9e319dea"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "record:candide:eaabf98455d9bdfef9c454fdb2e4687f:envelope",
+      "dataset_id": "dataset:candide",
+      "original_id": "eaabf98455d9bdfef9c454fdb2e4687f",
+      "payload": {
+        "data": {
+          "__typename": "Plant",
+          "id": "eaabf98455d9bdfef9c454fdb2e4687f",
+          "relevantImageId": "b7ac37ae-3243-4697-83fe-14415fd2fd54",
+          "images": [
+            {
+              "id": "b7ac37ae-3243-4697-83fe-14415fd2fd54",
+              "originalFilename": "r0_93aefc5642d63eec10ffd2b55f85a8652632657447efb64e8694e54cd57e9e42.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus arvensis 01 by-dpc",
+                "author": "David Perez",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis_01_by-dpc.jpg",
+                "license": "CC BY 3.0"
+              }
+            },
+            {
+              "id": "559182cf-aecf-424e-9d42-d02edf01227a",
+              "originalFilename": "r0_abfcc709d5073325704f78344a08c2d4397c8d741a7485e82a3db97f20270009.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus arvensis (5257604319)",
+                "author": "Matt Lavin",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis_(5257604319).jpg",
+                "license": "CC BY-SA 2.0"
+              }
+            },
+            {
+              "id": "aa514655-fd6e-4e34-ae3f-81d68cafaa4b",
+              "originalFilename": "r0_c9f31b8649174f33e91cc4365f2c785e4b2ae9d21d9751846464ce26fe6504e4.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus arvensis vallee-de-grace-amiens 80 21072007 1",
+                "author": "Olivier Pichard",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis_vallee-de-grace-amiens_80_21072007_1.jpg",
+                "license": "CC BY-SA 3.0"
+              }
+            },
+            {
+              "id": "0749d211-a860-4e75-8366-0e279ca3c052",
+              "originalFilename": "r0_5b37c8d3315661a018ee0b14ba0a607a46e98e71f9959dae92902ce4936e9f7e.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": null,
+                "author": "Dave West",
+                "source": "https://www.inaturalist.org/photos/34678822",
+                "license": "CC0"
+              }
+            },
+            {
+              "id": "c769298f-ec42-4cba-9b53-774e540c63b3",
+              "originalFilename": "r0_d754538c112b0268a7818e2fe73b6e3d78d9c8cbf2b652742c834ebf945a8ed7.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus arvensis20130728 020",
+                "author": "Bff",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis20130728_020.jpg",
+                "license": "CC BY-SA 3.0"
+              }
+            },
+            {
+              "id": "6a459e3c-06be-4a17-a004-75d2e47ec26e",
+              "originalFilename": "r0_b6cb548319d7e3d2c21857cc7440e991d2a2e74a057231aacbd2d711c8f04c0d.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Field Bindweed (Convolvulus arvensis) in Hyderabad, AP W IMG 7910",
+                "author": "J.M.Garg",
+                "source": "https://commons.wikimedia.org/wiki/File:Field_Bindweed_(Convolvulus_arvensis)_in_Hyderabad,_AP_W_IMG_7910.jpg",
+                "license": "CC BY-SA 4.0"
+              }
+            },
+            {
+              "id": "cbeaeddb-183d-450b-a1b5-7611f44b82f5",
+              "originalFilename": "r0_74da12b90f16a776b209b97f41ffd00cdc1bfabd15ac222f8826a971a6a2a7ee.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus April 2010-1",
+                "author": "Alvesgaspar",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_April_2010-1.jpg",
+                "license": "CC BY-SA 3.0"
+              }
+            },
+            {
+              "id": "c5f5f197-252c-48f6-8692-dcabd5e5c993",
+              "originalFilename": "r0_617512f5ae9cbfb2c4e675fb92bc84575be831dac1de4a506d85ac46e81de575.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus arvensis Gaulsheim",
+                "author": "Manfred Heyde",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis_Gaulsheim.jpg",
+                "license": "CC-BY-SA-3.0"
+              }
+            },
+            {
+              "id": "07b4126a-1ce3-410f-bad7-335fef88a189",
+              "originalFilename": "r0_75a72fd415f3f63664b00d527c9838893a2690ef4bb092a2b2a5517051cd4034.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Convolvulus mauritanicus 2",
+                "author": "Stan Shebs",
+                "source": "https://commons.wikimedia.org/wiki/File:Convolvulus_mauritanicus_2.jpg",
+                "license": "CC BY-SA 3.0"
+              }
+            },
+            {
+              "id": "9529ab5f-a42e-48ad-9f62-81865629571e",
+              "originalFilename": "r0_e49ffe1f3da7b05cacb357e8ebca739422e91f806caf969976d654ddf5f88552.jpeg",
+              "attribution": {
+                "__typename": "TASLImageAttribution",
+                "title": "Pink Bindweed (Convolvulus erubescens) at Bababi Djinanang native grassland Fawkner",
+                "author": "Takver",
+                "source": "https://commons.wikimedia.org/wiki/File:Pink_Bindweed_(Convolvulus_erubescens)_at_Bababi_Djinanang_native_grassland_Fawkner.jpg",
+                "license": "CC BY-SA 2.0"
+              }
+            },
+            {
+              "id": "dfc68606-c43b-4efe-a8b8-47e2d541c859",
+              "originalFilename": "r0_1452f77d9a6cf64daed1243f64aabeb44fccd97f4db73b564707f07d69d203e1.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "indigo_pennyroyal"
+              }
+            },
+            {
+              "id": "cfa4f3e3-403f-4033-82f0-2fa3fe3a68d2",
+              "originalFilename": "r0_088d634af161d3ae862cdccc462a24294ff88809422f86cefb99d3758c484111.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "cerulean_banana1"
+              }
+            },
+            {
+              "id": "052e844e-e07f-4638-bf9d-ca0c761068fd",
+              "originalFilename": "r0_5f0a375f2e49643c561bcdfa5e31485f551b20ce93ddf2915243395299b31b97.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "Fabmax"
+              }
+            },
+            {
+              "id": "3177c85b-db94-4704-95dd-b0af5f0789bf",
+              "originalFilename": "r0_4ee4a6fbef8cce8b68e179a4986bec04e0744ea6b57ac4d3f0cc055235141b0b.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "CandideUK"
+              }
+            },
+            {
+              "id": "232fc5ad-63d8-44da-8785-fde99da96642",
+              "originalFilename": "r0_3eca36f92dffd694bf0bf2231e245a62c0b229441e672f70db8362c3c717cffa.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "CandideUK"
+              }
+            },
+            {
+              "id": "15d5464e-48e9-4e7a-9fc1-372eb9f12632",
+              "originalFilename": "r0_727529b2709b28e360256e171c88f3cfbb62925dd779a014cf3e7de87a0bf273.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "CandideUK"
+              }
+            },
+            {
+              "id": "176b5940-d8ce-4211-a2fb-2c6eefe9a80d",
+              "originalFilename": "r0_811de5d9fe84e917ce7e4d53d1ce59bb3142388ddebd085faaa09652ee7f3d20.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "CandideUK"
+              }
+            },
+            {
+              "id": "fb1a4a7d-d09b-431e-ae79-c0bdb9952949",
+              "originalFilename": "r0_dff8cb8c8d5228bbfcc6ac55b1a5fddfe59dd637f822b67cadaa3eeeb3e334e1.jpeg",
+              "attribution": {
+                "__typename": "User",
+                "username": "CandideUK"
+              }
+            }
+          ],
+          "descendants": [
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42d63b"
+            },
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42ec95"
+            },
+            {
+              "id": "b4ddbbc8-b418-4879-8ab1-70afb0296c17"
+            },
+            {
+              "id": "8072b801-3621-4e5b-8a35-077e98a005b0"
+            },
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42b682"
+            },
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42dcc3"
+            },
+            {
+              "id": "9aba2a3c-c6b4-45f7-adaa-6a5bb6929502"
+            },
+            {
+              "id": "b8266966-1605-4995-b233-76e700d1123e"
+            },
+            {
+              "id": "3af7232c-5621-40e8-ba25-e1ae3ff9ddcd"
+            }
+          ],
+          "relatedPlants": [
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42d63b"
+            },
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42ec95"
+            },
+            {
+              "id": "b4ddbbc8-b418-4879-8ab1-70afb0296c17"
+            },
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42dcc3"
+            },
+            {
+              "id": "fc9589d3ef15d6a222fea3958b42b682"
+            },
+            {
+              "id": "8072b801-3621-4e5b-8a35-077e98a005b0"
+            },
+            {
+              "id": "9aba2a3c-c6b4-45f7-adaa-6a5bb6929502"
+            },
+            {
+              "id": "b8266966-1605-4995-b233-76e700d1123e"
+            },
+            {
+              "id": "3af7232c-5621-40e8-ba25-e1ae3ff9ddcd"
+            }
+          ],
+          "collections": [
+            {
+              "id": "1c91b2c6-e288-4852-8db9-e00221be8ec5",
+              "title": "Common Weeds",
+              "description": "A weed is a plant in the wrong place, these are the most likely to appear where they are not wanted. "
+            },
+            {
+              "id": "4f438d4f-fe0a-4c32-8393-3a5ca51cbcd9",
+              "title": "Flowers - Annuals to direct sow in September",
+              "description": "There is still time to direct sow these hardy annuals where you want them to flower next spring."
+            },
+            {
+              "id": "1cbe2588-4897-44e3-b827-cee9bab7b235",
+              "title": "Weeds",
+              "description": ""
+            }
+          ],
+          "document": "{\"_id\":\"eaabf98455d9bdfef9c454fdb2e4687f\",\"$meta\":{\"type\":\"plant\"},\"attributions\":[],\"botanicalName\":\"Convolvulus spp.\",\"commonNames\":[\"Bindweed\",\"Field Bindweed\"],\"companions\":{\"notes\":\"\"},\"cultivatedLifecycle\":\"Perennial\",\"difficulty\":\"Easy\",\"dimensions\":{\"measurements\":{\"heightMax\":3,\"heightMin\":2,\"spreadMax\":3,\"spreadMin\":0.5},\"timeToMaturity\":{}},\"family\":\"Convolvulaceae\",\"flowerColours\":[\"Purple\",\"Blue\",\"Yellow\",\"White\",\"Pink\",\"Red\"],\"floweringTime\":[\"Summer\",\"Spring\",\"Autumn\"],\"frostHardiness\":\"Hardy\",\"fruitingTime\":[\"Summer\"],\"growthMedium\":[\"Loam\",\"Sand\"],\"growthRate\":\"Prolific\",\"harvesting\":\"Seed can be harvested when the seed capsule has turned brown.\",\"id\":\"eaabf98455d9bdfef9c454fdb2e4687f\",\"imageIds\":[\"b7ac37ae-3243-4697-83fe-14415fd2fd54\",\"559182cf-aecf-424e-9d42-d02edf01227a\",\"aa514655-fd6e-4e34-ae3f-81d68cafaa4b\",\"0749d211-a860-4e75-8366-0e279ca3c052\",\"c769298f-ec42-4cba-9b53-774e540c63b3\",\"6a459e3c-06be-4a17-a004-75d2e47ec26e\",\"cbeaeddb-183d-450b-a1b5-7611f44b82f5\",\"c5f5f197-252c-48f6-8692-dcabd5e5c993\",\"07b4126a-1ce3-410f-bad7-335fef88a189\",\"9529ab5f-a42e-48ad-9f62-81865629571e\",\"dfc68606-c43b-4efe-a8b8-47e2d541c859\",\"cfa4f3e3-403f-4033-82f0-2fa3fe3a68d2\",\"052e844e-e07f-4638-bf9d-ca0c761068fd\",\"3177c85b-db94-4704-95dd-b0af5f0789bf\",\"232fc5ad-63d8-44da-8785-fde99da96642\",\"15d5464e-48e9-4e7a-9fc1-372eb9f12632\",\"176b5940-d8ce-4211-a2fb-2c6eefe9a80d\",\"fb1a4a7d-d09b-431e-ae79-c0bdb9952949\"],\"images\":[\"b7ac37ae-3243-4697-83fe-14415fd2fd54\",\"559182cf-aecf-424e-9d42-d02edf01227a\",\"aa514655-fd6e-4e34-ae3f-81d68cafaa4b\",\"0749d211-a860-4e75-8366-0e279ca3c052\",\"c769298f-ec42-4cba-9b53-774e540c63b3\",\"6a459e3c-06be-4a17-a004-75d2e47ec26e\",\"cbeaeddb-183d-450b-a1b5-7611f44b82f5\",\"c5f5f197-252c-48f6-8692-dcabd5e5c993\",\"07b4126a-1ce3-410f-bad7-335fef88a189\",\"9529ab5f-a42e-48ad-9f62-81865629571e\",\"dfc68606-c43b-4efe-a8b8-47e2d541c859\",\"cfa4f3e3-403f-4033-82f0-2fa3fe3a68d2\",\"052e844e-e07f-4638-bf9d-ca0c761068fd\",\"3177c85b-db94-4704-95dd-b0af5f0789bf\",\"232fc5ad-63d8-44da-8785-fde99da96642\",\"15d5464e-48e9-4e7a-9fc1-372eb9f12632\",\"176b5940-d8ce-4211-a2fb-2c6eefe9a80d\",\"fb1a4a7d-d09b-431e-ae79-c0bdb9952949\"],\"light\":[\"Full Sun\"],\"morphology\":\"Leaves are mostly entire and produced solitary or in clusters, leaf colour varies from green to silver blue-grey\\nFlowers are funnel or trumpet shaped\",\"name\":\"Morning Glory\",\"naturalClimate\":\"Temperate and Subtropical\",\"origin\":\"Subtropical and temperate areas.\",\"overview\":\"Convolvulus is a genus of about 200-250 species of flowering plants, they are annual or perennial herbaceous vines, bines and some woody shrubs. Many species are invasive weeds but others are grown in gardens for their flowers, while a few are threatened species. Convolvulus arvensis (Field bindweed) is an invasive species throughout South Africa, problematic in cultivated fields. Convolvulus boissieri, C. cneorum, C. sabatius and C. tricolor are species cultivated for use in gardens.\",\"pestsAndDiseases\":{\"list\":[{\"entity\":{\"entityId\":\"eaabf98455d9bdfef9c454fdb2e72065\",\"entityType\":\"insect\"},\"id\":\"eaabf98455d9bdfef9c454fdb2e72065\"},{\"entity\":{\"entityId\":\"eaabf98455d9bdfef9c454fdb2e71120\",\"entityType\":\"disease\"},\"id\":\"eaabf98455d9bdfef9c454fdb2e71120\"}],\"notes\":\"Susceptible to aphids and red spider mites.\"},\"plantingCycle\":\"Perennial\",\"plantingCycles\":[\"Perennial\",\"Annual\"],\"plantType\":[\"Flowering\",\"Weed\",\"Annual/bedding\",\"Perennial\"],\"propagation\":{\"methods\":[{\"name\":\"Seed\",\"details\":\"Sow seeds in spring or autumn.\"},{\"name\":\"Division\",\"details\":\"Divide perennials in spring.\"},{\"name\":\"Cuttings\",\"details\":\"Root soft wood cuttings in late spring or greenwood cuttings in summer.\"}]},\"published\":true,\"regionalHardiness\":{\"type\":\"rhs\",\"title\":\"RHS hardiness\",\"names\":[\"H4\"],\"safeMinTemperature\":[-10]},\"rhsHardinessZone\":\"H4\",\"scent\":{\"notes\":\"\",\"strength\":\"None\"},\"soilMoisture\":\"Moist\",\"soilMoistures\":[\"Moist\"],\"soilPH\":[\"Neutral\",\"Acid\",\"Alkaline\"],\"soilType\":[\"Fertile Loam\",\"Sandy\"],\"specialFeatures\":[{\"name\":\"Pot plant\",\"details\":\"Grows well in containers.\"},{\"name\":\"Drought resistant\",\"details\":\"\"}],\"synonyms\":[\"Strophocaulos\"],\"usdaHardiness\":{\"max\":\"9a\",\"min\":\"9a\"},\"usdaHardinessZone\":{\"min\":9,\"max\":9},\"uses\":{\"list\":[],\"notes\":\"Used in borders, ground cover and hanging baskets.\"},\"variants\":[],\"vegetativeCycle\":\"Deciduous\",\"videos\":[],\"warnings\":[{\"name\":\"Invasive\"}]}"
+        }
+      }
+    },
+    {
+      "id": "record:candide:eaabf98455d9bdfef9c454fdb2e4687f:document",
+      "dataset_id": "dataset:candide",
+      "original_id": "eaabf98455d9bdfef9c454fdb2e4687f",
+      "payload": {
+        "data": {
+          "_id": "eaabf98455d9bdfef9c454fdb2e4687f",
+          "$meta": {
+            "type": "plant"
+          },
+          "attributions": [],
+          "botanicalName": "Convolvulus spp.",
+          "commonNames": [
+            "Bindweed",
+            "Field Bindweed"
+          ],
+          "companions": {
+            "notes": ""
+          },
+          "cultivatedLifecycle": "Perennial",
+          "difficulty": "Easy",
+          "dimensions": {
+            "measurements": {
+              "heightMax": 3,
+              "heightMin": 2,
+              "spreadMax": 3,
+              "spreadMin": 0.5
+            },
+            "timeToMaturity": {}
+          },
+          "family": "Convolvulaceae",
+          "flowerColours": [
+            "Purple",
+            "Blue",
+            "Yellow",
+            "White",
+            "Pink",
+            "Red"
+          ],
+          "floweringTime": [
+            "Summer",
+            "Spring",
+            "Autumn"
+          ],
+          "frostHardiness": "Hardy",
+          "fruitingTime": [
+            "Summer"
+          ],
+          "growthMedium": [
+            "Loam",
+            "Sand"
+          ],
+          "growthRate": "Prolific",
+          "harvesting": "Seed can be harvested when the seed capsule has turned brown.",
+          "id": "eaabf98455d9bdfef9c454fdb2e4687f",
+          "imageIds": [
+            "b7ac37ae-3243-4697-83fe-14415fd2fd54",
+            "559182cf-aecf-424e-9d42-d02edf01227a",
+            "aa514655-fd6e-4e34-ae3f-81d68cafaa4b",
+            "0749d211-a860-4e75-8366-0e279ca3c052",
+            "c769298f-ec42-4cba-9b53-774e540c63b3",
+            "6a459e3c-06be-4a17-a004-75d2e47ec26e",
+            "cbeaeddb-183d-450b-a1b5-7611f44b82f5",
+            "c5f5f197-252c-48f6-8692-dcabd5e5c993",
+            "07b4126a-1ce3-410f-bad7-335fef88a189",
+            "9529ab5f-a42e-48ad-9f62-81865629571e",
+            "dfc68606-c43b-4efe-a8b8-47e2d541c859",
+            "cfa4f3e3-403f-4033-82f0-2fa3fe3a68d2",
+            "052e844e-e07f-4638-bf9d-ca0c761068fd",
+            "3177c85b-db94-4704-95dd-b0af5f0789bf",
+            "232fc5ad-63d8-44da-8785-fde99da96642",
+            "15d5464e-48e9-4e7a-9fc1-372eb9f12632",
+            "176b5940-d8ce-4211-a2fb-2c6eefe9a80d",
+            "fb1a4a7d-d09b-431e-ae79-c0bdb9952949"
+          ],
+          "images": [
+            "b7ac37ae-3243-4697-83fe-14415fd2fd54",
+            "559182cf-aecf-424e-9d42-d02edf01227a",
+            "aa514655-fd6e-4e34-ae3f-81d68cafaa4b",
+            "0749d211-a860-4e75-8366-0e279ca3c052",
+            "c769298f-ec42-4cba-9b53-774e540c63b3",
+            "6a459e3c-06be-4a17-a004-75d2e47ec26e",
+            "cbeaeddb-183d-450b-a1b5-7611f44b82f5",
+            "c5f5f197-252c-48f6-8692-dcabd5e5c993",
+            "07b4126a-1ce3-410f-bad7-335fef88a189",
+            "9529ab5f-a42e-48ad-9f62-81865629571e",
+            "dfc68606-c43b-4efe-a8b8-47e2d541c859",
+            "cfa4f3e3-403f-4033-82f0-2fa3fe3a68d2",
+            "052e844e-e07f-4638-bf9d-ca0c761068fd",
+            "3177c85b-db94-4704-95dd-b0af5f0789bf",
+            "232fc5ad-63d8-44da-8785-fde99da96642",
+            "15d5464e-48e9-4e7a-9fc1-372eb9f12632",
+            "176b5940-d8ce-4211-a2fb-2c6eefe9a80d",
+            "fb1a4a7d-d09b-431e-ae79-c0bdb9952949"
+          ],
+          "light": [
+            "Full Sun"
+          ],
+          "morphology": "Leaves are mostly entire and produced solitary or in clusters, leaf colour varies from green to silver blue-grey\nFlowers are funnel or trumpet shaped",
+          "name": "Morning Glory",
+          "naturalClimate": "Temperate and Subtropical",
+          "origin": "Subtropical and temperate areas.",
+          "overview": "Convolvulus is a genus of about 200-250 species of flowering plants, they are annual or perennial herbaceous vines, bines and some woody shrubs. Many species are invasive weeds but others are grown in gardens for their flowers, while a few are threatened species. Convolvulus arvensis (Field bindweed) is an invasive species throughout South Africa, problematic in cultivated fields. Convolvulus boissieri, C. cneorum, C. sabatius and C. tricolor are species cultivated for use in gardens.",
+          "pestsAndDiseases": {
+            "list": [
+              {
+                "entity": {
+                  "entityId": "eaabf98455d9bdfef9c454fdb2e72065",
+                  "entityType": "insect"
+                },
+                "id": "eaabf98455d9bdfef9c454fdb2e72065"
+              },
+              {
+                "entity": {
+                  "entityId": "eaabf98455d9bdfef9c454fdb2e71120",
+                  "entityType": "disease"
+                },
+                "id": "eaabf98455d9bdfef9c454fdb2e71120"
+              }
+            ],
+            "notes": "Susceptible to aphids and red spider mites."
+          },
+          "plantingCycle": "Perennial",
+          "plantingCycles": [
+            "Perennial",
+            "Annual"
+          ],
+          "plantType": [
+            "Flowering",
+            "Weed",
+            "Annual/bedding",
+            "Perennial"
+          ],
+          "propagation": {
+            "methods": [
+              {
+                "name": "Seed",
+                "details": "Sow seeds in spring or autumn."
+              },
+              {
+                "name": "Division",
+                "details": "Divide perennials in spring."
+              },
+              {
+                "name": "Cuttings",
+                "details": "Root soft wood cuttings in late spring or greenwood cuttings in summer."
+              }
+            ]
+          },
+          "published": true,
+          "regionalHardiness": {
+            "type": "rhs",
+            "title": "RHS hardiness",
+            "names": [
+              "H4"
+            ],
+            "safeMinTemperature": [
+              -10
+            ]
+          },
+          "rhsHardinessZone": "H4",
+          "scent": {
+            "notes": "",
+            "strength": "None"
+          },
+          "soilMoisture": "Moist",
+          "soilMoistures": [
+            "Moist"
+          ],
+          "soilPH": [
+            "Neutral",
+            "Acid",
+            "Alkaline"
+          ],
+          "soilType": [
+            "Fertile Loam",
+            "Sandy"
+          ],
+          "specialFeatures": [
+            {
+              "name": "Pot plant",
+              "details": "Grows well in containers."
+            },
+            {
+              "name": "Drought resistant",
+              "details": ""
+            }
+          ],
+          "synonyms": [
+            "Strophocaulos"
+          ],
+          "usdaHardiness": {
+            "max": "9a",
+            "min": "9a"
+          },
+          "usdaHardinessZone": {
+            "min": 9,
+            "max": 9
+          },
+          "uses": {
+            "list": [],
+            "notes": "Used in borders, ground cover and hanging baskets."
+          },
+          "variants": [],
+          "vegetativeCycle": "Deciduous",
+          "videos": [],
+          "warnings": [
+            {
+              "name": "Invasive"
+            }
+          ]
+        }
+      },
+      "derived_from_record_ids": [
+        "record:candide:eaabf98455d9bdfef9c454fdb2e4687f:envelope"
+      ],
+      "derivation": {
+        "method": "JSON.parse",
+        "version": "ECMAScript JSON",
+        "input_pointers": [
+          {
+            "record_id": "record:candide:eaabf98455d9bdfef9c454fdb2e4687f:envelope",
+            "path": "/document"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record:plantlightdb:44cd215eff71be76:2026-11-18",
+      "dataset_id": "dataset:plantlightdb",
+      "original_id": "plantlightdb:44cd215eff71be76",
+      "captured_at": "2026-11-18T19:35:53.544Z",
+      "payload": {
+        "data": {
+          "id": "plantlightdb:44cd215eff71be76",
+          "name": "African Violets",
+          "scientific_name_as_published": "Streptocarpus",
+          "qualifier_as_published": null,
+          "search_filter_raw": "Houseplants,African Violets,Streptocarpus,Streptocarpus sect. Saintpaulia",
+          "search_terms": [
+            "Houseplants",
+            "African Violets",
+            "Streptocarpus",
+            "Streptocarpus sect. Saintpaulia"
+          ],
+          "light_requirements": {
+            "dli": {
+              "min": 4,
+              "max": 14,
+              "unit": "mol/m²/d",
+              "raw": "4 – 14"
+            },
+            "ppfd": {
+              "min": 70,
+              "max": 300,
+              "unit": "µmol/m²/s",
+              "raw": "70 – 300"
+            },
+            "photoperiod": {
+              "min": 4,
+              "max": 24,
+              "unit": "hours",
+              "raw": "4 – 24"
+            }
+          },
+          "references": [
+            {
+              "url": "https://www.maximumyield.com/hydroponic-illumination-the-daily-light-integral/2/1450",
+              "label": "www.maximumyield.com"
+            },
+            {
+              "url": "https://www.tandfonline.com/doi/full/10.1080/17429145.2015.1018967",
+              "label": "www.tandfonline.com"
+            },
+            {
+              "url": "https://www.mother.life/nl/discover/plants/streptocarpus-sect-saintpaulia",
+              "label": "www.mother.life"
+            }
+          ],
+          "provenance": {
+            "source": "Plant Light Database",
+            "source_url": "https://plantlightdb.com/?q=",
+            "retrieved_at": "2026-11-18T19:35:53.544Z",
+            "source_card_ordinal": 1,
+            "source_selector": "#results-list > li:nth-of-type(1)",
+            "snapshot": "raw/index.html",
+            "snapshot_sha256": "2c27bfd5550a4ba2f80f755aeef1a2b40f69b4fe1a6d7480a2c52014c1d0536c"
+          }
+        }
+      }
+    }
+  ],
+  "citations": [
+    {
+      "id": "citation:pp:sql36:PFAFimport-1",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-1",
+      "status": "resolved",
+      "raw_text": "F. Chittendon. RHS Dictionary of Plants plus Supplement. 1956 Oxford University Press 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-11",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-11",
+      "status": "resolved",
+      "raw_text": "Bean. W. Trees and Shrubs Hardy in Great Britain. Vol 1 - 4 and Supplement. Murray 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-134",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-134",
+      "status": "resolved",
+      "raw_text": "Rice. G. (Editor) Growing from Seed. Volume 2. Thompson and Morgan. 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-148",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-148",
+      "status": "resolved",
+      "raw_text": "Niebuhr. A. D. Herbs of Greece. Herb Society of America. 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-166",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-166",
+      "status": "resolved",
+      "raw_text": "Taylor. J. The Milder Garden. Dent 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-17",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-17",
+      "status": "resolved",
+      "raw_text": "Clapham, Tootin and Warburg. Flora of the British Isles. Cambridge University Press 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-182",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-182",
+      "status": "resolved",
+      "raw_text": "Thomas. G. S. Ornamental Shrubs, Climbers and Bamboos. Murray 32202/01/01 ISBN 0-7195-5043-2"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-183",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-183",
+      "status": "resolved",
+      "raw_text": "Facciola. S. Cornucopia - A Source Book of Edible Plants. Kampong Publications 32202/01/01 ISBN 0-9628087-0-9"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-184",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-184",
+      "status": "resolved",
+      "raw_text": "Phillips. R. & Rix. M. Shrubs. Pan Books 32202/01/01 ISBN 0-330-30258-2"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-2",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-2",
+      "status": "resolved",
+      "raw_text": "Hedrick. U. P. Sturtevant's Edible Plants of the World. Dover Publications 32202/01/01 ISBN 0-486-20459-6"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-200",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-200",
+      "status": "resolved",
+      "raw_text": "Huxley. A. The New RHS Dictionary of Gardening. 1992. MacMillan Press 32202/01/01 ISBN 0-333-47494-5"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-245",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-245",
+      "status": "resolved",
+      "raw_text": "Genders. R. Scented Flora of the World. Robert Hale. London. 32202/01/01 ISBN 0-7090-5440-8"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-254",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-254",
+      "status": "resolved",
+      "raw_text": "Chevallier. A. The Encyclopedia of Medicinal Plants Dorling Kindersley. London 32202/01/01 ISBN 9-780751-303148"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-268",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-268",
+      "status": "resolved",
+      "raw_text": "Stuart. M. (Editor) The Encyclopedia of Herbs and Herbalism Orbis Publishing. London. 32202/01/01 ISBN 0-85613-067-2"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-3",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-3",
+      "status": "resolved",
+      "raw_text": "Simmons. A. E. Growing Unusual Fruit. David and Charles 32202/01/01 ISBN 0-7153-5531-7"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-4",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-4",
+      "status": "resolved",
+      "raw_text": "Grieve. A Modern Herbal. Penguin 32202/01/01 ISBN 0-14-046-440-9"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-45",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-45",
+      "status": "resolved",
+      "raw_text": "Polunin. O. Flowers of Greece and the Balkans. Oxford University Press 32202/01/01 ISBN 0-19-217626-9"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-46",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-46",
+      "status": "resolved",
+      "raw_text": "Uphof. J. C. Th. Dictionary of Economic Plants. Weinheim 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-49",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-49",
+      "status": "resolved",
+      "raw_text": "Arnold-Forster. Shrubs for the Milder Counties."
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-5",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-5",
+      "status": "resolved",
+      "raw_text": "Mabey. R. Food for Free. Collins 32202/01/01 ISBN 0-00-219060-5"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-59",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-59",
+      "status": "resolved",
+      "raw_text": "Thurston. Trees and Shrubs in Cornwall."
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-61",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-61",
+      "status": "resolved",
+      "raw_text": "Usher. G. A Dictionary of Plants Used by Man. Constable 32202/01/01 ISBN 0094579202"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-7",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-7",
+      "status": "resolved",
+      "raw_text": "Chiej. R. Encyclopaedia of Medicinal Plants. MacDonald 32202/01/01 ISBN 0-356-10541-5"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-78",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-78",
+      "status": "resolved",
+      "raw_text": "Sheat. W. G. Propagation of Trees, Shrubs and Conifers. MacMillan and Co 32202/01/01"
+    },
+    {
+      "id": "citation:pp:sql36:PFAFimport-89",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "PFAFimport-89",
+      "status": "resolved",
+      "raw_text": "Polunin. O. and Huxley. A. Flowers of the Mediterranean. Hogarth Press 32202/01/01 ISBN 0-7012-0784-1"
+    },
+    {
+      "id": "citation:pp:sql36:archive%3Acernunnos-6",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "archive:cernunnos-6",
+      "status": "resolved",
+      "raw_text": "www.cernunnos.es Cernunnos (2012/07/26)"
+    },
+    {
+      "id": "citation:pp:sql36:archive%3Apfaf-1",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "archive:pfaf-1",
+      "status": "resolved",
+      "raw_text": "Fern, Ken www.pfaf.org Plants For a Future (2012/07/27)"
+    },
+    {
+      "id": "citation:pp:sql36:cernunnos",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "cernunnos",
+      "status": "resolved",
+      "raw_text": "Cernunnos 2012/07/26 www.cernunnos.es"
+    },
+    {
+      "id": "citation:pp:sql36:pfaf",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "pfaf",
+      "status": "resolved",
+      "raw_text": "Fern, Ken Plants For a Future 2012/07/27 www.pfaf.org"
+    },
+    {
+      "id": "citation:pp:sql36:wikipedia",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "wikipedia",
+      "status": "resolved",
+      "raw_text": "Wikipedia 2012/07/27 www.wikipedia.org"
+    },
+    {
+      "id": "citation:pp:sql36:K",
+      "record_id": "record:practicalplants:arbutus:local",
+      "original_token": "K",
+      "status": "unresolved"
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset:candide:7288c2b0-6217-49cb-9bb0-36d73b2f05c4",
+      "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:envelope",
+      "source_path": "/images/0",
+      "original_id": "7288c2b0-6217-49cb-9bb0-36d73b2f05c4",
+      "original_filename": "r0_819f486fa85c1c5423be1044826e421537936779c039c59b0ee3bc219f42eb75.jpeg",
+      "kind": "image",
+      "rights": {
+        "status": "declared",
+        "license": "CC BY-SA 4.0",
+        "creators": [
+          "AvalokiteshvaraBudha"
+        ],
+        "attribution": "N.galligena canker",
+        "attribution_uri": "https://commons.wikimedia.org/wiki/File:N.galligena_canker.jpg",
+        "evidence": [
+          {
+            "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:envelope",
+            "path": "/images/0/attribution"
+          }
+        ]
+      }
+    }
+  ],
+  "entities": [
+    {
+      "schema_version": "1.0.0",
+      "id": "plant:arbutus-unedo",
+      "kind": "plant",
+      "label": "Arbutus unedo",
+      "source_matches": [
         {
-          "content": "*Arbutus unedo* grows to 5–10 m tall, rarely up to 15 m, with a trunk diameter of up to 80 cm. The leaves are dark green and glossy, 5–10 cm long and 2–3 cm broad, with a serrated margin. The hermaphrodite flowers are creamy white to pale pink, bell-shaped, 4–6 mm diameter, and produced in panicles of 10–30 together in autumn. The fruit is a fleshy red berry, 1–2 cm diameter, with a rough surface.",
-          "licence": "CC-BY-SA",
-          "attribution": "Wikipedia",
-          "attribution_uri": "https://en.wikipedia.org/wiki/Arbutus_unedo",
-          "refs": [],
-          "meta": {
-            "notes": "This text has been modified somewhat from the original. May constitute a derivative work at this point."
+          "record_id": "record:practicalplants:arbutus:local",
+          "path": "",
+          "status": "exact"
+        },
+        {
+          "record_id": "record:folia:4325:local",
+          "path": "",
+          "status": "exact"
+        },
+        {
+          "record_id": "record:rhs:1473:local",
+          "path": "",
+          "status": "exact"
+        },
+        {
+          "record_id": "record:candide-historical:arbutus:local",
+          "path": "",
+          "status": "exact"
+        }
+      ],
+      "taxonomy": {
+        "accepted": [
+          {
+            "id": "statement:arbutus:name:pp",
+            "value": {
+              "name": "Arbutus unedo",
+              "rank": "species"
+            },
+            "provenance": [
+              {
+                "record_id": "record:practicalplants:arbutus:local",
+                "path": "/scientificName",
+                "original": "Arbutus unedo"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
+      },
+      "lifecycle": [
+        {
+          "id": "statement:arbutus:foliage:pp",
+          "value": {
+            "foliage": "deciduous"
+          },
+          "provenance": [
+            {
+              "record_id": "record:practicalplants:arbutus:local",
+              "path": "/growth/foliage",
+              "original": "deciduous"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        },
+        {
+          "id": "statement:arbutus:foliage:rhs",
+          "value": {
+            "foliage": "evergreen"
+          },
+          "provenance": [
+            {
+              "record_id": "record:rhs:1473:local",
+              "path": "/data/characteristics/foliage",
+              "original": "Evergreen"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ],
+      "environment": {
+        "hardiness_zones": [
+          {
+            "id": "statement:arbutus:usda:pp",
+            "value": {
+              "scale": "USDA",
+              "min": "7"
+            },
+            "provenance": [
+              {
+                "record_id": "record:practicalplants:arbutus:local",
+                "path": "/conditions/hardinessZone"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "id": "statement:arbutus:usda:folia",
+            "value": {
+              "scale": "USDA",
+              "min": "7",
+              "max": "10"
+            },
+            "provenance": [
+              {
+                "record_id": "record:folia:4325:local",
+                "path": "/usdaHardinessZone"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "id": "statement:arbutus:usda:candide",
+            "value": {
+              "scale": "USDA",
+              "min": "8"
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide-historical:arbutus:local",
+                "path": "/usdaHardinessZone"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "id": "statement:arbutus:rhs:rhs",
+            "value": {
+              "scale": "RHS",
+              "rating": "H5"
+            },
+            "provenance": [
+              {
+                "record_id": "record:rhs:1473:local",
+                "path": "/data/characteristics/hardiness",
+                "original": "H5"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ],
+        "guidance": {
+          "growing_medium": [
+            {
+              "id": "statement:arbutus:ph:pp",
+              "value": {
+                "ph": [
+                  "acid",
+                  "neutral",
+                  "alkaline"
+                ]
+              },
+              "provenance": [
+                {
+                  "record_id": "record:practicalplants:arbutus:local",
+                  "path": "/conditions/soil/ph"
+                }
+              ],
+              "derivation": {
+                "method": "example-field-mapping",
+                "version": "3.0.0"
+              }
+            },
+            {
+              "id": "statement:arbutus:drainage:rhs",
+              "value": {
+                "drainage": [
+                  "Well-drained",
+                  "Moist but well-drained"
+                ]
+              },
+              "provenance": [
+                {
+                  "record_id": "record:rhs:1473:local",
+                  "path": "/data/soil/0/Moisture"
+                }
+              ],
+              "derivation": {
+                "method": "example-field-mapping",
+                "version": "3.0.0"
+              }
+            }
+          ],
+          "light": [
+            {
+              "id": "statement:arbutus:light:rhs",
+              "value": {
+                "exposure": [
+                  "Full Sun"
+                ]
+              },
+              "provenance": [
+                {
+                  "record_id": "record:rhs:1473:local",
+                  "path": "/data/sunlight/sunlight"
+                }
+              ]
+            }
+          ],
+          "water": [
+            {
+              "id": "statement:arbutus:water:pp",
+              "value": {
+                "demand": [
+                  "moderate"
+                ]
+              },
+              "provenance": [
+                {
+                  "record_id": "record:practicalplants:arbutus:local",
+                  "path": "/conditions/water",
+                  "original": "moderate"
+                }
+              ],
+              "derivation": {
+                "method": "example-field-mapping",
+                "version": "3.0.0"
+              }
+            }
+          ]
+        },
+        "tolerances": {
+          "light": [
+            {
+              "id": "statement:arbutus:shade:pp",
+              "value": {
+                "exposure": [
+                  "light-shade"
+                ]
+              },
+              "provenance": [
+                {
+                  "record_id": "record:practicalplants:arbutus:local",
+                  "path": "/conditions/shadeTolerance"
+                }
+              ]
+            }
+          ],
+          "water": [
+            {
+              "id": "statement:arbutus:drought:pp",
+              "value": {
+                "stress": [
+                  "drought"
+                ],
+                "tolerated": false
+              },
+              "provenance": [
+                {
+                  "record_id": "record:practicalplants:arbutus:local",
+                  "path": "/environmentNotes/drought"
+                }
+              ]
+            }
+          ],
+          "stresses": [
+            {
+              "id": "statement:arbutus:pollution:pp",
+              "value": {
+                "type": "pollution",
+                "tolerated": false
+              },
+              "provenance": [
+                {
+                  "record_id": "record:practicalplants:arbutus:local",
+                  "path": "/environmentNotes/pollution"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "mature_size": [
+        {
+          "id": "statement:arbutus:size:pp",
+          "value": {
+            "height": {
+              "value": 9,
+              "unit": "m"
+            },
+            "spread": {
+              "value": 8,
+              "unit": "m"
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:practicalplants:arbutus:local",
+              "path": "/growth"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        },
+        {
+          "id": "statement:arbutus:size:rhs",
+          "value": {
+            "height": {
+              "min": 4,
+              "max": 8,
+              "unit": "m",
+              "meaning": "reported_range"
+            },
+            "spread": {
+              "min": 4,
+              "max": 8,
+              "unit": "m",
+              "meaning": "reported_range"
+            },
+            "time_to_maturity": {
+              "min": 20,
+              "max": 50,
+              "unit": "year",
+              "meaning": "reported_range"
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:rhs:1473:local",
+              "path": "/data/size"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ],
+      "propagation": [
+        {
+          "id": "statement:arbutus:stratification:pp-structured",
+          "value": {
+            "method": "seed",
+            "requires_stratification": false
+          },
+          "provenance": [
+            {
+              "record_id": "record:practicalplants:arbutus:local",
+              "path": "/propagationNotes/seedRequiresStratification",
+              "original": "No"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        },
+        {
+          "id": "statement:arbutus:stratification:pp-prose",
+          "value": {
+            "method": "seed",
+            "advice": {
+              "content": "The seed is best surface sown in a cold frame as soon as it is ripe. Stored seed should be soaked  for 5 - 6 days in warm water and then surface sown in a shady position in a greenhouse[[ref:PFAFimport-78]]. Do not allow the compost to become dry. 6 weeks cold stratification helps[[ref:PFAFimport-134]]. The seed usually germinates well in 2 - 3 months at 20°c[[ref:PFAFimport-134]]. Seedlings are prone to damp off[[ref:PFAFimport-184]], they are best transplanted to individual pots as soon as they are large enough to handle and should be kept well ventilated. Grow them on in a greenhouse for their first winter and then plant out in late spring after the last expected frosts[[ref:pfaf]].",
+              "language": "en",
+              "format": "plain"
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:practicalplants:arbutus:local",
+              "path": "/propagation/0/details",
+              "original": "The seed is best surface sown in a cold frame as soon as it is ripe. Stored seed should be soaked  for 5 - 6 days in warm water and then surface sown in a shady position in a greenhouse[[ref:PFAFimport-78]]. Do not allow the compost to become dry. 6 weeks cold stratification helps[[ref:PFAFimport-134]]. The seed usually germinates well in 2 - 3 months at 20°c[[ref:PFAFimport-134]]. Seedlings are prone to damp off[[ref:PFAFimport-184]], they are best transplanted to individual pots as soon as they are large enough to handle and should be kept well ventilated. Grow them on in a greenhouse for their first winter and then plant out in late spring after the last expected frosts[[ref:pfaf]].",
+              "citation_ids": [
+                "citation:pp:sql36:PFAFimport-78",
+                "citation:pp:sql36:PFAFimport-134",
+                "citation:pp:sql36:PFAFimport-184",
+                "citation:pp:sql36:pfaf"
+              ]
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ],
+      "uses": [
+        {
+          "id": "statement:arbutus:use:pp",
+          "value": {
+            "type": "edible",
+            "parts": [
+              "Fruit"
+            ],
+            "products": [
+              "Jam",
+              "Jelly"
+            ],
+            "preparations": [
+              "Cooked"
+            ]
+          },
+          "provenance": [
+            {
+              "record_id": "record:practicalplants:arbutus:local",
+              "path": "/uses/1"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ],
+      "descriptions": {
+        "overview": [
+          {
+            "id": "statement:arbutus:summary:pp",
+            "value": {
+              "content": "a deciduous fruit tree or shrub of the Arbutus genus in the family Ericaceae. It makes great firewood and an interesting fruit for alcohol or jam.",
+              "language": "en",
+              "format": "plain"
+            },
+            "provenance": [
+              {
+                "record_id": "record:practicalplants:arbutus:local",
+                "path": "/summary",
+                "original": "a deciduous fruit tree or shrub of the Arbutus genus in the family Ericaceae. It makes great firewood and an interesting fruit for alcohol or jam."
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
+      },
+      "selections": [
+        {
+          "property": "/taxonomy/accepted",
+          "statement_ids": [
+            "statement:arbutus:name:pp"
+          ],
+          "reason": "Illustrative display selection from the imported accepted-name claim."
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "crop:lettuce",
+      "kind": "crop",
+      "label": "Lettuce",
+      "source_matches": [
+        {
+          "record_id": "record:seedtime:191:2025-02",
+          "path": "",
+          "status": "exact"
+        }
+      ],
+      "cultivation": [
+        {
+          "id": "statement:lettuce:schedule:seedtime",
+          "value": {
+            "practice": "transplanting",
+            "plant_spacing": {
+              "value": 12.0,
+              "unit": "in"
+            },
+            "planting_pattern": "triangular",
+            "days_to_maturity": {
+              "value": 52,
+              "unit": "day",
+              "basis": "seeding"
+            },
+            "succession_interval": {
+              "value": 14,
+              "unit": "day"
+            },
+            "schedules": [
+              {
+                "event": "harvesting",
+                "relative_to": "first_frost",
+                "offset": {
+                  "value": -56,
+                  "unit": "day"
+                },
+                "season": "fall"
+              }
+            ]
+          },
+          "provenance": [
+            {
+              "record_id": "record:seedtime:191:2025-02",
+              "path": "/crop_definition"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          },
+          "context": {
+            "season": "fall"
+          }
+        }
+      ],
+      "harvest": [
+        {
+          "id": "statement:lettuce:harvest-window:seedtime",
+          "value": {
+            "window": {
+              "kind": "duration",
+              "duration": {
+                "value": 14,
+                "unit": "day"
+              }
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:seedtime:191:2025-02",
+              "path": "/crop_definition/harvest_window_days",
+              "original": 14
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
           }
         }
       ]
     },
-
-    "notes": {}
-  },
-
-  "uses": [
     {
-      "type": "edible",
-      "parts": ["fruit", "berries"],
-      "not_parts": [],
-      "tags": ["preserve", "jam", "jelly"],
-      "advice": {
-        "en": "The fleshy berries have been used to make preserves[0]. The pulp is very seedy and is sometimes strained to produce a sweet and delicately flavoured jelly[0]."
-      },
-      "refs": ["4"]
-    },
-    {
-      "type": "edible",
-      "parts": ["fruit", "berries"],
-      "not_parts": [],
-      "tags": ["preserve", "jam", "jelly"],
-      "advice": {
-        "en": "Various traditional alcohols are produced from the berries[0], which often ferment and become slightly alchoholic before falling from the tree. Examples include the Português *medronho*[1] or the Albanian *raki*[1]"
-      },
-      "refs": ["4", "1"]
-    },
-    {
-      "type": "edible",
-      "parts": ["flowers"],
-      "not_parts": [],
-      "tags": ["honey"],
-      "advice": {
-        "en": "Like other plants in the family, honey from *Arbutus unedo* flowers is prized for it's dark colour and complex, bitter flavour[0]."
-      },
-      "refs": ["0"]
-    },
-    {
-      "type": "material",
-      "parts": ["wood"],
-      "not_parts": [],
-      "tags": ["firewood", "charcoal", "fuel"],
-      "advice": {
-        "en": "*Arbutus unedo* wood is dense and has been traditionally used in some regions as a source of charcoal for iron smelting due to it's high burning temperature."
-      }
-    },
-    {
-      "type": "material",
-      "parts": ["wood"],
-      "tags": ["carpentry"],
-      "advice": {
-        "en": "Despite dense attractive wood, reported uses of *Arbutus unedo* in traditional carpentry are rare due to it's growth habit of twisty stem growth and tendancy to form large radial splits while drying."
-      },
-      "refs": ["3"]
-    }
-  ],
-
-  "toxicity": [],
-
-  "names": {
-    "common": {
-      "en": [
+      "schema_version": "1.0.0",
+      "id": "crop:anise-hyssop",
+      "kind": "crop",
+      "label": "Anise Hyssop",
+      "source_matches": [
         {
-          "name": "Strawberry Tree",
-          "meta": {"weight":10},
-          "refs": [0]
+          "record_id": "record:seedtime:69046:2025-02",
+          "path": "",
+          "status": "exact"
         }
       ],
-      "en_GB": [
+      "harvest": [
         {
-          "name": "Killarney Strawberry Tree",
-          "meta": {"weight":0},
-          "refs": [0]
-        }
-      ],
-      "es": [
-        {
-          "name": "Madrono",
-          "meta": {"weight":1},
-          "refs":[1]
-        }
-      ],
-      "pt": [
-        {
-          "name": "Medronho",
-          "meta": {"weight":1},
-          "refs":[1]
-        }
-      ]
-    }
-  },
-
-  "taxonomy": {
-   "rank": "species",
-   "name": "Arbutus unedo",
-   "tree": [
-      {"rank": "family", "name": "ericaceae"},
-      {"rank": "genus", "name": "arbutus"},
-      {"rank": "species", "name": "unedo"}
-    ]
-  },
-
-  "geography": {
-    "origin": [
-      {
-        "location": "region/Western_Europe",
-        "refs": [2]
-      },
-      {
-        "location": "region/Southern_Europe",
-        "refs": [2]
-      },
-      {
-        "location": "region/Mediterranian",
-        "refs": [2]
-      },
-      {
-        "location": "nation/IE",
-        "refs": [2]
-      }
-    ]
-  },
-
-  "environment": {
-    "tolerances": {
-      "minimum_temperature": [
-        {"range": [-15,0], "refs":["2"], "meta":{"weight": 70}}
-      ]
-    },
-    "preferences": {
-      "light": [
-        {
-          "exposure": ["full"],
-          "context": "climate_region",
-          "climate": ["temperate"],
-          "refs":["4","5"]
-        },
-        {
-          "exposure": ["full", "partial"],
-          "context": "climate_region",
-          "climate": ["tropic", "subtropic"],
-          "refs":["5"]
-        },
-        {
-          "exposure": ["full"],
-          "context": "location",
-          "location": "nation/UK",
-          "refs":["6"]
-        }
-      ],
-      "water": [],
-      "soil_ph": [],
-      "soil_texture": []
-    },
-
-    "hardiness_zones": [
-      {
-        "scale": "USDA",
-        "range": ["7","11"],
-        "refs": ["4"],
-        "meta": {"weight":5}
-      },
-      {
-        "scale": "USDA",
-        "range": ["7b","9b"],
-        "refs": ["3"],
-        "meta": {"weight":1}
-      },
-      {
-        "scale": "RHS",
-        "range": ["5a"],
-        "refs": ["6"],
-        "meta": {"weight":5}
-      }
-
-    ]
-  },
-
-  "lifecycle": [
-    {
-      "context": "natural",
-      "type": "perennial",
-      "refs":[]
-    }
-  ],
-
-  "growth_rate": [],
-  "mature_size": [],
-
-  "phenology": {
-    "flowering": [
-      {
-        "type": "phenology_data",
-        "constraints": [
-          {"type": "min_day_length", "range": [11, 12]}
-        ]
-      },
-      {
-        "type": "regional_observation",
-        "constraints": [
-          {"type": "location", "values":["region/Southern_Europe"]},
-          {"type": "days_of_year", "range":[300,400]}
-        ]
-      }
-    ],
-    "fruiting": [
-      {
-        "type": "phenology_data",
-        "constraints": [
-          {"type": "GDD_min", "range": [8000, 9500]}
-        ]
-      },
-      {
-        "type": "regional_observation",
-        "constraints": [
-          {"type": "location", "values":["region/Southern_Europe"]},
-          {"type": "days_of_year", "range": [300,400]}
-        ]
-      }
-    ]
-  },
-
-  "aspect":{
-    "appearance": {
-      "coloring": [
-        {"parts": ["fruit"], "not_parts": [], "qualifiers": ["mature"], "values": ["red", "orange"], "refs": [2]},
-        {"parts": ["fruit"], "not_parts": [], "qualifiers": ["immature"], "values": ["yellow", "green"], "refs": [2]},
-        {"parts": ["flower"], "not_parts": [], "qualifiers": [], "values": ["white", "light pink", "cream"], "refs": [2]},
-        {"parts": ["leaf"], "not_parts": [], "qualifiers": [], "values": ["green"], "refs": [2]}
-      ]
-    },
-    "odour": {
-
-    }
-  },
-
-  "common_problems": [
-    {"type": "disease", "name": "", "species":[], "refs":[]},
-    {"type": "deficiency", "name": "", "refs":[]},
-    {"type": "pest", "name": "", "species":[], "geography":[], "environment":[], "refs":[]}
-  ],
-
-  "propagation": [
-    {
-      "method": "seed",
-      "germination": [
-        {
-          "metric": "days",
-          "days": [60, 90],
-          "contraints": [
-            {"type": "temperature", "minimum": 5, "recommended": 20 },
-            {"type": "stratification", "days": 40}
+          "id": "statement:anise-hyssop:harvest-window:seedtime",
+          "value": {
+            "window": {
+              "kind": "until_event",
+              "event": "end_of_season"
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:seedtime:69046:2025-02",
+              "path": "/crop_definition/harvest_extend_to_end_of_season",
+              "original": true
+            }
           ],
-          "refs": [""]
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "crop:cucumber",
+      "kind": "crop",
+      "label": "Cucumber",
+      "source_matches": [
+        {
+          "record_id": "record:seedtime:182:2025-02",
+          "path": "",
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "crop:cucumber-ac",
+      "kind": "crop",
+      "label": "A&C",
+      "source_matches": [
+        {
+          "record_id": "record:seedtime:variety:169735:2025-02",
+          "path": "",
+          "status": "exact",
+          "reason": "Exact match to the source crop-variety entry. Botanical cultivar identity remains unverified."
         }
       ],
-      "text": {
-        "en_GB": "The seed is best surface sown in a cold frame as soon as it is ripe. Stored seed should be soaked for 5 - 6 days in warm water and then surface sown in a shady position in a greenhouse[16]. Do not allow the compost to become dry. 6 weeks cold stratification helps[18]. The seed usually germinates well in 2 - 3 months at 20°C[18]. Seedlings are prone to damp off[19], they are best transplanted to individual pots as soon as they are large enough to handle and should be kept well ventilated. Grow them on in a greenhouse for their first winter and then plant out in late spring after the last expected frosts[1]."
+      "relationships": [
+        {
+          "id": "statement:cucumber-ac:parent:seedtime",
+          "value": {
+            "type": "member_of",
+            "target": {
+              "entity_id": "crop:cucumber"
+            },
+            "details": {
+              "content": "The source groups this named variety under its cucumber crop entry.",
+              "language": "en",
+              "format": "plain"
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:seedtime:variety:169735:2025-02",
+              "path": "/crop_id",
+              "original": 182
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "plant:urtica-urens",
+      "kind": "plant",
+      "label": "Urtica urens",
+      "source_matches": [
+        {
+          "record_id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:document",
+          "path": "",
+          "status": "exact"
+        }
+      ],
+      "taxonomy": {
+        "accepted": [
+          {
+            "id": "statement:nettle:name:candide",
+            "value": {
+              "name": "Urtica urens"
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:document",
+                "path": "/botanicalName",
+                "original": "Urtica urens"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
+      },
+      "descriptions": {
+        "overview": [
+          {
+            "id": "statement:nettle:overview:candide",
+            "value": {
+              "content": "This is an annual nettle. They love nitrogen rich soils and also coastal areas.",
+              "language": "en",
+              "format": "plain"
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:document",
+                "path": "/overview",
+                "original": "This is an annual nettle. They love nitrogen rich soils and also coastal areas."
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
+      },
+      "phenology": {
+        "flowering": [
+          {
+            "id": "statement:nettle:flowering:candide",
+            "value": {
+              "kind": "reported",
+              "timing": {
+                "kind": "seasons",
+                "seasons": [
+                  "Summer"
+                ]
+              }
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:document",
+                "path": "/floweringTime"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
+      },
+      "names": {
+        "common": [
+          {
+            "id": "statement:nettle:common-name:candide",
+            "value": {
+              "name": "Dwarf Nettle",
+              "language": "en"
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide:d21dd203-90f7-4347-bf1e-9dc102b3e8cb:document",
+                "path": "/commonNames/0",
+                "original": "Dwarf Nettle"
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
       }
     },
     {
-      "method": "cutting",
-      "text": {
-        "en": "Basal cuttings in late winter[15], by cuttings of mature wood of the current season's growth, November/December [Britain] in a frame. Poor percentage[16]."
+      "schema_version": "1.0.0",
+      "id": "problem:apple-canker",
+      "kind": "problem",
+      "label": "Apple Canker",
+      "source_matches": [
+        {
+          "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:document",
+          "path": "",
+          "status": "exact"
+        }
+      ],
+      "descriptions": {
+        "overview": [
+          {
+            "id": "statement:canker:overview:candide",
+            "value": {
+              "content": "Fungal Canker is the most widespread and serious of the fungal cankers. Although it can be referred to as Apple and pear canker, it has a wide host range of woody plants. Damage from this fungus is relatively slow but can result in the complete death of trees if the cankers are in vital areas. Fortunately, the damage caused is localised to the area of the cankers and so by removing branches that have the cankers is a valid treatment. However, if the material is being removed while the canker is producing pustules then these will release spores into the air which can reinfect the tree through wounds.",
+              "language": "en",
+              "format": "plain"
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:document",
+                "path": "/overview",
+                "original": "Fungal Canker is the most widespread and serious of the fungal cankers. Although it can be referred to as Apple and pear canker, it has a wide host range of woody plants. Damage from this fungus is relatively slow but can result in the complete death of trees if the cankers are in vital areas. Fortunately, the damage caused is localised to the area of the cankers and so by removing branches that have the cankers is a valid treatment. However, if the material is being removed while the canker is producing pustules then these will release spores into the air which can reinfect the tree through wounds."
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
+      },
+      "relationships": [
+        {
+          "id": "statement:canker:causation:candide",
+          "value": {
+            "type": "caused_by",
+            "target": {
+              "name": "Neonectria ditissima"
+            }
+          },
+          "provenance": [
+            {
+              "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:document",
+              "path": "/causationTaxa/0",
+              "original": "Neonectria ditissima"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ],
+      "media": [
+        {
+          "id": "statement:canker:image:candide",
+          "value": {
+            "asset_id": "asset:candide:7288c2b0-6217-49cb-9bb0-36d73b2f05c4"
+          },
+          "provenance": [
+            {
+              "record_id": "record:candide:a83ef9fa-18e7-488a-8d2f-c58925e9bd7a:envelope",
+              "path": "/images/0"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "collection:candide:autumn-winter-containers",
+      "kind": "collection",
+      "label": "Autumn and Winter Containers",
+      "source_matches": [
+        {
+          "record_id": "record:candide:a0bfdb20-e4a9-409e-8f4c-12df1e07db47:collection",
+          "path": "",
+          "status": "exact"
+        }
+      ],
+      "members": [
+        {
+          "id": "statement:collection:member:candide",
+          "value": {
+            "target": {
+              "dataset_id": "dataset:candide",
+              "original_id": "172e5c0a64177e8ecd34194e9e4c232b"
+            },
+            "position": 0
+          },
+          "provenance": [
+            {
+              "record_id": "record:candide:a0bfdb20-e4a9-409e-8f4c-12df1e07db47:collection",
+              "path": "/items/0"
+            }
+          ],
+          "derivation": {
+            "method": "example-field-mapping",
+            "version": "3.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "taxon-group:convolvulus-spp",
+      "kind": "taxon_group",
+      "label": "Convolvulus spp.",
+      "source_matches": [
+        {
+          "record_id": "record:candide:eaabf98455d9bdfef9c454fdb2e4687f:document",
+          "path": "",
+          "status": "unresolved",
+          "reason": "The collective source name remains available while its taxonomic scope is reviewed."
+        }
+      ],
+      "taxonomy": {
+        "accepted": [
+          {
+            "id": "statement:convolvulus:name:candide",
+            "value": {
+              "name": "Convolvulus spp.",
+              "rank": "unranked"
+            },
+            "provenance": [
+              {
+                "record_id": "record:candide:eaabf98455d9bdfef9c454fdb2e4687f:document",
+                "path": "/botanicalName",
+                "original": "Convolvulus spp."
+              }
+            ],
+            "derivation": {
+              "method": "example-field-mapping",
+              "version": "3.0.0"
+            }
+          }
+        ]
       }
     },
     {
-      "method": "layering",
-      "text": {
-        "en": "Layering of young wood - can take 2 years[17][15]"
+      "schema_version": "1.0.0",
+      "id": "taxon-group:plantlightdb:african-violets",
+      "kind": "taxon_group",
+      "label": "African Violets",
+      "source_matches": [
+        {
+          "record_id": "record:plantlightdb:44cd215eff71be76:2026-11-18",
+          "path": "",
+          "status": "exact"
+        }
+      ],
+      "environment": {
+        "guidance": {
+          "light": [
+            {
+              "id": "statement:plantlightdb:44cd215eff71be76:dli",
+              "value": {
+                "dli": {
+                  "min": 4,
+                  "max": 14,
+                  "unit": "mol/m²/d",
+                  "meaning": "reported_range"
+                }
+              },
+              "provenance": [
+                {
+                  "record_id": "record:plantlightdb:44cd215eff71be76:2026-11-18",
+                  "path": "/light_requirements/dli"
+                }
+              ],
+              "derivation": {
+                "method": "example-field-mapping",
+                "version": "3.0.0"
+              }
+            },
+            {
+              "id": "statement:plantlightdb:44cd215eff71be76:ppfd",
+              "value": {
+                "ppfd": {
+                  "min": 70,
+                  "max": 300,
+                  "unit": "µmol/m²/s",
+                  "meaning": "reported_range"
+                }
+              },
+              "provenance": [
+                {
+                  "record_id": "record:plantlightdb:44cd215eff71be76:2026-11-18",
+                  "path": "/light_requirements/ppfd"
+                }
+              ],
+              "derivation": {
+                "method": "example-field-mapping",
+                "version": "3.0.0"
+              }
+            },
+            {
+              "id": "statement:plantlightdb:44cd215eff71be76:photoperiod",
+              "value": {
+                "photoperiod": {
+                  "min": 4,
+                  "max": 24,
+                  "unit": "hour",
+                  "meaning": "reported_range"
+                }
+              },
+              "provenance": [
+                {
+                  "record_id": "record:plantlightdb:44cd215eff71be76:2026-11-18",
+                  "path": "/light_requirements/photoperiod"
+                }
+              ],
+              "derivation": {
+                "method": "example-field-mapping",
+                "version": "3.0.0"
+              }
+            }
+          ]
+        }
       }
     }
-  ],
-  "cultivation": [
-    {
-      "text": "Requires a nutrient-rich well-drained moisture-retentive soil in sun or semi-shade and shelter from cold drying winds, especially when young[20][15]. Grows well in heavy clay soils and in dry soils. Most species in this genus require a lime-free soil but this species is fairly lime tolerant[20][15]. Succeeds in fairly exposed maritime positions[21][15]. Tolerates industrial pollution[15]. Plants have withstood temperatures down to -16°c without injury at Kew[20]. They grow very well in S.W. England, fruiting well in Cornwall[22][23]. Plants resent root disturbance and are best placed in their final positions whilst young[20][18]. Give them some protection in their first winter. \nThere are a number of named varieties[24] developed for their ornamental value. 'Elfin King', 'Croomei' and 'Rubra' are all small forms that fruit well when small[25]. The variety 'Rubra' was 1.2 metres tall at Kew in late 1990 and was laden down with fruits and flowers[K]. 'Elfin King' only reaches a height of 1 metre, comes into bearing when young and fruits well[24]. It is ideal for container culture[24]. 'Croomei' is said to be a more reliable fruiting form[22]."
-    }
-  ],
-  "harvest": [],
-
-  "subjective_qualifiers": {
-    "difficulty": [
-      {"rating": 1, "scale":[1, 5], "weight": 10, "refs": [2]}
-    ]
-  },
-
-  "references": {
-    "0": {"id": "org.wikipedia.en", "url": "https://en.wikipedia.org/wiki/Arbutus_unedo"},
-    "1": {"id": "org.wikipedia.es", "url": "https://es.wikipedia.org/wiki/Arbutus_unedo"},
-    "2": {"id": "com.myfolia", "url": "https://myfolia.com/plants/741-ground-cherry-physalis-pruinosa"},
-    "3": {"id": "com.davesgarden", "url": "http://davesgarden.com/guides/pf/go/53834"},
-    "4": {"id": "org.pfaf", "url": "http://pfaf.org/user/plant.aspx?LatinName=Arbutus+unedo"},
-    "5": {"id": "uk.ac.brc", "url": "https://www.brc.ac.uk/plantatlas/index.php?q=plant/arbutus-unedo"},
-    "6": {"id": "uk.org.rhs", "url": "https://www.rhs.org.uk/plants/details?plantid=158"}
-  }
+  ]
 }
