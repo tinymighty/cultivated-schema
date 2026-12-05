@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cultivatabase.org/schema/01/cultivatabase-v1.schema.json",
-  "title": "Cultivatabase archive bundle v1",
+  "title": "Cultivatabase archive manifest v1",
   "type": "object",
   "properties": {
     "schema_version": {
@@ -14,30 +14,40 @@
       },
       "minItems": 1
     },
-    "records": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/records/$defs/record"
+    "files": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "type": "array",
+          "$ref": "#/$defs/archive_files",
+          "contains": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "count"
+            ]
+          }
+        },
+        "entities": {
+          "$ref": "#/$defs/archive_files"
+        },
+        "citations": {
+          "$ref": "#/$defs/archive_files"
+        },
+        "assets": {
+          "$ref": "#/$defs/archive_files"
+        }
       },
-      "minItems": 1
-    },
-    "citations": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/records/$defs/citation"
-      }
-    },
-    "assets": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/records/$defs/asset"
-      }
-    },
-    "entities": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/entity"
-      }
+      "required": [
+        "records",
+        "entities"
+      ],
+      "additionalProperties": false
     },
     "extensions": {
       "$ref": "#/$defs/common/$defs/extensions"
@@ -46,11 +56,90 @@
   "required": [
     "schema_version",
     "datasets",
-    "records",
-    "entities"
+    "files"
   ],
   "additionalProperties": false,
   "$defs": {
+    "archive_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Path to a JSONL file relative to the manifest.",
+            "type": "string",
+            "pattern": "^(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.jsonl$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "count",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "archive": {
+      "title": "Cultivatabase inline archive bundle v1",
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "datasets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/records/$defs/dataset"
+          },
+          "minItems": 1
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/records/$defs/record"
+          },
+          "minItems": 1
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/records/$defs/citation"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/records/$defs/asset"
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/common/$defs/extensions"
+        }
+      },
+      "required": [
+        "schema_version",
+        "datasets",
+        "records",
+        "entities"
+      ],
+      "additionalProperties": false
+    },
     "common": {
       "title": "Shared value types",
       "$defs": {
@@ -701,6 +790,9 @@
                     "advice": {
                       "$ref": "#/$defs/common/$defs/text"
                     },
+                    "sowing_depth": {
+                      "$ref": "#/$defs/cultivation/$defs/sowing_depth"
+                    },
                     "germination_time": {
                       "allOf": [
                         {
@@ -728,6 +820,25 @@
                             "max": {
                               "type": "number",
                               "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "germination_time_summary": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/observation/$defs/duration_summary"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "unit": {
+                              "enum": [
+                                "day",
+                                "week",
+                                "month"
+                              ]
                             }
                           }
                         }
@@ -789,72 +900,10 @@
                       "$ref": "#/$defs/common/$defs/text"
                     },
                     "plant_spacing": {
-                      "allOf": [
-                        {
-                          "$ref": "#/$defs/common/$defs/quantity"
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "unit": {
-                              "type": "string",
-                              "enum": [
-                                "mm",
-                                "cm",
-                                "m",
-                                "in",
-                                "ft"
-                              ]
-                            },
-                            "value": {
-                              "type": "number",
-                              "minimum": 0
-                            },
-                            "min": {
-                              "type": "number",
-                              "minimum": 0
-                            },
-                            "max": {
-                              "type": "number",
-                              "minimum": 0
-                            }
-                          }
-                        }
-                      ]
+                      "$ref": "#/$defs/cultivation/$defs/nonnegative_length"
                     },
                     "row_spacing": {
-                      "allOf": [
-                        {
-                          "$ref": "#/$defs/common/$defs/quantity"
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "unit": {
-                              "type": "string",
-                              "enum": [
-                                "mm",
-                                "cm",
-                                "m",
-                                "in",
-                                "ft"
-                              ]
-                            },
-                            "value": {
-                              "type": "number",
-                              "minimum": 0
-                            },
-                            "min": {
-                              "type": "number",
-                              "minimum": 0
-                            },
-                            "max": {
-                              "type": "number",
-                              "minimum": 0
-                            }
-                          }
-                        }
-                      ]
+                      "$ref": "#/$defs/cultivation/$defs/nonnegative_length"
                     },
                     "planting_pattern": {
                       "type": "string",
@@ -896,6 +945,41 @@
                         }
                       ]
                     },
+                    "days_to_maturity_summary": {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/observation/$defs/duration_summary"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "basis"
+                          ]
+                        }
+                      ]
+                    },
+                    "transplant_time_summary": {
+                      "description": "A reported statistical summary of elapsed time to transplanting.",
+                      "$ref": "#/$defs/observation/$defs/duration_summary"
+                    },
+                    "calendar": {
+                      "description": "A calendar or relative schedule for one cultivation event.",
+                      "$ref": "#/$defs/cultivation/$defs/management_timing",
+                      "type": "object",
+                      "properties": {
+                        "event": {
+                          "enum": [
+                            "sowing",
+                            "planting",
+                            "transplanting"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "event"
+                      ],
+                      "unevaluatedProperties": false
+                    },
                     "schedules": {
                       "type": "array",
                       "items": {
@@ -906,35 +990,10 @@
                             "minLength": 1
                           },
                           "relative_to": {
-                            "type": "string",
-                            "enum": [
-                              "first_frost",
-                              "last_frost",
-                              "seeding",
-                              "transplanting",
-                              "germination",
-                              "harvest"
-                            ]
+                            "$ref": "#/$defs/cultivation/$defs/timing_anchor"
                           },
                           "offset": {
-                            "allOf": [
-                              {
-                                "$ref": "#/$defs/common/$defs/quantity"
-                              },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "unit": {
-                                    "type": "string",
-                                    "enum": [
-                                      "day",
-                                      "week",
-                                      "month"
-                                    ]
-                                  }
-                                }
-                              }
-                            ]
+                            "$ref": "#/$defs/cultivation/$defs/timing_offset"
                           },
                           "season": {
                             "type": "string",
@@ -1017,6 +1076,18 @@
                     "storable": {
                       "type": "boolean"
                     },
+                    "timing": {
+                      "description": "When harvesting is available or observed, as a time or a calendar window.",
+                      "$ref": "#/$defs/cultivation/$defs/management_timing",
+                      "type": "object",
+                      "unevaluatedProperties": false
+                    },
+                    "opening": {
+                      "description": "When the harvest window opens. Use window to express how long harvest can continue.",
+                      "$ref": "#/$defs/cultivation/$defs/management_timing",
+                      "type": "object",
+                      "unevaluatedProperties": false
+                    },
                     "window": {
                       "description": "The harvest period, expressed as a duration or as a local end-of-season condition.",
                       "oneOf": [
@@ -1072,6 +1143,202 @@
                   "minProperties": 1
                 }
               }
+            }
+          ]
+        },
+        "management_timing": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "description": "Whether the source reports, recommends, or observes the timing.",
+              "enum": [
+                "reported",
+                "recommendation",
+                "observation"
+              ]
+            },
+            "timing": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/phenology/$defs/timing"
+                },
+                {
+                  "$ref": "#/$defs/cultivation/$defs/relative_timing"
+                }
+              ]
+            },
+            "frequency": {
+              "$ref": "#/$defs/observation/$defs/frequency"
+            }
+          },
+          "required": [
+            "kind",
+            "timing"
+          ],
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "observation"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "frequency": false
+            }
+          }
+        },
+        "relative_timing": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "relative"
+            },
+            "relative_to": {
+              "$ref": "#/$defs/cultivation/$defs/timing_anchor"
+            },
+            "offset": {
+              "$ref": "#/$defs/cultivation/$defs/timing_offset"
+            }
+          },
+          "required": [
+            "kind",
+            "relative_to",
+            "offset"
+          ],
+          "additionalProperties": false
+        },
+        "timing_anchor": {
+          "type": "string",
+          "enum": [
+            "first_frost",
+            "last_frost",
+            "seeding",
+            "transplanting",
+            "germination",
+            "harvest",
+            "flowering"
+          ]
+        },
+        "timing_offset": {
+          "description": "A signed time quantity. Negative values precede the anchor.",
+          "allOf": [
+            {
+              "$ref": "#/$defs/common/$defs/quantity"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "week",
+                    "month"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "nonnegative_length": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/common/$defs/quantity"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "mm",
+                    "cm",
+                    "m",
+                    "in",
+                    "ft"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "sowing_depth": {
+          "description": "Seed placement depth, as a physical measurement or a multiple of seed diameter.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "absolute"
+                },
+                "depth": {
+                  "$ref": "#/$defs/cultivation/$defs/nonnegative_length"
+                }
+              },
+              "required": [
+                "kind",
+                "depth"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "relative"
+                },
+                "relative_to": {
+                  "const": "seed_diameter"
+                },
+                "factor": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/common/$defs/quantity_shape"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "enum": [
+                            "ratio"
+                          ]
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "relative_to",
+                "factor"
+              ],
+              "additionalProperties": false
             }
           ]
         }
@@ -1854,6 +2121,23 @@
           "description": "Reported conditions whose status as a preference or tolerance is unspecified.",
           "$ref": "#/$defs/environment/$defs/recommendations"
         },
+        "observations": {
+          "description": "Observed growing conditions and their reported frequencies.",
+          "type": "object",
+          "properties": {
+            "light": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/environment/$defs/light_observation"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "light"
+          ],
+          "additionalProperties": false
+        },
         "hardiness_zones": {
           "type": "array",
           "items": {
@@ -2157,6 +2441,10 @@
                       }
                     }
                   ]
+                },
+                "exposure_rating": {
+                  "description": "Light exposure on the named source scale.",
+                  "$ref": "#/$defs/environment/$defs/ordinal_rating"
                 }
               },
               "anyOf": [
@@ -2178,6 +2466,11 @@
                 {
                   "required": [
                     "photoperiod"
+                  ]
+                },
+                {
+                  "required": [
+                    "exposure_rating"
                   ]
                 },
                 {
@@ -2211,69 +2504,24 @@
                   "$ref": "#/$defs/environment/$defs/percentage"
                 },
                 "irrigation": {
-                  "type": "object",
-                  "properties": {
-                    "amount": {
-                      "allOf": [
-                        {
-                          "$ref": "#/$defs/common/$defs/quantity_shape"
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "unit": {
-                              "type": "string",
-                              "enum": [
-                                "mm",
-                                "cm",
-                                "in"
-                              ]
-                            },
-                            "value": {
-                              "type": "number",
-                              "minimum": 0
-                            },
-                            "min": {
-                              "type": "number",
-                              "minimum": 0
-                            },
-                            "max": {
-                              "type": "number",
-                              "minimum": 0
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "period": {
-                      "allOf": [
-                        {
-                          "$ref": "#/$defs/common/$defs/duration"
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "value": {
-                              "type": "number",
-                              "exclusiveMinimum": 0
-                            }
-                          },
-                          "required": [
-                            "value"
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  "required": [
-                    "amount",
-                    "period"
-                  ],
-                  "additionalProperties": false
+                  "description": "Applied irrigation depth over the stated period.",
+                  "$ref": "#/$defs/environment/$defs/water_depth_over_period"
                 },
                 "stress": {
                   "description": "Water-related stress such as drought or waterlogging.",
                   "$ref": "#/$defs/common/$defs/strings"
+                },
+                "precipitation": {
+                  "description": "Precipitation depth over the stated period.",
+                  "$ref": "#/$defs/environment/$defs/water_depth_over_period"
+                },
+                "atmospheric_humidity_rating": {
+                  "description": "Atmospheric humidity on the named source scale.",
+                  "$ref": "#/$defs/environment/$defs/ordinal_rating"
+                },
+                "soil_moisture_rating": {
+                  "description": "Root-zone moisture on the named source scale.",
+                  "$ref": "#/$defs/environment/$defs/ordinal_rating"
                 }
               },
               "anyOf": [
@@ -2300,6 +2548,21 @@
                 {
                   "required": [
                     "stress"
+                  ]
+                },
+                {
+                  "required": [
+                    "precipitation"
+                  ]
+                },
+                {
+                  "required": [
+                    "atmospheric_humidity_rating"
+                  ]
+                },
+                {
+                  "required": [
+                    "soil_moisture_rating"
                   ]
                 },
                 {
@@ -2393,6 +2656,22 @@
                     "components"
                   ],
                   "additionalProperties": false
+                },
+                "rooting_depth": {
+                  "description": "Depth reached or required by roots, as reported by the source.",
+                  "$ref": "#/$defs/environment/$defs/depth"
+                },
+                "minimum_soil_depth": {
+                  "description": "Minimum depth of usable growing medium at the site, as reported by the source.",
+                  "$ref": "#/$defs/environment/$defs/depth"
+                },
+                "salinity_rating": {
+                  "description": "Growing-medium salinity on the named source scale.",
+                  "$ref": "#/$defs/environment/$defs/ordinal_rating"
+                },
+                "nutrient_rating": {
+                  "description": "Growing-medium fertility or nutrient level on the named source scale.",
+                  "$ref": "#/$defs/environment/$defs/ordinal_rating"
                 }
               },
               "anyOf": [
@@ -2419,6 +2698,26 @@
                 {
                   "required": [
                     "composition"
+                  ]
+                },
+                {
+                  "required": [
+                    "rooting_depth"
+                  ]
+                },
+                {
+                  "required": [
+                    "minimum_soil_depth"
+                  ]
+                },
+                {
+                  "required": [
+                    "salinity_rating"
+                  ]
+                },
+                {
+                  "required": [
+                    "nutrient_rating"
                   ]
                 },
                 {
@@ -2504,17 +2803,33 @@
                         "minLength": 1
                       },
                       "tolerated": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "An explicit yes/no tolerance assertion."
                       },
                       "details": {
                         "$ref": "#/$defs/common/$defs/text"
+                      },
+                      "rating": {
+                        "description": "Degree of tolerance on the named source scale.",
+                        "$ref": "#/$defs/environment/$defs/ordinal_rating"
                       }
                     },
                     "required": [
-                      "type",
-                      "tolerated"
+                      "type"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "anyOf": [
+                      {
+                        "required": [
+                          "tolerated"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "rating"
+                        ]
+                      }
+                    ]
                   }
                 }
               }
@@ -2569,6 +2884,168 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 100
+                }
+              }
+            }
+          ]
+        },
+        "water_depth_over_period": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/common/$defs/quantity_shape"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "mm",
+                        "cm",
+                        "in"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "period": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/common/$defs/duration"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "amount",
+            "period"
+          ],
+          "additionalProperties": false
+        },
+        "depth": {
+          "type": "object",
+          "properties": {
+            "quantity": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/common/$defs/quantity_shape"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "mm",
+                        "cm",
+                        "m",
+                        "in",
+                        "ft"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "category": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        },
+        "ordinal_rating": {
+          "type": "object",
+          "description": "A grade on a named ordinal scale whose ordering and interpretation come from the source scheme.",
+          "properties": {
+            "scale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rating": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            }
+          },
+          "required": [
+            "scale",
+            "rating"
+          ],
+          "additionalProperties": false
+        },
+        "light_observation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/statement"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "exposure": {
+                      "description": "One observed exposure category, as reported by the source.",
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "frequency": {
+                      "$ref": "#/$defs/observation/$defs/frequency"
+                    }
+                  },
+                  "required": [
+                    "exposure",
+                    "frequency"
+                  ],
+                  "additionalProperties": false
                 }
               }
             }
@@ -2638,6 +3115,121 @@
             }
           }
         ]
+      }
+    },
+    "observation": {
+      "title": "Observation frequency and duration summaries",
+      "$defs": {
+        "frequency": {
+          "description": "Frequency for the event or category identified by the containing statement.",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "grade"
+                },
+                "grade": {
+                  "description": "The published ordinal label, such as rare or peak.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scale": {
+                  "description": "Name or identifier of the source frequency scale.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "grade",
+                "scale"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "count"
+                },
+                "count": {
+                  "description": "Number of observations of the stated event or category. Zero is an explicit observed count.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sample_size": {
+                  "description": "Number of eligible observations in the same sample, when the denominator is known.",
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "kind",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "duration_summary": {
+          "description": "Statistics for one sample of observed durations. The mean and observed extrema share the stated unit and basis.",
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year"
+              ]
+            },
+            "basis": {
+              "description": "Starting event or measurement basis, if known. Use unspecified when a required basis is absent from the source.",
+              "type": "string",
+              "minLength": 1
+            },
+            "sample_size": {
+              "description": "Number of observed durations used in the summary, when supplied.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "mean": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "unit"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "mean"
+              ]
+            },
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        }
       }
     },
     "phenology": {

@@ -9,7 +9,7 @@ const modules = new Map();
 for (const name of (await readdir(sourceDirectory)).filter(name => name.endsWith('.json')).sort()) {
   const schema = JSON.parse(await readFile(new URL(name, sourceDirectory), 'utf8'));
   const key = name.slice(0, -5);
-  modules.set(schema.$id, { key, schema, pointer: key === 'archive' ? '' : `/$defs/${key}` });
+  modules.set(schema.$id, { key, schema, pointer: key === 'manifest' ? '' : `/$defs/${key}` });
 }
 
 function relocate(value, sourceId) {
@@ -41,15 +41,18 @@ function convert({ schema }) {
   return relocate(body, $id);
 }
 
-const archive = [...modules.values()].find(module => module.key === 'archive');
-if (!archive || archive.schema.$defs) throw new Error('Expected archive entry point without $defs');
+const manifest = [...modules.values()].find(module => module.key === 'manifest');
+const { $defs, ...manifestBody } = convert(manifest);
 const bundle = {
-  $schema: archive.schema.$schema,
-  $id: new URL(filename, archive.schema.$id).href,
-  ...convert(archive),
-  $defs: Object.fromEntries([...modules.values()]
-    .filter(module => module !== archive)
-    .map(module => [module.key, convert(module)])),
+  $schema: manifest.schema.$schema,
+  $id: new URL(filename, manifest.schema.$id).href,
+  ...manifestBody,
+  $defs: {
+    ...$defs,
+    ...Object.fromEntries([...modules.values()]
+      .filter(module => module !== manifest)
+      .map(module => [module.key, convert(module)])),
+  },
 };
 
 // Check every rewritten reference against the generated document before writing.

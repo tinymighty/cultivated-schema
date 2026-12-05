@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "datasets": [
+    {
+      "id": "dataset:example",
+      "title": "Synthetic schema example"
+    }
+  ],
+  "files": {
+    "records": [
+      {
+        "path": "records.jsonl",
+        "count": 1,
+        "sha256": "6cb2ae0879b7321bc2feab8d14d03bff1e427f2c39ee4c01a655aa09fe6758eb"
+      }
+    ],
+    "entities": [
+      {
+        "path": "entities.jsonl",
+        "count": 1,
+        "sha256": "99a025252f79f919a7763571f12bc403c1eb865bff48ed1a01e21bc6aeed4b67"
+      }
+    ]
+  }
+}

@@ -8,26 +8,32 @@ and records the reason for selecting them.
 
 ## Archive structure
 
-The archive entry point is [archive.json](archive.json). A bundle contains the registries
-needed to interpret its entity and statement references.
+An archive is a directory with a small [manifest](manifest.json) called `manifest.json`
+and UTF-8 JSONL data files. The manifest contains the `schema_version` (currently
+`1.0.0`), a `datasets` array with at least one entry, the `files` registry, and
+optional namespaced `extensions`.
 
-| Field | Purpose |
+| Registry | Entry |
 | --- | --- |
-| `schema_version` | The explicit format version, currently `1.0.0` |
 | `datasets` | Dataset identity, edition, publication form, and available default rights |
 | `records` | Original source identities, payloads, revisions, capture metadata, and lineage |
 | `citations` | Bibliographic entries or unresolved citation tokens scoped to their source records |
 | `assets` | Media identity, original filenames, available files or URLs, attribution, and derivation |
 | `entities` | Plants, crop entries, collective taxa, independent problems, and collections |
-| `extensions` | Optional namespaced application data |
 
-Only `schema_version`, `datasets`, `records`, and `entities` are required. An entity requires
-its version, stable ID, kind, and source identity matches. Domain sections are optional.
-An empty entity registry supports archiving material before matching it to plants.
+In `files`, each registry lists one or more files. Each file entry gives its
+archive-relative `path`, entry `count`, and lowercase `sha256` of the exact file bytes.
+Each line holds one object conforming to that registry's item schema. Writers terminate
+each line with LF. Readers also accept CRLF and a final line without a newline. Blank
+lines are invalid. Include at least one source record and an entity file, which may be
+empty when material is archived before plant matching. Citation and asset files are
+optional. Paths are unique within the manifest.
 
-The registries can live in separate application tables or document stores. The bundle
-collects them for portable export and integrity checking. Dataset metadata and source
-payloads are shared by statements through IDs.
+Statements stay nested within entities. References and ID uniqueness apply across the
+whole archive, including across files of the same registry. A reference can point to
+an entry that appears later. Resolve relative artifact URIs from the archive directory.
+The [minimal example](../../examples/01-minimal/manifest.json) shows the file layout.
+The [inline schema](archive.json) describes the earlier single-object representation.
 
 ## Identity and imports
 
@@ -160,11 +166,21 @@ unless the source supports a quantitative relationship.
 
 Water distinguishes `demand`, qualitative `soil_moisture`, and numeric
 `volumetric_water_content`. Irrigation depth requires an amount and a time period.
-`water.stress` can identify drought or waterlogging. Growing medium covers
+Use `precipitation` with its own amount and period for reported rainfall, such as
+600–1,200 mm per year. `water.stress` can identify drought or waterlogging. Growing medium covers
 substrates, texture, drainage, qualitative or numeric pH, and mix proportions on
-a stated basis. Keep source phrases that express a single condition or option,
+a stated basis. `rooting_depth` describes the source's rooting-depth value or category.
+`minimum_soil_depth` describes the minimum soil depth the source specifies. Both can
+retain a `quantity` and a source `category` when the source provides both.
+Keep source phrases that express a single condition or option,
 such as “Moist but well-drained”, together. Use multiple properties in the same
 statement when the source links those conditions under the same evidence and scope.
+
+Source-specific ordinal ratings use `{ "scale": "name or identifier", "rating": 3 }`.
+The named scale supplies the ordering and meaning. The structured rating fields cover
+light exposure, soil moisture, atmospheric humidity, growing-medium salinity and nutrients,
+and tolerances to particular stresses. Supply the `tolerated` boolean on a stress
+only when the source explicitly states a yes or no.
 
 Temperature distinguishes air and root-zone temperatures, and has a generic
 `temperature` value when the medium is unspecified. A reported minimum or maximum
@@ -212,9 +228,27 @@ When a source provides a registry identifier as evidence for a name, point the s
 provenance at the source field containing it. An editorial selection can choose the treatment
 used for display.
 
-## Harvest windows
+## Cultivation and harvest timing
 
-Use `harvest[].value.window` for the harvest period. Each window has one of two forms.
+Use `cultivation[].value.calendar` for a single `sowing`, `planting` or
+`transplanting` event. Use `harvest[].value.timing` for a source's harvest dates,
+such as the months when a crop can be harvested. Both combine a claim `kind`
+(`reported`, `recommendation` or `observation`) and a `timing` value. The latter
+reuses the phenology timing forms and adds a `relative` form with a named
+`relative_to` event and signed `offset`. Use separate statements for windows
+that apply to different regions or conditions, such as spring asparagus
+transplanting in Kentucky zones 6a and 7a.
+
+Use `propagation[].value.sowing_depth` for an `absolute` `depth` in length
+units or a `relative` `factor` in `ratio` units with `relative_to: "seed_diameter"`.
+For example, a factor of three places seed at three times its diameter. Preserve
+unresolved source codes and prose instructions in the original records.
+
+Use `harvest[].value.opening` for the start of harvest, such as three months
+after flowering. Use `harvest[].value.window` for how long harvest can continue
+after opening. Both properties can share one statement when the source links them.
+
+Each harvest window has one of two forms.
 
 | Form | Seedtime mapping | Meaning |
 | --- | --- | --- |
@@ -227,6 +261,24 @@ resolves the endpoint using local growing conditions and the relevant season. Fi
 frost defines that endpoint only when the source or the planning rules say so. Days to
 maturity and frost-relative schedules in `cultivation` can help establish when the
 window opens.
+
+## Observed frequencies and durations
+
+An observational calendar or harvest timing can include `frequency`. Use
+`{ "kind": "grade", "grade": "peak", "scale": "Folia growing calendar frequency" }`
+for a source's ordinal category. Use `{ "kind": "count", "count": 7, "sample_size": 8 }`
+for a count within an established sample. Omit `sample_size` when the denominator
+is unknown. Zero counts preserve an explicit reported zero. Use
+`environment.observations.light` to attach a frequency to one observed exposure
+category, with the original growing advice expressed in its own statement.
+
+Use `germination_time_summary`, `days_to_maturity_summary` or
+`transplant_time_summary` when the source gives statistics over a sample. A
+summary can contain the observed extrema and mean in one unit, such as
+`{ "unit": "day", "min": 3, "mean": 12, "max": 31, "sample_size": 279 }`.
+State the duration basis when the source supplies it. Use `"unspecified"` for
+a required maturity basis absent from the source. Keep inconsistent source
+statistics in the payload and record the affected field under `unmapped`.
 
 ## Citations, rights, and media
 
@@ -260,11 +312,12 @@ of identification, symptoms, prevention, transmission, and treatments.
 
 ## Validation boundary
 
-Run `npm run check:v1` and `npm run test:v1` from the repository root. The validator loads
-all modules locally, compiles their definitions, then checks the bundle's relationships.
-It verifies unique IDs, reference targets, inline source pointers, original values, numeric
-bounds, rating bounds, year wrapping, exact-match ownership, editorial selections, and
-acyclic record, citation, asset, and statement lineage.
+Run `npm run check:v1` and `npm run test:v1` from the repository root. The validator
+compiles the schema modules locally and streams JSONL entries into a temporary SQLite
+database. It verifies file checksums and entry counts before checking unique IDs,
+reference targets, inline source pointers, original values, numeric bounds, rating
+bounds, year wrapping, exact-match ownership, editorial selections, and acyclic record,
+citation, asset, and statement lineage.
 
 External artifacts and checksums, cross-import immutability, taxonomic matching quality,
 the correctness of botanical claims, and rights interpretation belong to the ingestion

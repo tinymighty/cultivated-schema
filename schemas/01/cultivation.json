@@ -21,6 +21,9 @@
                 "advice": {
                   "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
                 },
+                "sowing_depth": {
+                  "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/sowing_depth"
+                },
                 "germination_time": {
                   "allOf": [
                     {
@@ -48,6 +51,25 @@
                         "max": {
                           "type": "number",
                           "minimum": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "germination_time_summary": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/observation.json#/$defs/duration_summary"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "unit": {
+                          "enum": [
+                            "day",
+                            "week",
+                            "month"
+                          ]
                         }
                       }
                     }
@@ -109,72 +131,10 @@
                   "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
                 },
                 "plant_spacing": {
-                  "allOf": [
-                    {
-                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "unit": {
-                          "type": "string",
-                          "enum": [
-                            "mm",
-                            "cm",
-                            "m",
-                            "in",
-                            "ft"
-                          ]
-                        },
-                        "value": {
-                          "type": "number",
-                          "minimum": 0
-                        },
-                        "min": {
-                          "type": "number",
-                          "minimum": 0
-                        },
-                        "max": {
-                          "type": "number",
-                          "minimum": 0
-                        }
-                      }
-                    }
-                  ]
+                  "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/nonnegative_length"
                 },
                 "row_spacing": {
-                  "allOf": [
-                    {
-                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "unit": {
-                          "type": "string",
-                          "enum": [
-                            "mm",
-                            "cm",
-                            "m",
-                            "in",
-                            "ft"
-                          ]
-                        },
-                        "value": {
-                          "type": "number",
-                          "minimum": 0
-                        },
-                        "min": {
-                          "type": "number",
-                          "minimum": 0
-                        },
-                        "max": {
-                          "type": "number",
-                          "minimum": 0
-                        }
-                      }
-                    }
-                  ]
+                  "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/nonnegative_length"
                 },
                 "planting_pattern": {
                   "type": "string",
@@ -216,6 +176,41 @@
                     }
                   ]
                 },
+                "days_to_maturity_summary": {
+                  "allOf": [
+                    {
+                      "$ref": "https://cultivatabase.org/schema/01/observation.json#/$defs/duration_summary"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "basis"
+                      ]
+                    }
+                  ]
+                },
+                "transplant_time_summary": {
+                  "description": "A reported statistical summary of elapsed time to transplanting.",
+                  "$ref": "https://cultivatabase.org/schema/01/observation.json#/$defs/duration_summary"
+                },
+                "calendar": {
+                  "description": "A calendar or relative schedule for one cultivation event.",
+                  "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/management_timing",
+                  "type": "object",
+                  "properties": {
+                    "event": {
+                      "enum": [
+                        "sowing",
+                        "planting",
+                        "transplanting"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "event"
+                  ],
+                  "unevaluatedProperties": false
+                },
                 "schedules": {
                   "type": "array",
                   "items": {
@@ -226,35 +221,10 @@
                         "minLength": 1
                       },
                       "relative_to": {
-                        "type": "string",
-                        "enum": [
-                          "first_frost",
-                          "last_frost",
-                          "seeding",
-                          "transplanting",
-                          "germination",
-                          "harvest"
-                        ]
+                        "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/timing_anchor"
                       },
                       "offset": {
-                        "allOf": [
-                          {
-                            "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "unit": {
-                                "type": "string",
-                                "enum": [
-                                  "day",
-                                  "week",
-                                  "month"
-                                ]
-                              }
-                            }
-                          }
-                        ]
+                        "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/timing_offset"
                       },
                       "season": {
                         "type": "string",
@@ -337,6 +307,18 @@
                 "storable": {
                   "type": "boolean"
                 },
+                "timing": {
+                  "description": "When harvesting is available or observed, as a time or a calendar window.",
+                  "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/management_timing",
+                  "type": "object",
+                  "unevaluatedProperties": false
+                },
+                "opening": {
+                  "description": "When the harvest window opens. Use window to express how long harvest can continue.",
+                  "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/management_timing",
+                  "type": "object",
+                  "unevaluatedProperties": false
+                },
                 "window": {
                   "description": "The harvest period, expressed as a duration or as a local end-of-season condition.",
                   "oneOf": [
@@ -392,6 +374,202 @@
               "minProperties": 1
             }
           }
+        }
+      ]
+    },
+    "management_timing": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Whether the source reports, recommends, or observes the timing.",
+          "enum": [
+            "reported",
+            "recommendation",
+            "observation"
+          ]
+        },
+        "timing": {
+          "oneOf": [
+            {
+              "$ref": "https://cultivatabase.org/schema/01/phenology.json#/$defs/timing"
+            },
+            {
+              "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/relative_timing"
+            }
+          ]
+        },
+        "frequency": {
+          "$ref": "https://cultivatabase.org/schema/01/observation.json#/$defs/frequency"
+        }
+      },
+      "required": [
+        "kind",
+        "timing"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "observation"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "frequency": false
+        }
+      }
+    },
+    "relative_timing": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "relative"
+        },
+        "relative_to": {
+          "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/timing_anchor"
+        },
+        "offset": {
+          "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/timing_offset"
+        }
+      },
+      "required": [
+        "kind",
+        "relative_to",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "timing_anchor": {
+      "type": "string",
+      "enum": [
+        "first_frost",
+        "last_frost",
+        "seeding",
+        "transplanting",
+        "germination",
+        "harvest",
+        "flowering"
+      ]
+    },
+    "timing_offset": {
+      "description": "A signed time quantity. Negative values precede the anchor.",
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "day",
+                "week",
+                "month"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nonnegative_length": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "mm",
+                "cm",
+                "m",
+                "in",
+                "ft"
+              ]
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "sowing_depth": {
+      "description": "Seed placement depth, as a physical measurement or a multiple of seed diameter.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "absolute"
+            },
+            "depth": {
+              "$ref": "https://cultivatabase.org/schema/01/cultivation.json#/$defs/nonnegative_length"
+            }
+          },
+          "required": [
+            "kind",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "relative"
+            },
+            "relative_to": {
+              "const": "seed_diameter"
+            },
+            "factor": {
+              "allOf": [
+                {
+                  "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "enum": [
+                        "ratio"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "min": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "relative_to",
+            "factor"
+          ],
+          "additionalProperties": false
         }
       ]
     }

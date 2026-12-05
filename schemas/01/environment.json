@@ -30,6 +30,23 @@
       "description": "Reported conditions whose status as a preference or tolerance is unspecified.",
       "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/recommendations"
     },
+    "observations": {
+      "description": "Observed growing conditions and their reported frequencies.",
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "array",
+          "items": {
+            "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/light_observation"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "light"
+      ],
+      "additionalProperties": false
+    },
     "hardiness_zones": {
       "type": "array",
       "items": {
@@ -333,6 +350,10 @@
                   }
                 }
               ]
+            },
+            "exposure_rating": {
+              "description": "Light exposure on the named source scale.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/ordinal_rating"
             }
           },
           "anyOf": [
@@ -354,6 +375,11 @@
             {
               "required": [
                 "photoperiod"
+              ]
+            },
+            {
+              "required": [
+                "exposure_rating"
               ]
             },
             {
@@ -387,69 +413,24 @@
               "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/percentage"
             },
             "irrigation": {
-              "type": "object",
-              "properties": {
-                "amount": {
-                  "allOf": [
-                    {
-                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "unit": {
-                          "type": "string",
-                          "enum": [
-                            "mm",
-                            "cm",
-                            "in"
-                          ]
-                        },
-                        "value": {
-                          "type": "number",
-                          "minimum": 0
-                        },
-                        "min": {
-                          "type": "number",
-                          "minimum": 0
-                        },
-                        "max": {
-                          "type": "number",
-                          "minimum": 0
-                        }
-                      }
-                    }
-                  ]
-                },
-                "period": {
-                  "allOf": [
-                    {
-                      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/duration"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "value": {
-                          "type": "number",
-                          "exclusiveMinimum": 0
-                        }
-                      },
-                      "required": [
-                        "value"
-                      ]
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "amount",
-                "period"
-              ],
-              "additionalProperties": false
+              "description": "Applied irrigation depth over the stated period.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/water_depth_over_period"
             },
             "stress": {
               "description": "Water-related stress such as drought or waterlogging.",
               "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/strings"
+            },
+            "precipitation": {
+              "description": "Precipitation depth over the stated period.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/water_depth_over_period"
+            },
+            "atmospheric_humidity_rating": {
+              "description": "Atmospheric humidity on the named source scale.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/ordinal_rating"
+            },
+            "soil_moisture_rating": {
+              "description": "Root-zone moisture on the named source scale.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/ordinal_rating"
             }
           },
           "anyOf": [
@@ -476,6 +457,21 @@
             {
               "required": [
                 "stress"
+              ]
+            },
+            {
+              "required": [
+                "precipitation"
+              ]
+            },
+            {
+              "required": [
+                "atmospheric_humidity_rating"
+              ]
+            },
+            {
+              "required": [
+                "soil_moisture_rating"
               ]
             },
             {
@@ -569,6 +565,22 @@
                 "components"
               ],
               "additionalProperties": false
+            },
+            "rooting_depth": {
+              "description": "Depth reached or required by roots, as reported by the source.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/depth"
+            },
+            "minimum_soil_depth": {
+              "description": "Minimum depth of usable growing medium at the site, as reported by the source.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/depth"
+            },
+            "salinity_rating": {
+              "description": "Growing-medium salinity on the named source scale.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/ordinal_rating"
+            },
+            "nutrient_rating": {
+              "description": "Growing-medium fertility or nutrient level on the named source scale.",
+              "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/ordinal_rating"
             }
           },
           "anyOf": [
@@ -595,6 +607,26 @@
             {
               "required": [
                 "composition"
+              ]
+            },
+            {
+              "required": [
+                "rooting_depth"
+              ]
+            },
+            {
+              "required": [
+                "minimum_soil_depth"
+              ]
+            },
+            {
+              "required": [
+                "salinity_rating"
+              ]
+            },
+            {
+              "required": [
+                "nutrient_rating"
               ]
             },
             {
@@ -680,17 +712,33 @@
                     "minLength": 1
                   },
                   "tolerated": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "An explicit yes/no tolerance assertion."
                   },
                   "details": {
                     "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/text"
+                  },
+                  "rating": {
+                    "description": "Degree of tolerance on the named source scale.",
+                    "$ref": "https://cultivatabase.org/schema/01/environment.json#/$defs/ordinal_rating"
                   }
                 },
                 "required": [
-                  "type",
-                  "tolerated"
+                  "type"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "tolerated"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "rating"
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -745,6 +793,168 @@
               "type": "number",
               "minimum": 0,
               "maximum": 100
+            }
+          }
+        }
+      ]
+    },
+    "water_depth_over_period": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "allOf": [
+            {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "mm",
+                    "cm",
+                    "in"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "period": {
+          "allOf": [
+            {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/duration"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "value"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "period"
+      ],
+      "additionalProperties": false
+    },
+    "depth": {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "allOf": [
+            {
+              "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/quantity_shape"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "mm",
+                    "cm",
+                    "m",
+                    "in",
+                    "ft"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "ordinal_rating": {
+      "type": "object",
+      "description": "A grade on a named ordinal scale whose ordering and interpretation come from the source scheme.",
+      "properties": {
+        "scale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rating": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "scale",
+        "rating"
+      ],
+      "additionalProperties": false
+    },
+    "light_observation": {
+      "allOf": [
+        {
+          "$ref": "https://cultivatabase.org/schema/01/statement.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "exposure": {
+                  "description": "One observed exposure category, as reported by the source.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "frequency": {
+                  "$ref": "https://cultivatabase.org/schema/01/observation.json#/$defs/frequency"
+                }
+              },
+              "required": [
+                "exposure",
+                "frequency"
+              ],
+              "additionalProperties": false
             }
           }
         }

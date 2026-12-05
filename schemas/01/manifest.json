@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/manifest.json",
+  "title": "Cultivatabase archive manifest v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://cultivatabase.org/schema/01/records.json#/$defs/dataset"
+      },
+      "minItems": 1
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "type": "array",
+          "$ref": "#/$defs/archive_files",
+          "contains": {
+            "type": "object",
+            "properties": { "count": { "type": "integer", "minimum": 1 } },
+            "required": ["count"]
+          }
+        },
+        "entities": { "$ref": "#/$defs/archive_files" },
+        "citations": { "$ref": "#/$defs/archive_files" },
+        "assets": { "$ref": "#/$defs/archive_files" }
+      },
+      "required": ["records", "entities"],
+      "additionalProperties": false
+    },
+    "extensions": {
+      "$ref": "https://cultivatabase.org/schema/01/common.json#/$defs/extensions"
+    }
+  },
+  "required": ["schema_version", "datasets", "files"],
+  "additionalProperties": false,
+  "$defs": {
+    "archive_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Path to a JSONL file relative to the manifest.",
+            "type": "string",
+            "pattern": "^(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.jsonl$"
+          },
+          "count": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        },
+        "required": ["path", "count", "sha256"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

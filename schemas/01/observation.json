@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cultivatabase.org/schema/01/observation.json",
+  "title": "Observation frequency and duration summaries",
+  "$defs": {
+    "frequency": {
+      "description": "Frequency for the event or category identified by the containing statement.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "grade"
+            },
+            "grade": {
+              "description": "The published ordinal label, such as rare or peak.",
+              "type": "string",
+              "minLength": 1
+            },
+            "scale": {
+              "description": "Name or identifier of the source frequency scale.",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "grade",
+            "scale"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "count"
+            },
+            "count": {
+              "description": "Number of observations of the stated event or category. Zero is an explicit observed count.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "sample_size": {
+              "description": "Number of eligible observations in the same sample, when the denominator is known.",
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "count"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "duration_summary": {
+      "description": "Statistics for one sample of observed durations. The mean and observed extrema share the stated unit and basis.",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ]
+        },
+        "basis": {
+          "description": "Starting event or measurement basis, if known. Use unspecified when a required basis is absent from the source.",
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_size": {
+          "description": "Number of observed durations used in the summary, when supplied.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "mean": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "mean"
+          ]
+        },
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

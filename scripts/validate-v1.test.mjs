@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { createValidator, readPointer } from './validate-v1.mjs';
+import { writeArchive } from './archive-files.mjs';
+import { createArchiveValidator, createValidator, readPointer } from './validate-v1.mjs';
 
 const validate = await createValidator();
 const minimal = JSON.parse(await readFile(new URL('../examples/01-minimal.json', import.meta.url), 'utf8'));
@@ -145,6 +147,95 @@ reject('temperature no longer has a separate minimum-temperature field', minimal
 });
 reject('exposure duration must use a time unit', minimal, bundle => {
   bundle.entities[0].environment.tolerances.temperature[0].context.exposure_duration.unit = 'm';
+});
+
+const growingEvidence = structuredClone(minimal);
+{
+  const [plant] = growingEvidence.entities;
+  const [source] = growingEvidence.records;
+  const statement = (field, value) => ({
+    id: `statement:example:${field}`,
+    value,
+    provenance: [{ record_id: source.id, path: '' }],
+  });
+  plant.cultivation = [
+    {
+      ...statement('transplanting-window', {
+        calendar: {
+          event: 'transplanting',
+          kind: 'recommendation',
+          timing: { kind: 'days_of_year', start_day: 70, end_day: 90, wraps_year: false },
+        },
+      }),
+      context: { location: { name: 'Kentucky zone 6a' }, season: 'spring' },
+    },
+    statement('observed-sowing', {
+      calendar: {
+        event: 'sowing',
+        kind: 'observation',
+        timing: { kind: 'months', months: [3] },
+        frequency: { kind: 'grade', grade: 'peak', scale: 'Folia growing calendar frequency' },
+      },
+    }),
+    statement('observed-maturity', {
+      days_to_maturity_summary: { unit: 'day', basis: 'unspecified', min: 12, mean: 107, max: 298, sample_size: 126 },
+    }),
+  ];
+  plant.harvest = [statement('harvest-opening', {
+    opening: { kind: 'reported', timing: { kind: 'relative', relative_to: 'flowering', offset: { value: 3, unit: 'month' } } },
+    window: { kind: 'until_event', event: 'end_of_season' },
+  })];
+  plant.propagation = [
+    statement('sowing-depth', { sowing_depth: { kind: 'absolute', depth: { min: 9, max: 12, unit: 'mm', meaning: 'reported_range' } } }),
+    statement('relative-depth', { sowing_depth: { kind: 'relative', relative_to: 'seed_diameter', factor: { value: 3, unit: 'ratio' } } }),
+    statement('germination', { germination_time_summary: { unit: 'day', min: 3, mean: 12, max: 31, sample_size: 279 } }),
+  ];
+  plant.environment.preferences.water = [statement('annual-rainfall', {
+    precipitation: {
+      amount: { min: 600, max: 1200, unit: 'mm', meaning: 'recommended_range' },
+      period: { value: 1, unit: 'year' },
+    },
+  })];
+  plant.environment.guidance = { growing_medium: [statement('soil-depths', {
+    rooting_depth: { category: 'deep', quantity: { min: 150, unit: 'cm', meaning: 'reported_range', approximate: true } },
+    minimum_soil_depth: { quantity: { value: 36, unit: 'in' } },
+    nutrient_rating: { scale: 'source nutrient rating', rating: 3 },
+  })] };
+  plant.environment.observations = { light: [statement('observed-exposure', {
+    exposure: 'sun', frequency: { kind: 'count', count: 7, sample_size: 8 },
+  })] };
+}
+
+test('cultivation calendars, harvest openings, environmental conditions and observations validate together', () => {
+  assert.deepEqual(validate(growingEvidence), []);
+});
+
+reject('cultivation calendars enforce year wrapping', growingEvidence, bundle => {
+  bundle.entities[0].cultivation[0].value.calendar.timing.wraps_year = true;
+}, /wraps_year must agree/);
+reject('calendar frequency requires a documented observation', growingEvidence, bundle => {
+  bundle.entities[0].cultivation[1].value.calendar.kind = 'recommendation';
+});
+reject('sowing depth uses physical units for an absolute depth', growingEvidence, bundle => {
+  bundle.entities[0].propagation[0].value.sowing_depth.depth.unit = 'ratio';
+});
+reject('sowing depth uses a dimensionless ratio for a seed-diameter rule', growingEvidence, bundle => {
+  bundle.entities[0].propagation[1].value.sowing_depth.factor.unit = 'mm';
+});
+reject('precipitation requires a period', growingEvidence, bundle => {
+  delete bundle.entities[0].environment.preferences.water[0].value.precipitation.period;
+});
+reject('an ordinal environmental rating requires a named scale', growingEvidence, bundle => {
+  delete bundle.entities[0].environment.guidance.growing_medium[0].value.nutrient_rating.scale;
+});
+reject('a frequency count cannot exceed the declared sample size', growingEvidence, bundle => {
+  bundle.entities[0].environment.observations.light[0].value.frequency.sample_size = 6;
+}, /Count exceeds the declared sample size/);
+reject('a duration mean must be within the observed bounds', growingEvidence, bundle => {
+  bundle.entities[0].propagation[2].value.germination_time_summary.mean = 2;
+}, /Mean falls outside the reported bounds/);
+reject('a maturity duration summary requires its evidence basis', growingEvidence, bundle => {
+  delete bundle.entities[0].cultivation[2].value.days_to_maturity_summary.basis;
 });
 reject('provenance is required for every imported statement', minimal, bundle => { delete ph(bundle).provenance; });
 reject('the source field must exist', minimal, bundle => { ph(bundle).provenance[0].path = '/missing'; }, /Source pointer/);
@@ -301,4 +392,70 @@ test('the command-line entry point accepts valid bundles and exits unsuccessfull
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+async function stagedArchive(t, bundle) {
+  const directory = await mkdtemp(join(tmpdir(), 'cultivatabase-jsonl-test-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const manifest = await writeArchive(directory, bundle);
+  const file = join(directory, 'manifest.json');
+  const validateArchive = await createArchiveValidator();
+  return {
+    directory,
+    manifest,
+    validate: () => validateArchive(file),
+    saveManifest: () => writeFile(file, JSON.stringify(manifest)),
+  };
+}
+
+async function writePart(directory, path, text, count) {
+  await writeFile(join(directory, path), text);
+  return { path, count, sha256: createHash('sha256').update(text).digest('hex') };
+}
+
+test('JSONL validation resolves forward references across shards and checks lineage', async t => {
+  const bundle = structuredClone(minimal);
+  const first = bundle.records[0];
+  const second = { ...first, id: 'record:example:second\u0000revision' };
+  first.derived_from_record_ids = [second.id];
+  const archive = await stagedArchive(t, bundle);
+  const { directory, manifest } = archive;
+  await mkdir(join(directory, 'parts'));
+  const path = 'parts/records-2.jsonl';
+  const secondPart = await writePart(directory, path, JSON.stringify(second), 1);
+  manifest.files.records.push(secondPart);
+  await archive.saveManifest();
+  const valid = await archive.validate();
+  assert.deepEqual(valid.errors, []);
+  assert.equal(valid.counts.records, 2);
+
+  second.derived_from_record_ids = [first.id];
+  manifest.files.records[1] = await writePart(directory, path, JSON.stringify(second), 1);
+  await archive.saveManifest();
+  assert.match(JSON.stringify((await archive.validate()).errors), /Cycle in record lineage/);
+});
+
+test('JSONL validation checks entry framing, counts, and the original file bytes', async t => {
+  const archive = await stagedArchive(t, { ...minimal, entities: [] });
+  const { directory, manifest } = archive;
+  const path = 'records.jsonl';
+  const payload = JSON.stringify(minimal.records[0]);
+  manifest.files.records[0] = await writePart(directory, path, `${payload}\r\n`, 1);
+  await archive.saveManifest();
+  assert.deepEqual((await archive.validate()).errors, []);
+
+  await writeFile(join(directory, path), `${payload}\n\n`);
+  const { errors } = await archive.validate();
+  assert.ok(errors.some(error => error.path === 'records.jsonl:2' && /Invalid JSONL/.test(error.message)));
+  assert.ok(errors.some(error => /Expected 1 entries, found 2/.test(error.message)));
+  assert.ok(errors.some(error => /SHA-256 checksum mismatch/.test(error.message)));
+});
+
+test('JSONL validation preserves provenance checks and identifies their file and line', async t => {
+  const bundle = structuredClone(minimal);
+  ph(bundle).provenance[0].original = 10;
+  const archive = await stagedArchive(t, bundle);
+  const { errors } = await archive.validate();
+  assert.ok(errors.some(error =>
+    error.path.startsWith('entities.jsonl:1/') && /Original value differs/.test(error.message)));
 });
